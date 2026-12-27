@@ -196,6 +196,16 @@ impl SkinParam {
         self.as_int("classAttributeIconSize").unwrap_or(10)
     }
 
+    /// `nodesep`: the pixels between nodes side by side, 0 to leave them to the layout.
+    pub(crate) fn get_nodesep(&self) -> i32 {
+        self.as_int("nodesep").unwrap_or(0)
+    }
+
+    /// `ranksep`: the pixels between ranks, 0 to leave them to the layout.
+    pub(crate) fn get_ranksep(&self) -> i32 {
+        self.as_int("ranksep").unwrap_or(0)
+    }
+
     /// The letter `spotChar<<stereotype>>` gives the stereotype's spot.
     pub(crate) fn get_circled_character(&self, stereotype: &Stereotype) -> Option<char> {
         self.value(&format!("spotchar{}", stereotype.label_double_comparator()))

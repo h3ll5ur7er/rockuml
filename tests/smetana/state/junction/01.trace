@@ -1,0 +1,63 @@
+smetana-trace 1
+agopen "g"
+agsafeset graph "g" "margin" "16" ""
+agnode graph "g" "sh0006"
+agsafeset node "sh0006" "shape" "box" ""
+agsafeset node "sh0006" "label" "" ""
+agsafeset node "sh0006" "width" "0.16666666666666666" ""
+agsafeset node "sh0006" "height" "0.16666666666666666" ""
+agnode graph "g" "sh0007"
+agsafeset node "sh0007" "shape" "box" ""
+agsafeset node "sh0007" "width" "0.3333333333333333" ""
+agsafeset node "sh0007" "height" "0.3333333333333333" ""
+agnode graph "g" "sh0008"
+agsafeset node "sh0008" "shape" "box" ""
+agsafeset node "sh0008" "width" "0.2777777777777778" ""
+agsafeset node "sh0008" "height" "0.2777777777777778" ""
+agnode graph "g" "sh0009"
+agsafeset node "sh0009" "shape" "box" ""
+agsafeset node "sh0009" "width" "0.9051587186967096" ""
+agsafeset node "sh0009" "height" "0.6944444444444444" ""
+agedge graph "g" node "sh0008" node "sh0006"
+agsafeset edge e1 "arrowtail" "none" ""
+agsafeset edge e1 "arrowhead" "none" ""
+agsafeset edge e1 "minlen" "1" ""
+agedge graph "g" node "sh0006" node "sh0009"
+agsafeset edge e2 "arrowtail" "none" ""
+agsafeset edge e2 "arrowhead" "none" ""
+agsafeset edge e2 "minlen" "1" ""
+agedge graph "g" node "sh0006" node "sh0007"
+agsafeset edge e3 "arrowtail" "none" ""
+agsafeset edge e3 "arrowhead" "none" ""
+agsafeset edge e3 "minlen" "1" ""
+gvContext
+gvLayoutJobs graph "g"
+phase rank
+graph "g" minrank 0 maxrank 2
+node "sh0006" rank 1
+node "sh0007" rank 2
+node "sh0008" rank 0
+node "sh0009" rank 2
+phase mincross
+rank 0 "sh0008"
+rank 1 "sh0006"
+rank 2 "sh0007" "sh0009"
+phase position
+node "sh0008" rank 0 coord 1.0 144.0 lw 10.0 rw 10.0 ht 20.0
+node "sh0006" rank 1 coord 1.0 92.0 lw 6.0 rw 6.0 ht 12.0
+node "sh0007" rank 2 coord -30.0 25.0 lw 12.0 rw 12.0 ht 24.0
+node "sh0009" rank 2 coord 33.0 25.0 lw 32.5 rw 32.5 ht 50.0
+graph "g" bb -42.0 0.0 65.5 154.0
+phase splines
+edge e1 bezier 0 sflag 0 eflag 0 sp 0.0 0.0 ep 0.0 0.0 points 4 1.0 133.8292293548584 1.0 123.34160770475864 1.0 106.54034418181982 1.0 98.13629238469093
+edge e2 bezier 0 sflag 0 eflag 0 sp 0.0 0.0 ep 0.0 0.0 points 4 3.510986328125 85.8995590209961 7.2828369140625 78.23798751831055 14.65509033203125 63.26309776306152 21.084381103515625 50.20360088348389
+edge e3 bezier 0 sflag 0 eflag 0 sp 0.0 0.0 ep 0.0 0.0 points 4 -1.4325180053710938 85.8995590209961 -6.399647414684296 75.48461025953293 -17.812050567474216 51.55537784239277 -24.613493374763493 37.29428808517332
+phase final
+graph "g" bb 0.0 0.0 107.5 154.0
+node "sh0006" coord 43.0 92.0 width 0.16666666666666666 height 0.16666666666666666 lw 6.0 rw 6.0 ht 12.0
+node "sh0007" coord 12.0 25.0 width 0.3333333333333333 height 0.3333333333333333 lw 12.0 rw 12.0 ht 24.0
+node "sh0008" coord 43.0 144.0 width 0.2777777777777778 height 0.2777777777777778 lw 10.0 rw 10.0 ht 20.0
+node "sh0009" coord 75.0 25.0 width 0.9027777777777778 height 0.6944444444444444 lw 32.5 rw 32.5 ht 50.0
+edge e1 bezier 0 sflag 0 eflag 0 sp 0.0 0.0 ep 0.0 0.0 points 4 43.0 133.8292293548584 43.0 123.34160770475864 43.0 106.54034418181982 43.0 98.13629238469093
+edge e2 bezier 0 sflag 0 eflag 0 sp 0.0 0.0 ep 0.0 0.0 points 4 45.510986328125 85.8995590209961 49.2828369140625 78.23798751831055 56.65509033203125 63.26309776306152 63.084381103515625 50.20360088348389
+edge e3 bezier 0 sflag 0 eflag 0 sp 0.0 0.0 ep 0.0 0.0 points 4 40.567481994628906 85.8995590209961 35.600352585315704 75.48461025953293 24.187949432525784 51.55537784239277 17.386506625236507 37.29428808517332

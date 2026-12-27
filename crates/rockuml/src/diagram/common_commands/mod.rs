@@ -217,7 +217,7 @@ fn namespace_separator<D: TitledDiagram + 'static>() -> Box<dyn Command<D>> {
             RegexTree::named(
                 1,
                 "SEPARATOR",
-                r"((?:none|null)|[\\]{2}|::|[^%pLN%s_$#\\{}<>%g])",
+                r"((?:none|null)|[\\]{2}|::|[^%pLN%s_$#{}<>%g])",
             ),
             RegexTree::end(),
         ]),

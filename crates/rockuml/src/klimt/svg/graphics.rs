@@ -78,6 +78,8 @@ pub(super) struct SvgGraphics {
     /// The background as the `<svg>` style gives it; none for gradients, which a rectangle paints instead.
     background_style: Option<String>,
     painted_background: bool,
+    /// Whether the shapes drawn now are hidden.
+    hidden: bool,
 }
 
 impl SvgGraphics {
@@ -104,6 +106,7 @@ impl SvgGraphics {
             gradients: Vec::new(),
             background_style: None,
             painted_background: false,
+            hidden: false,
             option,
         };
         graphics.stroke_width = graphics.length(1.0);
@@ -148,6 +151,10 @@ impl SvgGraphics {
         }
     }
 
+    pub(super) fn set_hidden(&mut self, hidden: bool) {
+        self.hidden = hidden;
+    }
+
     /// `None` and fully transparent colours paint nothing.
     pub(super) fn set_fill_color(&mut self, color: Option<&str>) {
         self.fill = fix_color(color);
@@ -170,6 +177,13 @@ impl SvgGraphics {
 
     fn current_group(&mut self) -> &mut XmlNode {
         self.open_elements.last_mut().unwrap_or(&mut self.g_root)
+    }
+
+    /// A hidden shape is left out, although the document still grows to cover it.
+    fn append_shape(&mut self, element: XmlNode) {
+        if !self.hidden {
+            self.current_group().append_child(element);
+        }
     }
 
     fn fill_me(&self, element: &mut XmlNode) {
@@ -232,7 +246,7 @@ impl SvgGraphics {
             element.set_attribute("rx", self.length(rx));
             element.set_attribute("ry", self.length(ry));
         }
-        self.current_group().append_child(element);
+        self.append_shape(element);
         self.ensure_visible(
             x + width + 2.0 * delta_shadow,
             y + height + 2.0 * delta_shadow,
@@ -246,7 +260,7 @@ impl SvgGraphics {
         element.set_attribute("x2", self.length(x2));
         element.set_attribute("y2", self.length(y2));
         self.style_me(&mut element, "");
-        self.current_group().append_child(element);
+        self.append_shape(element);
         self.ensure_visible(x1, y1);
         self.ensure_visible(x2, y2);
     }
@@ -268,7 +282,7 @@ impl SvgGraphics {
         self.fill_me(&mut element);
         self.style_me(&mut element, "");
         self.add_filter_shadow_id(&mut element, delta_shadow);
-        self.current_group().append_child(element);
+        self.append_shape(element);
         self.ensure_visible(
             x + x_radius + delta_shadow * 2.0,
             y + y_radius + delta_shadow * 2.0,
@@ -296,7 +310,7 @@ impl SvgGraphics {
         element.set_attribute("d", d);
         self.fill_me(&mut element);
         self.style_me(&mut element, "");
-        self.current_group().append_child(element);
+        self.append_shape(element);
         self.ensure_visible(x1, y1);
         self.ensure_visible(x2, y2);
     }
@@ -312,7 +326,7 @@ impl SvgGraphics {
         self.fill_me(&mut element);
         self.style_me(&mut element, "stroke-linejoin:miter;stroke-miterlimit:10;");
         self.add_filter_shadow_id(&mut element, delta_shadow);
-        self.current_group().append_child(element);
+        self.append_shape(element);
         for &(x, y) in points {
             self.ensure_visible(x + 2.0 * delta_shadow, y + 2.0 * delta_shadow);
         }
@@ -366,7 +380,7 @@ impl SvgGraphics {
         self.style_me(&mut element, "");
         self.fill_me(&mut element);
         self.add_filter_shadow_id(&mut element, delta_shadow);
-        self.current_group().append_child(element);
+        self.append_shape(element);
     }
 
     /// A glyph's outline moved by (`x`, `y`), filled without outline (`drawPathIterator`).
@@ -392,7 +406,7 @@ impl SvgGraphics {
         let mut element = XmlNode::new("path");
         element.set_attribute("d", d);
         self.fill_me(&mut element);
-        self.current_group().append_child(element);
+        self.append_shape(element);
     }
 
     /// A point of a path, which the document grows to cover with `shadow` to spare.
@@ -511,12 +525,12 @@ impl SvgGraphics {
             } else {
                 text.text.to_owned()
             };
-        if let Some(color) = &text.back_color {
+        if let Some(color) = text.back_color.as_ref().filter(|_| !self.hidden) {
             let filter = self.back_color_filter(color);
             element.set_attribute("filter", format!("url(#{filter})"));
         }
         element.set_text_content(&content);
-        self.current_group().append_child(element);
+        self.append_shape(element);
         self.ensure_visible(text.x, text.y);
         self.ensure_visible(text.x + text.text_length, text.y);
     }
@@ -597,7 +611,7 @@ impl SvgGraphics {
             "xlink:href",
             format!("data:image/png;base64,{}", BASE64_STANDARD.encode(png)),
         );
-        self.current_group().append_child(element);
+        self.append_shape(element);
         self.ensure_visible(x, y);
         self.ensure_visible(x + width, y + height);
     }
@@ -627,7 +641,7 @@ impl SvgGraphics {
             "xlink:href",
             format!("data:image/svg+xml;base64,{}", BASE64_STANDARD.encode(svg)),
         );
-        self.current_group().append_child(element);
+        self.append_shape(element);
         self.ensure_visible(x, y);
         self.ensure_visible(
             x + f64::from(image.data_width()),

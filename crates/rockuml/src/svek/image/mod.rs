@@ -22,6 +22,7 @@ mod entity_image_state_common;
 mod entity_image_state_empty_description;
 mod entity_image_synchro_bar;
 mod entity_image_tips;
+mod entity_image_transition_label;
 mod json;
 mod lollipop;
 mod map;
@@ -57,6 +58,7 @@ pub(crate) use entity_image_state_empty_description::EntityImageStateEmptyDescri
 pub(crate) use entity_image_state2::EntityImageState2;
 pub(crate) use entity_image_synchro_bar::EntityImageSynchroBar;
 pub(crate) use entity_image_tips::EntityImageTips;
+pub(crate) use entity_image_transition_label::EntityImageTransitionLabel;
 pub(crate) use json::EntityImageJson;
 pub(crate) use lollipop::EntityImageLollipopInterface;
 pub(crate) use map::EntityImageMap;

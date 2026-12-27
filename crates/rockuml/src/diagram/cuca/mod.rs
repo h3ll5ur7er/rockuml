@@ -560,6 +560,7 @@ impl CucaDiagram {
         self.hides2
             .iter()
             .fold(false, |hidden, hide| hide.apply(hidden, leaf, self))
+            || self.is_orphaned_transition_label(leaf)
     }
 
     /// Whether `remove` commands remove the entity; a note on a single entity shares its fate.
@@ -573,6 +574,20 @@ impl CucaDiagram {
         self.removed
             .iter()
             .fold(false, |result, hide| hide.apply(result, leaf, self))
+            || self.is_orphaned_transition_label(leaf)
+    }
+
+    /// Whether a link's label drawn as a node lost an end of the link: `remove` and `hide` do not match the
+    /// label itself, which would be left with an arrow to nowhere.
+    fn is_orphaned_transition_label(&self, leaf: EntityId) -> bool {
+        self.entity(leaf).get_leaf_type() == Some(LeafType::StateTransitionLabel)
+            && self
+                .get_links()
+                .filter(|link| link.contains(leaf))
+                .map(|link| link.get_other(leaf))
+                .filter(|other| *other != leaf)
+                .map(|other| self.entity(other))
+                .any(|other| other.is_removed(self) || other.is_hidden(self))
     }
 
     /// The entity a note is attached to, when the note has exactly one visible link and it goes to something

@@ -1,0 +1,755 @@
+DPI: 96
+dimension: [ 454.5000 ; 588.0000 ]
+scaleFactor: 1.0000
+seed: -5369278195399054243
+svgLinkTarget: _top
+hoverPathColorRGB: null
+preserveAspectRatio: none
+
+COMMENT: cluster P
+PATH:
+   - type: SEG_MOVETO
+     pt1: [ 2.5000 ; 0.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 16.8761 ; 0.0000 ]
+   - type: SEG_ARCTO
+     radius: [ 3.7500 ; 3.7500 ]
+     angle: 0.0
+     largeArcFlag: false
+     sweepFlag: true
+     dest: [ 19.3761 ; 2.5000 ]
+   - type: SEG_LINETO
+     pt1: [ 26.3761 ; 20.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 133.5000 ; 20.0000 ]
+   - type: SEG_ARCTO
+     radius: [ 2.5000 ; 2.5000 ]
+     angle: 0.0
+     largeArcFlag: false
+     sweepFlag: true
+     dest: [ 136.0000 ; 22.5000 ]
+   - type: SEG_LINETO
+     pt1: [ 136.0000 ; 292.5000 ]
+   - type: SEG_ARCTO
+     radius: [ 2.5000 ; 2.5000 ]
+     angle: 0.0
+     largeArcFlag: false
+     sweepFlag: true
+     dest: [ 133.5000 ; 295.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 2.5000 ; 295.0000 ]
+   - type: SEG_ARCTO
+     radius: [ 2.5000 ; 2.5000 ]
+     angle: 0.0
+     largeArcFlag: false
+     sweepFlag: true
+     dest: [ 0.0000 ; 292.5000 ]
+   - type: SEG_LINETO
+     pt1: [ 0.0000 ; 2.5000 ]
+   - type: SEG_ARCTO
+     radius: [ 2.5000 ; 2.5000 ]
+     angle: 0.0
+     largeArcFlag: false
+     sweepFlag: true
+     dest: [ 2.5000 ; 0.0000 ]
+  stroke: 0.0-0.0-1.5
+  shadow: 0
+  color: ff000000
+  backcolor: NULL_COLOR
+
+LINE:
+  pt1: [ 14.0000 ; 227.0000 ]
+  pt2: [ 40.3761 ; 227.0000 ]
+  stroke: 0.0-0.0-1.5
+  shadow: 0
+  color: ff000000
+
+TEXT:
+  text: P
+  position: [ 18.0000 ; 219.8889 ]
+  orientation: 0
+  font: SansSerif.bold/14 [BOLD]
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+COMMENT: entity A
+RECTANGLE:
+  pt1: [ 360.5000 ; 75.0000 ]
+  pt2: [ 413.7425 ; 119.0000 ]
+  xCorner: 5
+  yCorner: 5
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff181818
+  backcolor: fff1f1f1
+
+RECTANGLE:
+  pt1: [ 393.7425 ; 80.0000 ]
+  pt2: [ 408.7425 ; 90.0000 ]
+  xCorner: 0
+  yCorner: 0
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff181818
+  backcolor: fff1f1f1
+
+RECTANGLE:
+  pt1: [ 391.7425 ; 82.0000 ]
+  pt2: [ 395.7425 ; 84.0000 ]
+  xCorner: 0
+  yCorner: 0
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff181818
+  backcolor: fff1f1f1
+
+RECTANGLE:
+  pt1: [ 391.7425 ; 86.0000 ]
+  pt2: [ 395.7425 ; 88.0000 ]
+  xCorner: 0
+  yCorner: 0
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff181818
+  backcolor: fff1f1f1
+
+TEXT:
+  text: A
+  position: [ 375.5000 ; 105.8889 ]
+  orientation: 0
+  font: SansSerif.plain/14 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+COMMENT: entity B
+RECTANGLE:
+  pt1: [ 315.5000 ; 248.0000 ]
+  pt2: [ 368.7419 ; 292.0000 ]
+  xCorner: 5
+  yCorner: 5
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff181818
+  backcolor: fff1f1f1
+
+RECTANGLE:
+  pt1: [ 348.7419 ; 253.0000 ]
+  pt2: [ 363.7419 ; 263.0000 ]
+  xCorner: 0
+  yCorner: 0
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff181818
+  backcolor: fff1f1f1
+
+RECTANGLE:
+  pt1: [ 346.7419 ; 255.0000 ]
+  pt2: [ 350.7419 ; 257.0000 ]
+  xCorner: 0
+  yCorner: 0
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff181818
+  backcolor: fff1f1f1
+
+RECTANGLE:
+  pt1: [ 346.7419 ; 259.0000 ]
+  pt2: [ 350.7419 ; 261.0000 ]
+  xCorner: 0
+  yCorner: 0
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff181818
+  backcolor: fff1f1f1
+
+TEXT:
+  text: B
+  position: [ 330.5000 ; 278.8889 ]
+  orientation: 0
+  font: SansSerif.plain/14 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+RECTANGLE:
+  pt1: [ 310.0000 ; 156.0000 ]
+  pt2: [ 374.4721 ; 177.0000 ]
+  xCorner: 5
+  yCorner: 5
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: NULL_COLOR
+  backcolor: NULL_COLOR
+
+TEXT:
+  text: uses
+  position: [ 314.0000 ; 170.1111 ]
+  orientation: 0
+  font: SansSerif.plain/13 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+COMMENT: entity C
+RECTANGLE:
+  pt1: [ 322.5000 ; 529.0000 ]
+  pt2: [ 375.7438 ; 573.0000 ]
+  xCorner: 5
+  yCorner: 5
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff181818
+  backcolor: fff1f1f1
+
+RECTANGLE:
+  pt1: [ 355.7438 ; 534.0000 ]
+  pt2: [ 370.7438 ; 544.0000 ]
+  xCorner: 0
+  yCorner: 0
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff181818
+  backcolor: fff1f1f1
+
+RECTANGLE:
+  pt1: [ 353.7438 ; 536.0000 ]
+  pt2: [ 357.7438 ; 538.0000 ]
+  xCorner: 0
+  yCorner: 0
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff181818
+  backcolor: fff1f1f1
+
+RECTANGLE:
+  pt1: [ 353.7438 ; 540.0000 ]
+  pt2: [ 357.7438 ; 542.0000 ]
+  xCorner: 0
+  yCorner: 0
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff181818
+  backcolor: fff1f1f1
+
+TEXT:
+  text: C
+  position: [ 337.5000 ; 559.8889 ]
+  orientation: 0
+  font: SansSerif.plain/14 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+RECTANGLE:
+  pt1: [ 392.5000 ; 156.0000 ]
+  pt2: [ 447.9000 ; 177.0000 ]
+  xCorner: 5
+  yCorner: 5
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: NULL_COLOR
+  backcolor: NULL_COLOR
+
+TEXT:
+  text: owns
+  position: [ 396.5000 ; 170.1111 ]
+  orientation: 0
+  font: SansSerif.plain/13 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+COMMENT: entity D
+RECTANGLE:
+  pt1: [ 166.5000 ; 345.0000 ]
+  pt2: [ 219.7431 ; 389.0000 ]
+  xCorner: 5
+  yCorner: 5
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff181818
+  backcolor: fff1f1f1
+
+RECTANGLE:
+  pt1: [ 199.7431 ; 350.0000 ]
+  pt2: [ 214.7431 ; 360.0000 ]
+  xCorner: 0
+  yCorner: 0
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff181818
+  backcolor: fff1f1f1
+
+RECTANGLE:
+  pt1: [ 197.7431 ; 352.0000 ]
+  pt2: [ 201.7431 ; 354.0000 ]
+  xCorner: 0
+  yCorner: 0
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff181818
+  backcolor: fff1f1f1
+
+RECTANGLE:
+  pt1: [ 197.7431 ; 356.0000 ]
+  pt2: [ 201.7431 ; 358.0000 ]
+  xCorner: 0
+  yCorner: 0
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff181818
+  backcolor: fff1f1f1
+
+TEXT:
+  text: D
+  position: [ 181.5000 ; 375.8889 ]
+  orientation: 0
+  font: SansSerif.plain/14 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+RECTANGLE:
+  pt1: [ 219.0000 ; 447.0000 ]
+  pt2: [ 299.2564 ; 481.0000 ]
+  xCorner: 5
+  yCorner: 5
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: NULL_COLOR
+  backcolor: NULL_COLOR
+
+TEXT:
+  text: back
+  position: [ 229.5373 ; 461.1111 ]
+  orientation: 0
+  font: SansSerif.plain/13 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+TEXT:
+  text: again
+  position: [ 223.0000 ; 474.1111 ]
+  orientation: 0
+  font: SansSerif.plain/13 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+COMMENT: entity Use
+ELLIPSE:
+  pt1: [ 359.0000 ; 12.0000 ]
+  pt2: [ 414.5545 ; 37.7990 ]
+  start: 0.0
+  extend: 0.0
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff181818
+  backcolor: fff1f1f1
+
+TEXT:
+  text: Use
+  position: [ 369.2571 ; 28.3995 ]
+  orientation: 0
+  font: SansSerif.plain/14 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+COMMENT: entity E
+RECTANGLE:
+  pt1: [ 46.5000 ; 248.0000 ]
+  pt2: [ 99.8805 ; 292.0000 ]
+  xCorner: 5
+  yCorner: 5
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff181818
+  backcolor: fff1f1f1
+
+RECTANGLE:
+  pt1: [ 79.8805 ; 253.0000 ]
+  pt2: [ 94.8805 ; 263.0000 ]
+  xCorner: 0
+  yCorner: 0
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff181818
+  backcolor: fff1f1f1
+
+RECTANGLE:
+  pt1: [ 77.8805 ; 255.0000 ]
+  pt2: [ 81.8805 ; 257.0000 ]
+  xCorner: 0
+  yCorner: 0
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff181818
+  backcolor: fff1f1f1
+
+RECTANGLE:
+  pt1: [ 77.8805 ; 259.0000 ]
+  pt2: [ 81.8805 ; 261.0000 ]
+  xCorner: 0
+  yCorner: 0
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff181818
+  backcolor: fff1f1f1
+
+TEXT:
+  text: E
+  position: [ 61.5000 ; 278.8889 ]
+  orientation: 0
+  font: SansSerif.plain/14 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+COMMENT: entity F
+RECTANGLE:
+  pt1: [ 55.5000 ; 442.0000 ]
+  pt2: [ 108.8798 ; 486.0000 ]
+  xCorner: 5
+  yCorner: 5
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff181818
+  backcolor: fff1f1f1
+
+RECTANGLE:
+  pt1: [ 88.8798 ; 447.0000 ]
+  pt2: [ 103.8798 ; 457.0000 ]
+  xCorner: 0
+  yCorner: 0
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff181818
+  backcolor: fff1f1f1
+
+RECTANGLE:
+  pt1: [ 86.8798 ; 449.0000 ]
+  pt2: [ 90.8798 ; 451.0000 ]
+  xCorner: 0
+  yCorner: 0
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff181818
+  backcolor: fff1f1f1
+
+RECTANGLE:
+  pt1: [ 86.8798 ; 453.0000 ]
+  pt2: [ 90.8798 ; 455.0000 ]
+  xCorner: 0
+  yCorner: 0
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff181818
+  backcolor: fff1f1f1
+
+TEXT:
+  text: F
+  position: [ 70.5000 ; 472.8889 ]
+  orientation: 0
+  font: SansSerif.plain/14 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+RECTANGLE:
+  pt1: [ 30.0000 ; 355.0000 ]
+  pt2: [ 134.0600 ; 376.0000 ]
+  xCorner: 5
+  yCorner: 5
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: NULL_COLOR
+  backcolor: NULL_COLOR
+
+TEXT:
+  text: inside
+  position: [ 34.0000 ; 369.1111 ]
+  orientation: 0
+  font: SansSerif.plain/13 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+PATH:
+   - type: SEG_MOVETO
+     pt1: [ 367.2540 ; 113.0772 ]
+   - type: SEG_CUBICTO
+     pt1: [ 359.3965 ; 125.1254 ]
+     pt2: [ 349.8515 ; 139.7610 ]
+     pt3: [ 343.3930 ; 149.6640 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+  backcolor: NULL_COLOR
+
+POLYGON:
+  points:
+   - [ 342.0000 ; 247.7314 ]
+   - [ 346.0000 ; 238.7314 ]
+   - [ 342.0000 ; 242.7314 ]
+   - [ 338.0000 ; 238.7314 ]
+   - [ 342.0000 ; 247.7314 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+  backcolor: ff181818
+
+PATH:
+   - type: SEG_MOVETO
+     pt1: [ 336.0000 ; 174.0838 ]
+   - type: SEG_CUBICTO
+     pt1: [ 336.0000 ; 190.3565 ]
+     pt2: [ 336.0000 ; 216.0212 ]
+     pt3: [ 336.0000 ; 236.7314 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+  backcolor: NULL_COLOR
+
+POLYGON:
+  points:
+   - [ 397.0804 ; 119.0772 ]
+   - [ 396.0606 ; 126.2158 ]
+   - [ 402.2579 ; 129.9028 ]
+   - [ 403.2777 ; 122.7642 ]
+   - [ 397.0804 ; 119.0772 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff0000ff
+  backcolor: NULL_COLOR
+
+PATH:
+   - type: SEG_MOVETO
+     pt1: [ 396.2579 ; 123.9028 ]
+   - type: SEG_CUBICTO
+     pt1: [ 402.0200 ; 135.9510 ]
+     pt2: [ 403.8422 ; 139.7610 ]
+     pt3: [ 408.5784 ; 149.6640 ]
+  stroke: 7.0-7.0-1.0
+  shadow: 0
+  color: ff0000ff
+  backcolor: NULL_COLOR
+
+EMPTY:
+  pt1: [ 383.0804 ; 119.0772 ]
+  pt2: [ 397.3677 ; 134.0772 ]
+
+TEXT:
+  text: 1
+  position: [ 384.0804 ; 130.1883 ]
+  orientation: 0
+  font: SansSerif.plain/13 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+POLYGON:
+  points:
+   - [ 375.8421 ; 532.8801 ]
+   - [ 385.4381 ; 530.6627 ]
+   - [ 379.8366 ; 529.8729 ]
+   - [ 380.6265 ; 524.2714 ]
+   - [ 375.8421 ; 532.8801 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff0000ff
+  backcolor: ff0000ff
+
+PATH:
+   - type: SEG_MOVETO
+     pt1: [ 414.0000 ; 174.0984 ]
+   - type: SEG_CUBICTO
+     pt1: [ 414.0000 ; 192.5512 ]
+     pt2: [ 414.0000 ; 230.7083 ]
+     pt3: [ 414.0000 ; 263.0000 ]
+   - type: SEG_CUBICTO
+     pt1: [ 414.0000 ; 263.0000 ]
+     pt2: [ 414.0000 ; 263.0000 ]
+     pt3: [ 414.0000 ; 459.0000 ]
+   - type: SEG_CUBICTO
+     pt1: [ 414.0000 ; 487.6494 ]
+     pt2: [ 393.9426 ; 508.7365 ]
+     pt3: [ 373.8366 ; 523.8729 ]
+  stroke: 7.0-7.0-1.0
+  shadow: 0
+  color: ff0000ff
+  backcolor: NULL_COLOR
+
+EMPTY:
+  pt1: [ 375.8421 ; 517.8801 ]
+  pt2: [ 422.0143 ; 532.8801 ]
+
+TEXT:
+  text: many
+  position: [ 376.8421 ; 528.9912 ]
+  orientation: 0
+  font: SansSerif.plain/13 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+POLYGON:
+  points:
+   - [ 348.4701 ; 528.8795 ]
+   - [ 352.2431 ; 519.7820 ]
+   - [ 348.3447 ; 523.8811 ]
+   - [ 344.2456 ; 519.9827 ]
+   - [ 348.4701 ; 528.8795 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+  backcolor: ff181818
+
+PATH:
+   - type: SEG_MOVETO
+     pt1: [ 336.5377 ; 286.4294 ]
+   - type: SEG_CUBICTO
+     pt1: [ 337.8438 ; 338.4903 ]
+     pt2: [ 341.0465 ; 466.1406 ]
+     pt3: [ 342.3447 ; 517.8811 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+  backcolor: NULL_COLOR
+
+EMPTY:
+  pt1: [ 345.0000 ; 407.0000 ]
+  pt2: [ 401.3810 ; 424.0000 ]
+
+EMPTY:
+  pt1: [ 346.0000 ; 408.0000 ]
+  pt2: [ 400.3810 ; 423.0000 ]
+
+TEXT:
+  text: plain
+  position: [ 347.0000 ; 419.1111 ]
+  orientation: 0
+  font: SansSerif.plain/13 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+PATH:
+   - type: SEG_MOVETO
+     pt1: [ 270.3529 ; 475.3889 ]
+   - type: SEG_CUBICTO
+     pt1: [ 284.6553 ; 488.8967 ]
+     pt2: [ 305.0412 ; 508.1500 ]
+     pt3: [ 320.5793 ; 522.8249 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+  backcolor: NULL_COLOR
+
+POLYGON:
+  points:
+   - [ 207.6475 ; 389.0836 ]
+   - [ 209.4975 ; 398.7571 ]
+   - [ 210.5003 ; 393.1899 ]
+   - [ 216.0676 ; 394.1927 ]
+   - [ 207.6475 ; 389.0836 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+  backcolor: ff181818
+
+PATH:
+   - type: SEG_MOVETO
+     pt1: [ 204.5003 ; 387.1899 ]
+   - type: SEG_CUBICTO
+     pt1: [ 216.6529 ; 404.6822 ]
+     pt2: [ 230.8215 ; 425.0764 ]
+     pt3: [ 241.8786 ; 440.9920 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+  backcolor: NULL_COLOR
+
+POLYGON:
+  points:
+   - [ 387.0000 ; 74.8968 ]
+   - [ 391.0000 ; 65.8968 ]
+   - [ 387.0000 ; 69.8968 ]
+   - [ 383.0000 ; 65.8968 ]
+   - [ 387.0000 ; 74.8968 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+  backcolor: ff181818
+
+PATH:
+   - type: SEG_MOVETO
+     pt1: [ 381.0000 ; 32.1931 ]
+   - type: SEG_CUBICTO
+     pt1: [ 381.0000 ; 42.2991 ]
+     pt2: [ 381.0000 ; 51.8986 ]
+     pt3: [ 381.0000 ; 63.8968 ]
+  stroke: 0.0-0.0-2.0
+  shadow: 0
+  color: ff181818
+  backcolor: NULL_COLOR
+
+PATH:
+   - type: SEG_MOVETO
+     pt1: [ 68.9974 ; 286.0836 ]
+   - type: SEG_CUBICTO
+     pt1: [ 70.8306 ; 305.4345 ]
+     pt2: [ 73.4764 ; 333.3619 ]
+     pt3: [ 74.9347 ; 348.7556 ]
+  stroke: 7.0-7.0-1.0
+  shadow: 0
+  color: ff181818
+  backcolor: NULL_COLOR
+
+POLYGON:
+  points:
+   - [ 82.0000 ; 441.6727 ]
+   - [ 86.0000 ; 432.6727 ]
+   - [ 82.0000 ; 436.6727 ]
+   - [ 78.0000 ; 432.6727 ]
+   - [ 82.0000 ; 441.6727 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+  backcolor: ff181818
+
+PATH:
+   - type: SEG_MOVETO
+     pt1: [ 76.0000 ; 373.2708 ]
+   - type: SEG_CUBICTO
+     pt1: [ 76.0000 ; 388.6054 ]
+     pt2: [ 76.0000 ; 411.3428 ]
+     pt3: [ 76.0000 ; 430.6727 ]
+  stroke: 7.0-7.0-1.0
+  shadow: 0
+  color: ff181818
+  backcolor: NULL_COLOR
+
+POLYGON:
+  points:
+   - [ 177.9587 ; 344.6727 ]
+   - [ 176.0404 ; 335.0125 ]
+   - [ 175.0769 ; 340.5867 ]
+   - [ 169.5027 ; 339.6233 ]
+   - [ 177.9587 ; 344.6727 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+  backcolor: ff181818
+
+PATH:
+   - type: SEG_MOVETO
+     pt1: [ 144.1137 ; 299.1911 ]
+   - type: SEG_CUBICTO
+     pt1: [ 144.2344 ; 299.3623 ]
+     pt2: [ 144.3554 ; 299.5337 ]
+     pt3: [ 144.4765 ; 299.7054 ]
+   - type: SEG_CUBICTO
+     pt1: [ 144.9608 ; 300.3922 ]
+     pt2: [ 145.4479 ; 301.0829 ]
+     pt3: [ 145.9373 ; 301.7767 ]
+   - type: SEG_CUBICTO
+     pt1: [ 146.9160 ; 303.1645 ]
+     pt2: [ 147.9038 ; 304.5651 ]
+     pt3: [ 148.8971 ; 305.9735 ]
+   - type: SEG_CUBICTO
+     pt1: [ 156.8436 ; 317.2409 ]
+     pt2: [ 162.2606 ; 324.9217 ]
+     pt3: [ 169.0769 ; 334.5867 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+  backcolor: NULL_COLOR
+

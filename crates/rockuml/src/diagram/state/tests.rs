@@ -266,17 +266,20 @@ fn set_separator_none_keeps_dotted_names_whole() {
 }
 
 #[test]
-fn labelled_transitions_drawn_as_nodes_are_not_ported() {
-    let not_ported = |lines: &[&str]| parse(lines).unwrap().cuca.titled.not_ported_part();
-    assert!(not_ported(&["A -[node]-> B"]).is_none());
-    assert!(not_ported(&["A -[#red,node]-> B : hello"]).is_some());
-    assert!(
-        not_ported(&[
-            "skinparam stateDiagramEdgeLabelStyle node",
-            "A --> B : hello"
-        ])
-        .is_some()
-    );
+fn a_transition_label_drawn_as_a_node_splits_the_transition() {
+    let links = |lines: &[&str]| parse(lines).unwrap().cuca.get_link_ids().len();
+    assert_eq!(links(&["A -[node]-> B"]), 1);
+    assert_eq!(links(&["A -[#red,node]-> B : hello"]), 2);
+    let setting = "skinparam stateDiagramEdgeLabelStyle node";
+    assert_eq!(links(&[setting, "A --> B : hello"]), 2);
+    assert_eq!(links(&[setting, "A -[nonode]-> B : hello"]), 1);
+}
+
+#[test]
+fn the_same_transition_twice_makes_two_label_nodes() {
+    let transition = "A -[node]-> B : hello";
+    let diagram = parse(&[transition, transition]).unwrap();
+    assert_eq!(diagram.cuca.leafs().len(), 4);
 }
 
 #[test]

@@ -1,0 +1,19 @@
+@startuml
+package core as "The core" {
+  class Kernel
+}
+package "Outer world" as world #lightblue {
+  class User
+}
+package plain$1 {
+  class Plain
+}
++package "Quoted" <<Folder>> {
+  class Quoted
+}
+package core {
+  class Second
+}
+User --> core
+world --> Plain
+@enduml

@@ -81,6 +81,8 @@ pub struct UParam {
     pub stroke: UStroke,
     /// Where on the document drawing is limited to.
     pub clip: Option<UClip>,
+    /// Shapes take their room but are not painted (`UHidden`).
+    pub hidden: bool,
 }
 
 /// Receives the shapes of one output document.
@@ -120,6 +122,8 @@ pub(crate) enum UChange {
     Stroke(UStroke),
     /// Given where the surface is.
     Clip(UClip),
+    /// Nothing is painted from here on (`UHidden.HIDDEN`).
+    Hidden,
     /// Separators drawn on the result are drawn by this drawer, placed where the surface is (PlantUML wraps
     /// the surface in an `AbstractUGraphicHorizontalLine`).
     HorizontalLineDrawer(Rc<dyn HorizontalLineDrawer>),
@@ -282,6 +286,7 @@ impl UGraphic {
                     backcolor: HColor::NONE,
                     stroke: UStroke::SIMPLE,
                     clip: None,
+                    hidden: false,
                 },
                 stencil: None,
             }),
@@ -372,6 +377,12 @@ impl UGraphic {
     #[must_use]
     pub fn with_stroke(&self, stroke: UStroke) -> Self {
         self.apply(stroke)
+    }
+
+    /// What is drawn takes its room without being painted.
+    #[must_use]
+    pub(crate) fn hidden(&self) -> Self {
+        self.apply(UChange::Hidden)
     }
 
     /// Drawing is limited to `clip`, given where this surface is.
@@ -486,6 +497,7 @@ impl Surface {
             UChange::Clip(clip) => {
                 copy.param.clip = Some(clip.translate(self.translate.dx, self.translate.dy));
             }
+            UChange::Hidden => copy.param.hidden = true,
             UChange::HorizontalLineDrawer(drawer) => {
                 copy.stencil = Some(StencilFrame {
                     drawer,

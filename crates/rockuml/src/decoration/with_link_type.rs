@@ -35,8 +35,8 @@ pub(crate) trait WithLinkType {
                     self.go_single();
                 } else if s.eq_ignore_ascii_case("plain") {
                     // A plain line is the default.
-                } else if s.eq_ignore_ascii_case("node") {
-                    // Only the state command reads it, from the arrow itself.
+                } else if s.eq_ignore_ascii_case("node") || s.eq_ignore_ascii_case("nonode") {
+                    // Only the commands making labels nodes read them, from the arrow itself.
                 } else if s.eq_ignore_ascii_case("norank") {
                     self.go_norank();
                 } else if let Some(thickness) = s.strip_prefix("thickness=") {

@@ -8,7 +8,6 @@ use super::scale::Scale;
 use super::{DEFAULT_DPI, ExportSettings, NotYetPorted, UmlSource, parse_digits};
 use crate::abel::DisplayPositioned;
 use crate::command::CommandResult;
-use crate::command::unported::NotPortedCommands;
 use crate::creole::{CreoleParser, Display, SheetBlock1, SheetBlock2};
 use crate::klimt::blocks::{DecorateEntityImage, Decoration, TextBlockBordered, TextBlockMarged};
 use crate::warning::{Warning, Warnings};
@@ -183,12 +182,6 @@ pub(super) trait TitledDiagram {
     ) -> CommandResult {
         self.titled().set_legend(legend, vertical);
         Ok(())
-    }
-}
-
-impl<D: TitledDiagram> NotPortedCommands for D {
-    fn command_not_ported(&mut self, command: &'static str) {
-        self.titled().not_ported(NotYetPorted(command));
     }
 }
 

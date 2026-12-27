@@ -661,7 +661,7 @@ pub(super) fn layout_new_line() -> Box<dyn Command<ClassDiagram>> {
     )))
 }
 
-/// PlantUML's `CommandPackage`: `package name {` or `package "Display" as name {`.
+/// PlantUML's `CommandPackage`: `package name {`, `package "Display" as name {` or `package name as "Display" {`.
 pub(super) fn package() -> Box<dyn Command<ClassDiagram>> {
     Box::new(SingleLine(Package(RegexTree::concat(vec![
         RegexTree::start(),
@@ -673,13 +673,24 @@ pub(super) fn package() -> Box<dyn Command<ClassDiagram>> {
         RegexTree::spaces_zero_or_more(),
         RegexTree::named(1, "TYPE", r"(package)"),
         RegexTree::spaces_one_or_more(),
-        RegexTree::named(1, "NAME", r"([%g][^%g]+[%g]|[^#%s{}]*)"),
-        RegexTree::optional(RegexTree::concat(vec![
-            RegexTree::spaces_one_or_more(),
-            RegexTree::leaf(r"as"),
-            RegexTree::spaces_one_or_more(),
-            RegexTree::named(1, "AS", r"([%pLN_.]+)"),
-        ])),
+        RegexTree::or(vec![
+            RegexTree::concat(vec![
+                RegexTree::named(1, "CODE1", r"([%pLN_.$]*|[%g][^%g]+[%g])"),
+                RegexTree::optional(RegexTree::concat(vec![
+                    RegexTree::spaces_one_or_more(),
+                    RegexTree::leaf(r"as"),
+                    RegexTree::spaces_one_or_more(),
+                    RegexTree::named(1, "DISPLAY1", r"([%g][^%g]+[%g])"),
+                ])),
+            ]),
+            RegexTree::concat(vec![
+                RegexTree::named(1, "DISPLAY2", r"([%g][^%g]+[%g])"),
+                RegexTree::spaces_one_or_more(),
+                RegexTree::leaf(r"as"),
+                RegexTree::spaces_one_or_more(),
+                RegexTree::named(1, "CODE2", r"([%pLN_.]+)"),
+            ]),
+        ]),
         RegexTree::spaces_zero_or_more(),
         stereo::tags_pattern("TAGS1"),
         stereo::optional_pattern("STEREOTYPE"),
@@ -712,18 +723,15 @@ impl SingleLineCommand<ClassDiagram> for Package {
         arg: &RegexResult,
     ) -> CommandResult {
         let cuca = diagram.cuca();
-        let name = without_quotes_or_brackets(arg.get("NAME", 0).unwrap_or_default());
-        let (quark, display) = match arg.get("AS", 0) {
-            None if name.is_empty() => return Err(CommandError::new("Error in name")),
-            None => {
-                let quark = cuca.quark_in_context(false, ClassDiagram::clean_id(name))?;
-                (quark, cuca.quark(quark).get_name().to_owned())
-            }
-            Some(code) => (
-                cuca.quark_in_context(false, ClassDiagram::clean_id(code))?,
-                name.to_owned(),
-            ),
-        };
+        let code = without_quotes_or_brackets(arg.get_lazzy("CODE", 0).unwrap_or_default());
+        if code.is_empty() {
+            return Err(CommandError::new("Error in name"));
+        }
+        let quark = cuca.quark_in_context(false, ClassDiagram::clean_id(code))?;
+        let display = arg
+            .get_lazzy("DISPLAY", 0)
+            .map_or_else(|| cuca.quark(quark).get_name(), without_quotes_or_brackets)
+            .to_owned();
         let stereotype = arg.get("STEREOTYPE", 0);
         let skin = cuca.skin();
         let usymbol = stereotype.and_then(|stereotype| {

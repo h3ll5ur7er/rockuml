@@ -1,0 +1,75 @@
+cgraph-dump 1
+graph "g" nodes 7 edges 2
+subgraph "cluster6" parent "g" seq 1 nodes "sh0010" "sh0011" "zent0001"
+subgraph "cluster12" parent "g" seq 2 nodes "sh0016" "zent0003"
+subgraph "cluster17" parent "g" seq 3 nodes "sh0021"
+subgraph "cluster22" parent "g" seq 4 nodes "sh0026"
+graph ids "g" "cluster6" "cluster12" "cluster17" "cluster22"
+node ids "sh0010" "sh0011" "sh0016" "sh0021" "sh0026" "zent0001" "zent0003"
+in "g" node "sh0010" out in edges degree 0 0
+in "g" node "sh0011" out in edges degree 0 0
+in "g" node "sh0016" out e1> in edges e1> degree 0 1
+in "g" node "sh0021" out in e2< edges e2< degree 1 0
+in "g" node "sh0026" out in edges degree 0 0
+in "g" node "zent0001" out in e1< edges e1< degree 1 0
+in "g" node "zent0003" out e2> in edges e2> degree 0 1
+in "cluster6" node "sh0010" out in edges degree 0 0
+in "cluster6" node "sh0011" out in edges degree 0 0
+in "cluster6" node "zent0001" out in edges degree 0 0
+in "cluster12" node "sh0016" out in edges degree 0 0
+in "cluster12" node "zent0003" out in edges degree 0 0
+in "cluster17" node "sh0021" out in edges degree 0 0
+in "cluster22" node "sh0026" out in edges degree 0 0
+find e1> forward e1< backward none
+find e2> forward e2< backward none
+induce "cluster6"
+in "cluster6" node "sh0010" out in edges degree 0 0
+in "cluster6" node "sh0011" out in edges degree 0 0
+in "cluster6" node "zent0001" out in edges degree 0 0
+induce "cluster12"
+in "cluster12" node "sh0016" out in edges degree 0 0
+in "cluster12" node "zent0003" out in edges degree 0 0
+induce "cluster17"
+in "cluster17" node "sh0021" out in edges degree 0 0
+induce "cluster22"
+in "cluster22" node "sh0026" out in edges degree 0 0
+contains "cluster6" 1 1 0 0 0 1 0 0 0
+contains "cluster12" 0 0 1 0 0 0 1 0 0
+contains "cluster17" 0 0 0 1 0 0 0 0 0
+contains "cluster22" 0 0 0 0 1 0 0 0 0
+attr "g" "margin" "16"
+attr "cluster6" "label" "_dim_90_17_"
+attr "cluster6" "margin" "16"
+attr "sh0010" "shape" "box"
+attr "sh0010" "width" "1.539378365502478"
+attr "sh0010" "height" "0.6666666666666666"
+attr "sh0011" "shape" "box"
+attr "sh0011" "width" "1.805183601767771"
+attr "sh0011" "height" "0.6666666666666666"
+attr "cluster12" "label" "_dim_182_17_"
+attr "cluster12" "margin" "16"
+attr "sh0016" "shape" "box"
+attr "sh0016" "width" "1.1106636831512597"
+attr "sh0016" "height" "0.6666666666666666"
+attr "cluster17" "label" "_dim_119_17_"
+attr "cluster17" "margin" "16"
+attr "sh0021" "shape" "box"
+attr "sh0021" "width" "1.6266803219054882"
+attr "sh0021" "height" "0.6666666666666666"
+attr "cluster22" "label" "_dim_118_18_"
+attr "cluster22" "margin" "16"
+attr "sh0026" "shape" "box"
+attr "sh0026" "width" "1.9434715747789697"
+attr "sh0026" "height" "0.6666666666666666"
+attr "zent0001" "shape" "box"
+attr "zent0001" "width" "0.1"
+attr "zent0001" "height" "0.1"
+attr e1> "arrowtail" "none"
+attr e1> "arrowhead" "none"
+attr e1> "minlen" "1"
+attr "zent0003" "shape" "box"
+attr "zent0003" "width" "0.1"
+attr "zent0003" "height" "0.1"
+attr e2> "arrowtail" "none"
+attr e2> "arrowhead" "none"
+attr e2> "minlen" "1"

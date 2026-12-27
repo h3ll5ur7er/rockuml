@@ -176,13 +176,12 @@ pub(crate) fn puml_resource(full_name: &str) -> Option<Vec<u8>> {
 
 /// The folder names of all libraries, sorted.
 pub(crate) fn library_names() -> Vec<String> {
-    let mut names: Vec<String> = assets::get("stdlib/home.spm")
-        .map_or_default(|home| {
-            String::from_utf8_lossy(home)
-                .lines()
-                .map(str::to_owned)
-                .collect()
-        });
+    let mut names: Vec<String> = assets::get("stdlib/home.spm").map_or_default(|home| {
+        String::from_utf8_lossy(home)
+            .lines()
+            .map(str::to_owned)
+            .collect()
+    });
     names.sort();
     names.dedup();
     names

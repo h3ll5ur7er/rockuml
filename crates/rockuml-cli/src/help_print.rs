@@ -101,10 +101,7 @@ fn sort_key(usage: &str) -> String {
         .collect::<String>()
         .to_lowercase();
     if usage.trim().starts_with("--") {
-        let first = only_letters
-            .chars()
-            .next()
-            .map_or_default(String::from);
+        let first = only_letters.chars().next().map_or_default(String::from);
         format!("{first}{only_letters}")
     } else {
         only_letters

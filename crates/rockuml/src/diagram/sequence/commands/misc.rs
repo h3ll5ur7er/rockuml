@@ -339,9 +339,7 @@ pub(super) fn newpage() -> Box<dyn Command<SequenceDiagram>> {
             ])),
         ],
         |diagram, location, arg| {
-            let display = arg
-                .get("LABEL", 0)
-                .map_or_default(Display::with_newlines);
+            let display = arg.get("LABEL", 0).map_or_default(Display::with_newlines);
             diagram.newpage(DisplayPositioned {
                 display,
                 alignment: HorizontalAlignment::Center,
@@ -418,9 +416,7 @@ pub(super) fn delay() -> Box<dyn Command<SequenceDiagram>> {
             RegexTree::optional(named(1, "LABEL", "(.*)(?:\\.{3}|\u{2026})")),
         ],
         |diagram, _, arg| {
-            let display = arg
-                .get("LABEL", 0)
-                .map_or_default(Display::with_newlines);
+            let display = arg.get("LABEL", 0).map_or_default(Display::with_newlines);
             diagram.delay(display);
             Ok(())
         },

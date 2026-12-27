@@ -42,6 +42,7 @@ pub(crate) enum LeafType {
     StateChoice,
     StateForkJoin,
     StateTransitionLabel,
+    Junction,
     Block,
     Entity,
     Domain,
@@ -57,7 +58,7 @@ pub(crate) enum LeafType {
 
 impl LeafType {
     /// Every type, in declaration order.
-    const ALL: [Self; 51] = [
+    const ALL: [Self; 52] = [
         Self::EmptyPackage,
         Self::AbstractClass,
         Self::Class,
@@ -98,6 +99,7 @@ impl LeafType {
         Self::StateChoice,
         Self::StateForkJoin,
         Self::StateTransitionLabel,
+        Self::Junction,
         Self::Block,
         Self::Entity,
         Self::Domain,
@@ -154,6 +156,7 @@ impl LeafType {
             Self::StateChoice => "STATE_CHOICE",
             Self::StateForkJoin => "STATE_FORK_JOIN",
             Self::StateTransitionLabel => "STATE_TRANSITION_LABEL",
+            Self::Junction => "JUNCTION",
             Self::Block => "BLOCK",
             Self::Entity => "ENTITY",
             Self::Domain => "DOMAIN",

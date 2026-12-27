@@ -7,7 +7,6 @@ pub(crate) mod factory;
 mod multiline;
 mod single_line;
 mod ubrex_single_line;
-pub(crate) mod unported;
 
 pub(crate) use bloc_lines::BlocLines;
 pub(crate) use char_inspector::{CharInspector, PastTheEnd};

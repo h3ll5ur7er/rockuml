@@ -331,6 +331,7 @@ impl Stereogroup {
             "choice" => Some(LeafType::StateChoice),
             "fork" | "join" => Some(LeafType::StateForkJoin),
             "start" => Some(LeafType::CircleStart),
+            "junction" => Some(LeafType::Junction),
             "end" => Some(LeafType::CircleEnd),
             "history" => Some(LeafType::PseudoState),
             "history*" => Some(LeafType::DeepHistory),
