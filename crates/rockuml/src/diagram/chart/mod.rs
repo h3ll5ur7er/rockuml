@@ -7,6 +7,7 @@ mod plots;
 mod renderer;
 mod text;
 
+use std::borrow::Cow;
 use std::rc::Rc;
 
 use super::builder::CommandFactory;
@@ -219,21 +220,31 @@ impl MarkerShape {
 }
 
 /// One series of values, by category or at given x coordinates (`ChartSeries`).
+#[derive(Clone)]
+#[allow(
+    clippy::struct_excessive_bools,
+    reason = "PlantUML's flags, each a word after the series"
+)]
 struct ChartSeries {
     name: String,
     series_type: SeriesType,
-    values: Vec<f64>,
+    /// `None` where a value is missing, which only bars and lines allow.
+    values: Vec<Option<f64>>,
     /// Only for coordinate pairs.
     x_values: Option<Vec<f64>>,
     color: Option<HColor>,
     use_secondary_axis: bool,
     show_labels: bool,
+    /// A smooth curve through the points of a line.
+    interpolate: bool,
+    /// A line joins the values on both sides of a missing one.
+    connect: bool,
     marker_shape: MarkerShape,
     stereotype: Option<Stereotype>,
 }
 
 impl ChartSeries {
-    fn new(name: String, series_type: SeriesType, values: Vec<f64>) -> Self {
+    fn new(name: String, series_type: SeriesType, values: Vec<Option<f64>>) -> Self {
         Self {
             name,
             series_type,
@@ -242,14 +253,34 @@ impl ChartSeries {
             color: None,
             use_secondary_axis: false,
             show_labels: false,
+            interpolate: false,
+            connect: false,
             marker_shape: MarkerShape::Circle,
             stereotype: None,
+        }
+    }
+
+    /// The same series at the given x values, as if it had been written as coordinate pairs.
+    fn with_x_values(&self, x_values: Vec<f64>) -> Self {
+        Self {
+            x_values: Some(x_values),
+            ..self.clone()
         }
     }
 
     fn has_explicit_x_values(&self) -> bool {
         self.x_values.is_some()
     }
+
+    fn present_values(&self) -> impl Iterator<Item = f64> {
+        self.values.iter().copied().flatten()
+    }
+}
+
+fn categorical_labels_error() -> CommandError {
+    CommandError::new(
+        "Coordinate pair notation requires numeric h-axis (e.g., h-axis \"x\" -5 --> 5), not categorical labels",
+    )
 }
 
 /// Where an annotation points across: a category, or a number on the value axis.
@@ -291,16 +322,17 @@ pub(super) struct ChartDiagram {
 impl ChartDiagram {
     /// Horizontal bars take their categories from the vertical axis and their values from the horizontal one.
     fn get_renderer(&self) -> ChartRenderer<'_> {
+        let h_axis = self.get_h_axis();
         if self.orientation == Orientation::Horizontal {
             return ChartRenderer {
                 skin: &self.titled.skin,
-                x_axis_labels: &self.y_axis_labels,
+                x_axis_labels: self.get_categories(&self.y_axis_labels),
                 x_axis_title: Some(&self.y_axis.title),
                 x_axis_tick_spacing: None,
                 x_axis_label_position: self.x_axis_label_position,
-                series: &self.series,
-                x_axis: &self.x_axis,
-                y_axis: &self.x_axis,
+                series: Cow::Borrowed(&self.series),
+                x_axis: h_axis.clone(),
+                y_axis: h_axis,
                 y2_axis: None,
                 legend_position: self.legend_position,
                 x_grid_mode: self.y_grid_mode,
@@ -315,15 +347,20 @@ impl ChartDiagram {
         } else {
             Some(self.x_axis.title.as_str())
         };
+        let categories = if self.x_axis.auto_scale {
+            self.get_categories(&self.x_axis_labels)
+        } else {
+            Cow::Borrowed(self.x_axis_labels.as_slice())
+        };
         ChartRenderer {
             skin: &self.titled.skin,
-            x_axis_labels: &self.x_axis_labels,
+            x_axis_labels: categories,
             x_axis_title: h_axis_title,
             x_axis_tick_spacing: self.x_axis_tick_spacing,
             x_axis_label_position: self.x_axis_label_position,
-            series: &self.series,
-            x_axis: &self.x_axis,
-            y_axis: &self.y_axis,
+            series: self.get_plotted_series(),
+            x_axis: h_axis,
+            y_axis: Cow::Borrowed(&self.y_axis),
             y2_axis: self.y2_axis.as_ref(),
             legend_position: self.legend_position,
             x_grid_mode: self.x_grid_mode,
@@ -334,22 +371,113 @@ impl ChartDiagram {
         }
     }
 
+    /// Values by category without labels go by the categories 1, 2, …, up to the longest series' last value.
+    fn get_categories<'a>(&self, labels: &'a [String]) -> Cow<'a, [String]> {
+        if !labels.is_empty() || self.has_coordinate_pairs() {
+            return Cow::Borrowed(labels);
+        }
+        Cow::Owned((1..=self.longest_series()).map(|i| i.to_string()).collect())
+    }
+
+    /// Without a range of its own, the horizontal axis of coordinate pairs goes from the smallest to the
+    /// largest x value, or one to either side when they are all the same.
+    fn get_h_axis(&self) -> Cow<'_, ChartAxis> {
+        if !self.x_axis.auto_scale || !self.has_coordinate_pairs() {
+            return Cow::Borrowed(&self.x_axis);
+        }
+        let (mut min, mut max) = (f64::INFINITY, f64::NEG_INFINITY);
+        for &x in self
+            .series
+            .iter()
+            .flat_map(|series| &series.x_values)
+            .flatten()
+        {
+            // PlantUML's `Math.min` and `Math.max` keep a NaN, Rust's drop it.
+            if x.is_nan() {
+                (min, max) = (x, x);
+                break;
+            }
+            min = min.min(x);
+            max = max.max(x);
+        }
+        if min == max {
+            min -= 1.0;
+            max += 1.0;
+        }
+        let mut axis = ChartAxis::default();
+        axis.set(Some(&self.x_axis.title), Some(min), Some(max));
+        Cow::Owned(axis)
+    }
+
+    /// Values by category over a numeric horizontal axis spread evenly across its range, as if written as
+    /// coordinate pairs: the longest series from end to end, a single value in the middle.
+    fn get_plotted_series(&self) -> Cow<'_, [ChartSeries]> {
+        if self.x_axis.auto_scale || !self.x_axis_labels.is_empty() || self.has_coordinate_pairs() {
+            return Cow::Borrowed(&self.series);
+        }
+        let (min, max) = (self.x_axis.min, self.x_axis.max);
+        let count = self.longest_series();
+        let x_value = |i: usize| {
+            if count == 1 {
+                f64::midpoint(min, max)
+            } else {
+                min + (max - min) * i as f64 / (count - 1) as f64
+            }
+        };
+        self.series
+            .iter()
+            .map(|series| series.with_x_values((0..series.values.len()).map(x_value).collect()))
+            .collect()
+    }
+
+    /// The number of values in the longest series.
+    fn longest_series(&self) -> usize {
+        self.series
+            .iter()
+            .map(|series| series.values.len())
+            .max()
+            .unwrap_or(0)
+    }
+
+    fn has_coordinate_pairs(&self) -> bool {
+        self.series
+            .first()
+            .is_some_and(ChartSeries::has_explicit_x_values)
+    }
+
+    fn set_x_axis_labels(&mut self, labels: Vec<String>) -> CommandResult {
+        if !labels.is_empty() && self.x_axis.auto_scale && self.has_coordinate_pairs() {
+            return Err(categorical_labels_error());
+        }
+        self.x_axis_labels = labels;
+        Ok(())
+    }
+
+    /// Coordinate pairs given without a range have not been checked against one.
+    fn set_x_axis(&mut self, title: Option<&str>, min: f64, max: f64) -> CommandResult {
+        if self.x_axis.auto_scale && self.has_coordinate_pairs() {
+            return Err(CommandError::new(
+                "h-axis range must be given before coordinate pair data",
+            ));
+        }
+        self.x_axis.set(title, Some(min), Some(max));
+        Ok(())
+    }
+
     fn set_y2_axis(&mut self, title: Option<&str>, min: Option<f64>, max: Option<f64>) {
         self.y2_axis
             .get_or_insert_with(ChartAxis::default)
             .set(title, min, max);
     }
 
-    /// Coordinate pairs need a numeric horizontal axis with a range that holds them, and series cannot mix
+    /// Coordinate pairs need a numeric horizontal axis whose range, if given, holds them, and series cannot mix
     /// pairs with values by category.
     fn add_series(&mut self, series: ChartSeries) -> CommandResult {
         if let Some(x_values) = &series.x_values {
             if !self.x_axis_labels.is_empty() {
-                return Err(CommandError::new(
-                    "Coordinate pair notation requires numeric h-axis (e.g., h-axis \"x\" -5 --> 5), not categorical labels",
-                ));
+                return Err(categorical_labels_error());
             }
-            if self.x_axis.auto_scale || self.x_axis.max == self.x_axis.min {
+            if !self.x_axis.auto_scale && self.x_axis.max == self.x_axis.min {
                 return Err(CommandError::new(
                     "Coordinate pair notation requires explicit h-axis range (e.g., h-axis \"x\" -5 --> 5)",
                 ));
@@ -358,6 +486,7 @@ impl ChartDiagram {
             if let Some(&x) = x_values
                 .iter()
                 .find(|&&x| x < self.x_axis.min || x > self.x_axis.max)
+                .filter(|_| !self.x_axis.auto_scale)
             {
                 return Err(CommandError::new(format!(
                     "X-coordinate {} is outside h-axis range [{}, {}]",
@@ -366,9 +495,6 @@ impl ChartDiagram {
                     double_to_string(self.x_axis.max)
                 )));
             }
-            for &x in x_values {
-                self.x_axis.include_value(x);
-            }
         } else {
             self.check_same_format(&series)?;
         }
@@ -376,7 +502,7 @@ impl ChartDiagram {
             Some(y2_axis) if series.use_secondary_axis => y2_axis,
             _ => &mut self.y_axis,
         };
-        for &value in &series.values {
+        for value in series.present_values() {
             axis.include_value(value);
         }
         self.series.push(series);

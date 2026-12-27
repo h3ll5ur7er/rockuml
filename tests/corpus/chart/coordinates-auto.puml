@@ -1,0 +1,8 @@
+@startchart
+h-axis "Time" spacing 2 grid
+v-axis "Speed" 0 --> 50 grid
+line "Run" [(1.5,10), (3,25), (7,40), (12.5,15)] #1f77b4 interpolate
+line "Back" [(9,5), (4,45), (6,20)] #ff7f0e interpolate
+scatter "Stops" [(2,30), (11,35)] <<square>>
+legend right
+@endchart

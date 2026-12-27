@@ -1,0 +1,21 @@
+@startchart
+<style>
+chartDiagram {
+  scatter {
+    LineColor #2ca02c
+    FontColor #000080
+    MarkerSize 12
+  }
+  .hot {
+    MarkerColor #DC143C
+    FontColor #FF8C00
+  }
+}
+</style>
+v-axis 0 --> 10
+scatter "Theme" [2, 4, 3.5] labels
+scatter "Inline" [6, 7, 8] #1f77b4 labels
+scatter <<hot>> "Hot" [9, 5, 1] labels <<square>>
+scatter <<hot>> "Hot inline" [3, 9, 6] #9467bd labels <<triangle>>
+legend right
+@endchart

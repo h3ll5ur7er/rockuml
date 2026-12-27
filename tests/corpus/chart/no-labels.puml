@@ -1,0 +1,8 @@
+@startchart
+h-axis "Index"
+v-axis "Value" grid
+bar "Zero" [0, 0, 0, 0] #4472C4 labels
+bar "Some" [0, 10, 0, -20, 30] #ED7D31 labels
+line "Trend" [5, 15, 25, 120, 60, 40, 20] #2ca02c
+area "Fill" [10, 20, 15] #9467bd
+@endchart
