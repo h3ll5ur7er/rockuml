@@ -1,0 +1,22 @@
+@startuml
+skinparam backgroundColor transparent
+manual time-axis
+time_axis unit "seconds"
+binary "Alarm" as A
+concise "Guard" as G
+
+@0 as :start
+A is low
+G is Patrolling
+@120
+A is high
+@150 as :middle
+G is Running
+@1000 as :caught
+A is low
+G is Happy
+@1050 as :end
+G is Home
+break 200 to 950
+note top of G : skipped the chase
+@enduml

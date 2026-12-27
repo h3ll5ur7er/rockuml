@@ -29,7 +29,7 @@ style_names! {
         ChenRelationship = "chenRelationship", Concise = "concise", Clock = "clock",
         ComponentDiagram = "componentDiagram", ConstraintArrow = "constraintArrow", Control = "control",
         Database = "database", Day = "day", Delay = "delay", Description = "description", Destroy = "destroy",
-        Diamond = "diamond", Document = "document", Ebnf = "ebnf", Element = "element", Entity = "entity",
+        Diamond = "diamond", Digital = "digital", Document = "document", Ebnf = "ebnf", Element = "element", Entity = "entity",
         End = "end", Start = "start", Stop = "stop", File = "file", FilesDiagram = "filesDiagram",
         Folder = "folder", Footer = "footer", Frame = "frame", GanttDiagram = "ganttDiagram",
         Generic = "generic", Goto = "goto_", Group = "group", GroupHeader = "groupHeader", Header = "header",

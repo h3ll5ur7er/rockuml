@@ -1,0 +1,11 @@
+@startuml
+time-axis unit "h:mm:ss"
+concise "Shift" as S
+@1:00:00
+S is Work
+@1:30:00
+S is Pause
+@8:00:00
+S is Work
+break 2:00:00 to 7:45:00
+@enduml

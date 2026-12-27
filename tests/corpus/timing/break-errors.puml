@@ -1,0 +1,24 @@
+@startuml
+concise "A" as A
+@0
+A is one
+@100
+A is two
+break 20 to 80
+break 60 to 90
+@enduml
+@startuml
+concise "A" as A
+@0
+A is one
+break 80 to 20
+@enduml
+@startuml
+concise "A" as A
+@0
+A is one
+break :nowhere to 20
+@enduml
+@startuml
+digital "Unbound" as
+@enduml

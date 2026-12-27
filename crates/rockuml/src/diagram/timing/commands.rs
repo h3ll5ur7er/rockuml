@@ -1,7 +1,8 @@
 //! The commands of timing diagrams (PlantUML's `timingdiagram.command` package).
 
 use super::player::{
-    NotePosition, PlayerAnalog, PlayerBinary, PlayerClock, PlayerKind, TimingStyle,
+    AbstractNumericPlayer, NotePosition, NumericStyle, PlayerBinary, PlayerClock, PlayerKind,
+    TimingStyle,
 };
 use super::ruler::TimeAxisStategy;
 use super::time::{BigDecimal, TimeTick, TimingFormat};
@@ -23,9 +24,12 @@ pub(super) fn all() -> Vec<Box<dyn Command<TimingDiagram>>> {
     let mut commands = add_common_commands1();
     commands.extend([
         cuca_commands::footbox_ignored(),
-        robust_concise(),
+        robust(),
+        concise(),
+        rectangle(),
         clock(),
         analog(),
+        digital(),
         binary(),
         define_state_short(),
         define_state_long(),
@@ -39,7 +43,9 @@ pub(super) fn all() -> Vec<Box<dyn Command<TimingDiagram>>> {
         constraint(),
         scale_pixel(),
         hide_time_axis(),
+        time_axis_unit(),
         highlight(),
+        time_axis_break(),
         mode_compact(),
         ticks(),
         pixel_height(),
@@ -165,15 +171,37 @@ fn parse_time_tick_or_fail(
     parse_time_tick(names, arg, diagram).ok_or_else(|| CommandError::new("What time?"))
 }
 
-/// The stereotype written before `as`, else the one after the code.
+/// The first stereotype written, wherever the declaration accepts one.
 fn stereotype(arg: &RegexResult) -> Option<Stereotype> {
-    arg.get("STEREOTYPE", 0)
-        .or_else(|| arg.get("STEREOTYPE2", 0))
-        .map(Stereotype::new)
+    arg.get_lazzy("STEREOTYPE", 0).map(Stereotype::new)
 }
 
-/// PlantUML's `CommandRobustConcise`.
-fn robust_concise() -> Box<dyn Command<TimingDiagram>> {
+/// PlantUML's `CommandRobust`.
+fn robust() -> Box<dyn Command<TimingDiagram>> {
+    state_player("robust", |diagram, arg| {
+        create_state_player(diagram, arg, TimingStyle::Robust)
+    })
+}
+
+/// PlantUML's `CommandConcise`.
+fn concise() -> Box<dyn Command<TimingDiagram>> {
+    state_player("concise", |diagram, arg| {
+        create_state_player(diagram, arg, TimingStyle::Concise)
+    })
+}
+
+/// PlantUML's `CommandRectangle`.
+fn rectangle() -> Box<dyn Command<TimingDiagram>> {
+    state_player("rectangle", |diagram, arg| {
+        create_state_player(diagram, arg, TimingStyle::Rectangle)
+    })
+}
+
+/// A player whose states are labels: `compact robust "Display" as CODE #color` (`CommandStatePlayer`).
+fn state_player(
+    keyword: &'static str,
+    create: fn(&mut TimingDiagram, &RegexResult) -> CommandResult,
+) -> Box<dyn Command<TimingDiagram>> {
     command(
         RegexTree::concat(vec![
             RegexTree::start(),
@@ -181,7 +209,7 @@ fn robust_concise() -> Box<dyn Command<TimingDiagram>> {
                 RegexTree::named(1, "COMPACT", r"(compact)"),
                 RegexTree::spaces_one_or_more(),
             ])),
-            RegexTree::named(1, "TYPE", r"(robust|concise|rectangle)"),
+            RegexTree::leaf(keyword),
             RegexTree::spaces_one_or_more(),
             RegexTree::optional(RegexTree::concat(vec![
                 RegexTree::named(1, "FULL", r"[%g]([^%g]+)[%g]"),
@@ -195,24 +223,25 @@ fn robust_concise() -> Box<dyn Command<TimingDiagram>> {
             RegexTree::or(vec![color::optional_pattern("COLOR")]),
             RegexTree::end(),
         ]),
-        |diagram, arg| {
-            let style = match arg.get("TYPE", 0).unwrap_or_default() {
-                "robust" => TimingStyle::Robust,
-                "concise" => TimingStyle::Concise,
-                _ => TimingStyle::Rectangle,
-            };
-            let colors = cuca_commands::colors(arg, ColorType::Back)?;
-            diagram.create_player_state(
-                arg.get("CODE", 0).unwrap_or_default(),
-                arg.get("FULL", 0).unwrap_or_default(),
-                arg.get("COMPACT", 0).is_some(),
-                stereotype(arg),
-                colors.get(ColorType::Back).cloned(),
-                style,
-            );
-            Ok(())
-        },
+        create,
     )
+}
+
+fn create_state_player(
+    diagram: &mut TimingDiagram,
+    arg: &RegexResult,
+    style: TimingStyle,
+) -> CommandResult {
+    let colors = cuca_commands::colors(arg, ColorType::Back)?;
+    diagram.create_player_state(
+        arg.get("CODE", 0).unwrap_or_default(),
+        arg.get("FULL", 0).unwrap_or_default(),
+        arg.get("COMPACT", 0).is_some(),
+        stereotype(arg),
+        colors.get(ColorType::Back).cloned(),
+        style,
+    );
+    Ok(())
 }
 
 fn optional_decimal(arg: &RegexResult, name: &str) -> BigDecimal {
@@ -282,6 +311,50 @@ fn clock() -> Box<dyn Command<TimingDiagram>> {
 
 /// PlantUML's `CommandAnalog`.
 fn analog() -> Box<dyn Command<TimingDiagram>> {
+    numeric_player("analog", |diagram, arg| {
+        create_numeric_player(diagram, arg, NumericStyle::Analog);
+        Ok(())
+    })
+}
+
+/// PlantUML's `CommandDigital`.
+fn digital() -> Box<dyn Command<TimingDiagram>> {
+    numeric_player("digital", |diagram, arg| {
+        create_numeric_player(diagram, arg, NumericStyle::Digital);
+        Ok(())
+    })
+}
+
+/// A player whose states are numbers (`CommandNumericPlayer`): `analog "Display" as CODE between 0 and 3`,
+/// `analog "Display" between 0 and 3 as CODE` or `analog CODE between 0 and 3`, the bounds being optional.
+fn numeric_player(
+    keyword: &'static str,
+    create: fn(&mut TimingDiagram, &RegexResult) -> CommandResult,
+) -> Box<dyn Command<TimingDiagram>> {
+    let as_code_then_bounds = RegexTree::concat(vec![
+        as_code("CODE1"),
+        stereo::optional_pattern("STEREOTYPE2"),
+        optional_bounds("START1", "END1"),
+        stereo::optional_pattern("STEREOTYPE3"),
+    ]);
+    let bounds_then_as_code = RegexTree::concat(vec![
+        bounds("START2", "END2"),
+        RegexTree::spaces_one_or_more(),
+        as_code("CODE2"),
+        stereo::optional_pattern("STEREOTYPE4"),
+    ]);
+    let quoted_display = RegexTree::concat(vec![
+        RegexTree::named(1, "FULL", r"[%g]([^%g]+)[%g]"),
+        stereo::optional_pattern("STEREOTYPE1"),
+        RegexTree::spaces_one_or_more(),
+        RegexTree::or(vec![as_code_then_bounds, bounds_then_as_code]),
+    ]);
+    let code_only = RegexTree::concat(vec![
+        numeric_player_code("CODE3"),
+        stereo::optional_pattern("STEREOTYPE5"),
+        optional_bounds("START3", "END3"),
+        stereo::optional_pattern("STEREOTYPE6"),
+    ]);
     command(
         RegexTree::concat(vec![
             RegexTree::start(),
@@ -289,40 +362,59 @@ fn analog() -> Box<dyn Command<TimingDiagram>> {
                 RegexTree::named(1, "COMPACT", r"(compact)"),
                 RegexTree::spaces_one_or_more(),
             ])),
-            RegexTree::leaf(r"analog"),
+            RegexTree::leaf(keyword),
             RegexTree::spaces_one_or_more(),
-            RegexTree::named(1, "FULL", r"[%g]([^%g]+)[%g]"),
-            stereo::optional_pattern("STEREOTYPE"),
-            RegexTree::optional(RegexTree::concat(vec![
-                RegexTree::or(vec![RegexTree::leaf(r"between"), RegexTree::leaf(r"from")]),
-                RegexTree::spaces_one_or_more(),
-                RegexTree::named(1, "START", r"(-?[0-9]*\.?[0-9]+)"),
-                RegexTree::spaces_one_or_more(),
-                RegexTree::or(vec![RegexTree::leaf(r"and"), RegexTree::leaf(r"to")]),
-                RegexTree::spaces_one_or_more(),
-                RegexTree::named(1, "END", r"(-?[0-9]*\.?[0-9]+)"),
-                RegexTree::spaces_one_or_more(),
-            ])),
-            RegexTree::leaf(r"as"),
-            RegexTree::spaces_one_or_more(),
-            RegexTree::named(1, "CODE", r"([%pLN_.@]+)"),
-            stereo::optional_pattern("STEREOTYPE2"),
+            RegexTree::or(vec![quoted_display, code_only]),
             RegexTree::end(),
         ]),
-        |diagram, arg| {
-            let mut analog = PlayerAnalog::default();
-            if let (Some(start), Some(end)) = (arg.get("START", 0), arg.get("END", 0)) {
-                analog.time_series.set_bounds(start, end);
-            }
-            diagram.create_player_signal(
-                arg.get("CODE", 0).unwrap_or_default(),
-                arg.get("FULL", 0).unwrap_or_default(),
-                stereotype(arg),
-                PlayerKind::Analog(analog),
-            );
-            Ok(())
-        },
+        create,
     )
+}
+
+fn numeric_player_code(name: &'static str) -> RegexTree {
+    RegexTree::named(1, name, r"([%pLN_.@]+)")
+}
+
+fn as_code(name: &'static str) -> RegexTree {
+    RegexTree::concat(vec![
+        RegexTree::leaf(r"as"),
+        RegexTree::spaces_one_or_more(),
+        numeric_player_code(name),
+    ])
+}
+
+fn optional_bounds(start: &'static str, end: &'static str) -> RegexTree {
+    RegexTree::optional(RegexTree::concat(vec![
+        RegexTree::spaces_one_or_more(),
+        bounds(start, end),
+    ]))
+}
+
+/// `between 0 and 3` or `from 0 to 3`.
+fn bounds(start: &'static str, end: &'static str) -> RegexTree {
+    let number = r"(-?[0-9]*\.?[0-9]+)";
+    RegexTree::concat(vec![
+        RegexTree::or(vec![RegexTree::leaf(r"between"), RegexTree::leaf(r"from")]),
+        RegexTree::spaces_one_or_more(),
+        RegexTree::named(1, start, number),
+        RegexTree::spaces_one_or_more(),
+        RegexTree::or(vec![RegexTree::leaf(r"and"), RegexTree::leaf(r"to")]),
+        RegexTree::spaces_one_or_more(),
+        RegexTree::named(1, end, number),
+    ])
+}
+
+fn create_numeric_player(diagram: &mut TimingDiagram, arg: &RegexResult, style: NumericStyle) {
+    let mut player = AbstractNumericPlayer::new(style);
+    if let (Some(start), Some(end)) = (arg.get_lazzy("START", 0), arg.get_lazzy("END", 0)) {
+        player.time_series.set_bounds(start, end);
+    }
+    diagram.create_player_signal(
+        arg.get_lazzy("CODE", 0).unwrap_or_default(),
+        arg.get("FULL", 0).unwrap_or_default(),
+        stereotype(arg),
+        PlayerKind::Numeric(player),
+    );
 }
 
 /// PlantUML's `CommandBinary`.
@@ -812,6 +904,29 @@ fn hide_time_axis() -> Box<dyn Command<TimingDiagram>> {
     )
 }
 
+/// PlantUML's `CommandTimeAxisUnit`: `time-axis unit "ms"`.
+fn time_axis_unit() -> Box<dyn Command<TimingDiagram>> {
+    command(
+        RegexTree::concat(vec![
+            RegexTree::start(),
+            RegexTree::leaf(r"time"),
+            RegexTree::leaf(r"[-_ ]?"),
+            RegexTree::leaf(r"axis"),
+            RegexTree::spaces_one_or_more(),
+            RegexTree::leaf(r"unit"),
+            RegexTree::spaces_one_or_more(),
+            RegexTree::named(1, "UNIT", r"[%g]([^%g]+)[%g]"),
+            RegexTree::end(),
+        ]),
+        |diagram, arg| {
+            diagram
+                .ruler
+                .set_unit(arg.get("UNIT", 0).unwrap_or_default());
+            Ok(())
+        },
+    )
+}
+
 /// PlantUML's `CommandHighlight`: `highlight 200 to 450 #Gold : caption`.
 fn highlight() -> Box<dyn Command<TimingDiagram>> {
     command(
@@ -838,10 +953,37 @@ fn highlight() -> Box<dyn Command<TimingDiagram>> {
         |diagram, arg| {
             let tick_from = parse_time_tick_or_fail(&FROM, arg, diagram)?;
             let tick_to = parse_time_tick_or_fail(&TO, arg, diagram)?;
-            let caption = Display::with_newlines(arg.get("CAPTION", 0).unwrap_or_default());
+            let caption = arg
+                .get("CAPTION", 0)
+                .map_or_else(Display::default, Display::with_newlines);
             let colors = cuca_commands::colors(arg, ColorType::Back)?;
             diagram.highlight(tick_from, tick_to, caption, colors);
             Ok(())
+        },
+    )
+}
+
+/// PlantUML's `CommandBreak`: `break 200 to 850`.
+fn time_axis_break() -> Box<dyn Command<TimingDiagram>> {
+    command(
+        RegexTree::concat(vec![
+            RegexTree::start(),
+            RegexTree::spaces_zero_or_more(),
+            RegexTree::leaf(r"break"),
+            RegexTree::spaces_one_or_more(),
+            expression_at_without_arobase(&FROM),
+            RegexTree::spaces_one_or_more(),
+            RegexTree::leaf(r"to"),
+            RegexTree::spaces_one_or_more(),
+            expression_at_without_arobase(&TO),
+            RegexTree::spaces_zero_or_more(),
+            RegexTree::end(),
+        ]),
+        |diagram, arg| {
+            let unknown_time = || CommandError::new("Unknown time");
+            let from = parse_time_tick(&FROM, arg, diagram).ok_or_else(unknown_time)?;
+            let to = parse_time_tick(&TO, arg, diagram).ok_or_else(unknown_time)?;
+            diagram.add_break(from, to)
         },
     )
 }
@@ -863,7 +1005,7 @@ fn mode_compact() -> Box<dyn Command<TimingDiagram>> {
     )
 }
 
-/// PlantUML's `CommandTicks`: `A ticks num on multiple 3`, which only analog players use.
+/// PlantUML's `CommandTicks`: `A ticks num on multiple 3`, which only numeric players use.
 fn ticks() -> Box<dyn Command<TimingDiagram>> {
     command(
         RegexTree::concat(vec![
@@ -892,8 +1034,8 @@ fn ticks() -> Box<dyn Command<TimingDiagram>> {
             let player = diagram
                 .player_mut(code)
                 .ok_or_else(|| no_such_participant(code))?;
-            if let PlayerKind::Analog(analog) = &mut player.kind {
-                analog.ticks_every = ticks_every;
+            if let PlayerKind::Numeric(numeric) = &mut player.kind {
+                numeric.ticks_every = ticks_every;
             }
             Ok(())
         },
