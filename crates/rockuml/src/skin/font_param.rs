@@ -1,4 +1,4 @@
-//! Fonts set by legacy skin parameters like `classStereotypeFontSize`, for the texts that styles do not
+//! Fonts set by legacy skin parameters like `objectStereotypeFontSize`, for the texts that styles do not
 //! cover (PlantUML's `FontParam` and `SkinParam.getFont`).
 
 use super::{SkinParam, is_digits};
@@ -9,8 +9,8 @@ use crate::text::unquoted;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum FontParam {
+    Arrow,
     CircledCharacter,
-    ClassStereotype,
     Note,
     ObjectStereotype,
     PackageStereotype,
@@ -22,7 +22,7 @@ impl FontParam {
     fn name(self) -> &'static str {
         match self {
             Self::CircledCharacter => "CIRCLED_CHARACTER",
-            Self::ClassStereotype => "CLASS_STEREOTYPE",
+            Self::Arrow => "ARROW",
             Self::Note => "NOTE",
             Self::ObjectStereotype => "OBJECT_STEREOTYPE",
             Self::PackageStereotype => "PACKAGE_STEREOTYPE",
@@ -33,8 +33,8 @@ impl FontParam {
     fn default_size(self) -> i32 {
         match self {
             Self::CircledCharacter => 17,
-            Self::ClassStereotype | Self::ObjectStereotype | Self::Timing => 12,
-            Self::Note => 13,
+            Self::ObjectStereotype | Self::Timing => 12,
+            Self::Arrow | Self::Note => 13,
             Self::PackageStereotype => 14,
         }
     }
@@ -42,17 +42,15 @@ impl FontParam {
     fn default_face(self) -> UFontFace {
         match self {
             Self::CircledCharacter => UFontFace::BOLD,
-            Self::Note | Self::Timing => UFontFace::NORMAL,
-            Self::ClassStereotype | Self::ObjectStereotype | Self::PackageStereotype => {
-                UFontFace::ITALIC
-            }
+            Self::Arrow | Self::Note | Self::Timing => UFontFace::NORMAL,
+            Self::ObjectStereotype | Self::PackageStereotype => UFontFace::ITALIC,
         }
     }
 
     fn default_family(self) -> &'static str {
         match self {
             Self::CircledCharacter => "Monospaced",
-            Self::ClassStereotype
+            Self::Arrow
             | Self::Note
             | Self::ObjectStereotype
             | Self::PackageStereotype

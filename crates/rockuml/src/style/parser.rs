@@ -375,7 +375,7 @@ impl<'a> StyleParser<'a> {
                             let value = self.declare(&self.resolve_variable(value));
                             context.properties.insert(name, value);
                         }
-                    } else {
+                    } else if PName::retrieve(text).is_some() {
                         return Err(StyleParsingError::Invalid("parsing"));
                     }
                 }
@@ -470,6 +470,14 @@ mod tests {
         let lines: Vec<&str> = text.lines().collect();
         let mut counter = 0;
         StyleParser::new(&mut counter).parse(&lines)
+    }
+
+    #[test]
+    fn a_word_without_value_that_names_no_property_is_ignored() {
+        let styles = parse("arrow {\nLineStyle 2;5\n}").unwrap();
+        let line_style = styles[0].value(PName::LineStyle).as_string().clone();
+        assert_eq!(line_style, "2");
+        assert!(parse("arrow {\nLineStyle\n}").is_err());
     }
 
     #[test]

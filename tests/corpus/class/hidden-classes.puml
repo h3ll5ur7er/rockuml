@@ -1,0 +1,19 @@
+@startuml
+class Shown {
+  name
+}
+class Secret <<internal>> [[https://example.com]] {
+  -key : String
+  open()
+}
+package Vault {
+  class Inner
+}
+interface Api
+Shown --> Secret : knows
+Shown --> Api
+Secret --> Inner
+note right of Secret : a secret note
+hide Secret
+hide Vault
+@enduml

@@ -1,0 +1,15 @@
+@startuml
+skinparam stateDiagramEdgeLabelStyle node
+state Alpha $gone
+state Hidden $shy
+[*] --> Idle
+Idle --> Running : start
+Running -[#red,dashed]-> Idle : stop
+Running -[nonode]-> Idle : pause
+Idle --> Alpha : removed
+Idle --> Hidden : hidden
+Running -left-> Done : finish\nwell
+Done --> [*]
+remove $gone
+hide $shy
+@enduml

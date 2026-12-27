@@ -10,7 +10,7 @@ use crate::creole::{CreoleMode, Display};
 use crate::cucadiagram::BodyContext;
 use crate::diagram::cuca::CucaDiagram;
 use crate::klimt::blocks::{CircledCharacter, TextBlockHorizontal, TextBlockMarged};
-use crate::klimt::font::{FontStyle, StringBounder};
+use crate::klimt::font::{FontConfiguration, FontStyle, StringBounder};
 use crate::klimt::geom::{ClockwiseTopRightBottomLeft, XDimension2D, XRectangle2D};
 use crate::klimt::group::UGroup;
 use crate::klimt::shape::{URectangle, UShape};
@@ -21,6 +21,7 @@ use crate::klimt::{HorizontalAlignment, TextBlock};
 use crate::skin::SkinParam;
 use crate::skin::component::TextBlockEmpty;
 use crate::skin::font_param::FontParam;
+use crate::stereo::Stereotype;
 use crate::style::{PName, SName, Style, StyleSignature, ValueReading};
 use crate::svek::{AbstractEntityImage, IEntityImage};
 
@@ -195,6 +196,22 @@ fn class_signature(entity: &Entity, more: &[SName]) -> StyleSignature {
     StyleSignature::of(&names).with_stereostyles(&entity.stereostyles)
 }
 
+/// The font of the stereotype and of the generic (`getStereotypeFontConfiguration`).
+fn stereotype_font_configuration(
+    skin: &SkinParam,
+    stereotype: Option<&Stereotype>,
+) -> FontConfiguration {
+    StyleSignature::of(&[
+        SName::Root,
+        SName::Element,
+        SName::ClassDiagram,
+        SName::Class,
+        SName::Stereotype,
+    ])
+    .get_merged_style_for_stereotype_itself(&skin.current_style_builder(), stereotype)
+    .font_configuration()
+}
+
 /// `EntityImageClassHeader`.
 fn header(entity: &Entity, diagram: &CucaDiagram, style_header: &Style) -> HeaderLayout {
     let skin = diagram.skin();
@@ -240,7 +257,7 @@ fn header(entity: &Entity, diagram: &CucaDiagram, style_header: &Style) -> Heade
         name,
         ClockwiseTopRightBottomLeft::margin1_margin2(0.0, 3.0),
     ));
-    let stereotype_font = skin.get_font_configuration(FontParam::ClassStereotype, stereotype);
+    let stereotype_font = stereotype_font_configuration(skin, stereotype);
     let stereo = diagram
         .get_visible_stereotype_labels(entity.id())
         .filter(|labels| !labels.is_empty())

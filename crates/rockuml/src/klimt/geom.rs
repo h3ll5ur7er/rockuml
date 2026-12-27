@@ -268,6 +268,26 @@ impl XPoint2D {
         let (dx, dy) = (self.x - other.x, self.y - other.y);
         (dx * dx + dy * dy).sqrt()
     }
+
+    /// The square of the distance to the segment from `p1` to `p2` (`XLine2D.ptSegDistSq`).
+    fn segment_distance_sq(self, p1: Self, p2: Self) -> f64 {
+        let (x2, y2) = (p2.x - p1.x, p2.y - p1.y);
+        let (mut px, mut py) = (self.x - p1.x, self.y - p1.y);
+        let mut dot = px * x2 + py * y2;
+        let projected = if dot <= 0.0 {
+            0.0
+        } else {
+            px = x2 - px;
+            py = y2 - py;
+            dot = px * x2 + py * y2;
+            if dot <= 0.0 {
+                0.0
+            } else {
+                dot * dot / (x2 * x2 + y2 * y2)
+            }
+        };
+        (px * px + py * py - projected).max(0.0)
+    }
 }
 
 impl UTranslate {
@@ -461,6 +481,14 @@ impl XCubicCurve2D {
     /// The straight distance between the ends.
     pub(crate) fn get_length(self) -> f64 {
         self.get_p1().distance(self.get_p2())
+    }
+
+    /// How far the control points are from the line between the ends, squared (`getFlatnessSq`).
+    pub(crate) fn get_flatness_sq(self) -> f64 {
+        let (p1, p2) = (self.get_p1(), self.get_p2());
+        self.get_ctrl_p1()
+            .segment_distance_sq(p1, p2)
+            .max(self.get_ctrl_p2().segment_distance_sq(p1, p2))
     }
 
     /// The two halves of the curve, split at its middle parameter.

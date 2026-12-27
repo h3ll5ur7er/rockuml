@@ -217,7 +217,7 @@ fn namespace_separator<D: TitledDiagram + 'static>() -> Box<dyn Command<D>> {
             RegexTree::named(
                 1,
                 "SEPARATOR",
-                r"((?:none|null)|[\\]{2}|::|[^%pLN%s_$#\\{}<>%g])",
+                r"((?:none|null)|[\\]{2}|::|[^%pLN%s_$#{}<>%g])",
             ),
             RegexTree::end(),
         ]),
@@ -446,32 +446,22 @@ fn define_pragma<D: TitledDiagram>(diagram: &mut D, arg: &RegexResult, _: &LineL
 fn set_skinparam<D: TitledDiagram>(diagram: &mut D, arg: &RegexResult, _: &LineLocation) {
     let name = arg.get("NAME", 0).unwrap_or_default();
     let value = arg.get("VALUE", 0).unwrap_or_default();
-    if let Some(warning) = deprecation_warning(name) {
-        diagram.titled().add_warning(Warning(warning.to_owned()));
+    if let Some(warning) = deprecation_warning(name, value) {
+        diagram.titled().add_warning(Warning(warning));
     }
     diagram.titled().skin.set_param(name, value);
     diagram.titled().set_skin_param_used(true);
 }
 
 /// The warning for a deprecated skin parameter. As in PlantUML, `skinparam` blocks do not warn.
-fn deprecation_warning(name: &str) -> Option<&'static str> {
-    [
-        (
-            "handwritten",
-            "Please use '!option handwritten true' to enable handwritten ",
-        ),
-        (
-            "ParticipantPadding",
-            "Please use CSS style instead of skinparam ParticipantPadding",
-        ),
-        (
-            "padding",
-            "Please use CSS style instead of skinparam padding",
-        ),
-    ]
-    .into_iter()
-    .find(|(deprecated, _)| deprecated.eq_ignore_ascii_case(name))
-    .map(|(_, warning)| warning)
+fn deprecation_warning(name: &str, value: &str) -> Option<String> {
+    if name.eq_ignore_ascii_case("handwritten") {
+        return Some(format!(
+            "'skinparam handwritten' is deprecated: write '!option handwritten {value}' instead"
+        ));
+    }
+    name.eq_ignore_ascii_case("ParticipantPadding")
+        .then(|| "Please use CSS style instead of skinparam ParticipantPadding".to_owned())
 }
 
 fn apply_style_sheet<D: TitledDiagram>(diagram: &mut D, lines: &BlocLines) -> CommandResult {

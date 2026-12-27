@@ -33,6 +33,7 @@ use crate::klimt::url::Url;
 use crate::pattern::{RegexResult, RegexTree, java_regex, plantuml_regex};
 use crate::plasma::QuarkId;
 use crate::skin::Rankdir;
+use crate::skin::SkinParam;
 use crate::stereo::{Stereotag, Stereotype};
 use crate::text::{LineLocation, StringLocated, without_quotes_or_brackets};
 use crate::ubrex::UMatcher;
@@ -894,6 +895,28 @@ fn json_is_complete(lines: &BlocLines) -> CommandControl {
     } else {
         CommandControl::OkPartial
     }
+}
+
+/// Whether the label of a link goes in a node of its own (`shouldUseNodeStyle`): `-[node]->` and `-[nonode]->`
+/// win over the diagram-wide `setting`.
+pub(in crate::diagram) fn should_use_node_style(
+    skin: &SkinParam,
+    arrow_style: Option<&str>,
+    setting: &str,
+) -> bool {
+    !contains_style_keyword(arrow_style, "nonode")
+        && (contains_style_keyword(arrow_style, "node")
+            || skin
+                .value(setting)
+                .is_some_and(|value| value.eq_ignore_ascii_case("node")))
+}
+
+pub(in crate::diagram) fn contains_style_keyword(arrow_style: Option<&str>, keyword: &str) -> bool {
+    arrow_style.is_some_and(|style| {
+        style
+            .split([',', ';'])
+            .any(|part| crate::java::trim(part).eq_ignore_ascii_case(keyword))
+    })
 }
 
 #[cfg(test)]

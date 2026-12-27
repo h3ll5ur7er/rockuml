@@ -1,0 +1,7 @@
+@startuml
+skinparam classAttributeIconSize 0
+left to right direction
+A "1"/"-one" --> "2"/"+two" B
+A "3"/"#three" -- "4"/"~four" C
+B "5"/"five\nlines" o-- "*"/"six" C
+@enduml

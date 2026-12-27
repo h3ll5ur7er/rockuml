@@ -1,0 +1,8 @@
+@startuml
+[A] -[node]-> [B] : as node
+[A] -[node,#green;#red]-> [C] : in green
+[A] --> [D] : on the line
+[B] -left[node]-> [D] : left
+hide [C]
+hide C
+@enduml

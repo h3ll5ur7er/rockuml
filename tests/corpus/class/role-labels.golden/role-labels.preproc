@@ -1,0 +1,14 @@
+@startuml
+class Order {
+  -total : int
+}
+Order "1"/"-owner" --> "0..*"/"+items of the order" Line : holds
+Order "1"/"#payer" -right-> "1"/"~account" Customer
+Line "*"/"product" --> "1"/"-stock" Product
+Customer "1"/"+buyer" --> "*"/"wishes" Product
+Product "1"/"parent" -- "*"/"-children" Product
+Order "1"/"a rather long role name" --> "2" Address
+Customer /"+home" --> Address
+skinparam nodesep 90
+skinparam ranksep 100
+@enduml

@@ -170,6 +170,26 @@ static KNOWLEDGE: LazyLock<Vec<(String, Target)>> = LazyLock::new(|| {
     knowledge.convert("classFontStyle", FontStyle, &[Element, Class, Header]);
     knowledge.convert("classFontColor", FontColor, &[Element, Class, Header]);
     knowledge.convert("classFontName", FontName, &[Element, Class, Header]);
+    knowledge.convert(
+        "classStereotypeFontSize",
+        FontSize,
+        &[Element, Class, Stereotype],
+    );
+    knowledge.convert(
+        "classStereotypeFontStyle",
+        FontStyle,
+        &[Element, Class, Stereotype],
+    );
+    knowledge.convert(
+        "classStereotypeFontColor",
+        FontColor,
+        &[Element, Class, Stereotype],
+    );
+    knowledge.convert(
+        "classStereotypeFontName",
+        FontName,
+        &[Element, Class, Stereotype],
+    );
     knowledge.convert("classAttributeFontSize", FontSize, &[Element, Class]);
     knowledge.convert("classAttributeFontStyle", FontStyle, &[Element, Class]);
     knowledge.convert("classAttributeFontColor", FontColor, &[Element, Class]);

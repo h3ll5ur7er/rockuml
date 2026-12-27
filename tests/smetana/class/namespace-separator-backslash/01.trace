@@ -1,0 +1,79 @@
+smetana-trace 1
+agopen "g"
+agsafeset graph "g" "margin" "16" ""
+agsubg graph "g" "cluster6"
+agsafeset graph "cluster6" "label" dim(37,17) ""
+agsafeset graph "cluster6" "margin" "16" ""
+agsubg graph "cluster6" "cluster10"
+agsafeset graph "cluster10" "label" dim(86,17) ""
+agsafeset graph "cluster10" "margin" "16" ""
+agnode graph "cluster10" "sh0014"
+agsafeset node "sh0014" "shape" "box" ""
+agsafeset node "sh0014" "width" "1.1106636831512597" ""
+agsafeset node "sh0014" "height" "0.6666666666666666" ""
+agnode graph "cluster10" "sh0015"
+agsafeset node "sh0015" "shape" "box" ""
+agsafeset node "sh0015" "width" "1.38859890491464" ""
+agsafeset node "sh0015" "height" "0.6666666666666666" ""
+agsubg graph "cluster6" "cluster16"
+agsafeset graph "cluster16" "label" dim(69,17) ""
+agsafeset graph "cluster16" "margin" "16" ""
+agnode graph "cluster16" "sh0020"
+agsafeset node "sh0020" "shape" "box" ""
+agsafeset node "sh0020" "width" "2.573034582427181" ""
+agsafeset node "sh0020" "height" "0.6666666666666666" ""
+agedge graph "g" node "sh0020" node "sh0014"
+agsafeset edge e1 "arrowtail" "none" ""
+agsafeset edge e1 "arrowhead" "none" ""
+agsafeset edge e1 "minlen" "1" ""
+agedge graph "g" node "sh0014" node "sh0015"
+agsafeset edge e2 "arrowtail" "none" ""
+agsafeset edge e2 "arrowhead" "none" ""
+agsafeset edge e2 "minlen" "1" ""
+agsafeset edge e2 "taillabel" dim(14,15) ""
+agsafeset edge e2 "headlabel" dim(14,15) ""
+gvContext
+gvLayoutJobs graph "g"
+phase rank
+graph "g" minrank 0 maxrank 2
+graph "cluster6" minrank 0 maxrank 2
+graph "cluster10" minrank 1 maxrank 2
+graph "cluster16" minrank 0 maxrank 0
+node "sh0014" rank 1
+node "sh0015" rank 2
+node "sh0020" rank 0
+phase mincross
+rank 0 "sh0020"
+rank 1 "sh0014"
+rank 2 "sh0015"
+phase position
+node "sh0020" rank 0 coord 54.0 253.0 lw 92.5 rw 92.5 ht 48.0
+node "sh0014" rank 1 coord 54.0 140.0 lw 40.0 rw 40.0 ht 48.0
+node "sh0015" rank 2 coord 54.0 56.0 lw 50.0 rw 50.0 ht 48.0
+graph "g" bb -79.0 -8.0 187.0 367.0
+graph "cluster6" bb -71.0 0.0 179.0 359.0
+graph "cluster6" label pos 0.0 0.0 dimen 37.0 17.0 set 0
+graph "cluster10" bb -12.0 16.0 120.0 205.0
+graph "cluster10" label pos 0.0 0.0 dimen 86.0 17.0 set 0
+graph "cluster16" bb -55.0 213.0 163.0 318.0
+graph "cluster16" label pos 0.0 0.0 dimen 69.0 17.0 set 0
+phase splines
+edge e1 bezier 0 sflag 0 eflag 0 sp 0.0 0.0 ep 0.0 0.0 points 4 54.0 228.7307626157999 54.0 209.78636738302885 54.0 183.17472609746642 54.0 164.2386028191422
+edge e2 bezier 0 sflag 0 eflag 0 sp 0.0 0.0 ep 0.0 0.0 points 4 54.0 115.7214298248291 54.0 104.54701782763004 54.0 91.19786349555943 54.0 80.05296074879243
+edge e2 head_label pos 0.0 0.0 dimen 14.0 15.0 set 0
+edge e2 tail_label pos 0.0 0.0 dimen 14.0 15.0 set 0
+phase final
+graph "g" bb 0.0 0.0 266.0 375.0
+graph "cluster6" bb 8.0 8.0 258.0 367.0
+graph "cluster6" label pos 133.0 354.5 dimen 37.0 17.0 set 1
+graph "cluster10" bb 67.0 24.0 199.0 213.0
+graph "cluster10" label pos 133.0 200.5 dimen 86.0 17.0 set 1
+graph "cluster16" bb 24.0 221.0 242.0 326.0
+graph "cluster16" label pos 133.0 313.5 dimen 69.0 17.0 set 1
+node "sh0014" coord 133.0 148.0 width 1.1111111111111112 height 0.6666666666666666 lw 40.0 rw 40.0 ht 48.0
+node "sh0015" coord 133.0 64.0 width 1.3888888888888888 height 0.6666666666666666 lw 50.0 rw 50.0 ht 48.0
+node "sh0020" coord 133.0 261.0 width 2.5694444444444446 height 0.6666666666666666 lw 92.5 rw 92.5 ht 48.0
+edge e1 bezier 0 sflag 0 eflag 0 sp 0.0 0.0 ep 0.0 0.0 points 4 133.0 236.7307626157999 133.0 217.78636738302885 133.0 191.17472609746642 133.0 172.2386028191422
+edge e2 bezier 0 sflag 0 eflag 0 sp 0.0 0.0 ep 0.0 0.0 points 4 133.0 123.7214298248291 133.0 112.54701782763004 133.0 99.19786349555943 133.0 88.05296074879243
+edge e2 head_label pos 126.0 95.55296074879243 dimen 14.0 15.0 set 1
+edge e2 tail_label pos 126.0 116.2214298248291 dimen 14.0 15.0 set 1

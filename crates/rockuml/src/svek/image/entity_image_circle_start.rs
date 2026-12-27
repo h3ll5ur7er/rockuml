@@ -1,8 +1,8 @@
-//! An initial state, `[*]` where a transition starts (PlantUML's `EntityImageCircleStart`).
+//! An initial state, `[*]` where a transition starts, or a `<<junction>>` (PlantUML's `EntityImageCircleStart`).
 
 use super::circle_start::CircleStart;
 use super::entity_group;
-use crate::abel::Entity;
+use crate::abel::{Entity, LeafType};
 use crate::diagram::cuca::CucaDiagram;
 use crate::klimt::TextBlock;
 use crate::klimt::font::StringBounder;
@@ -27,9 +27,14 @@ impl EntityImageCircleStart {
             SName::Start,
         ])
         .get_merged_style(&diagram.skin().current_style_builder());
+        let circle = if entity.get_leaf_type() == Some(LeafType::Junction) {
+            CircleStart::junction(&style, &entity.colors)
+        } else {
+            CircleStart::new(&style, &entity.colors)
+        };
         Self {
             group: entity_group(entity, diagram, "start_entity", entity.get_location()),
-            circle: CircleStart::new(&style, &entity.colors),
+            circle,
         }
     }
 }

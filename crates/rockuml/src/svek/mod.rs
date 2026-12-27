@@ -15,6 +15,7 @@ mod entity_image;
 mod frontier_calculator;
 mod general_image_builder;
 mod inner_state_autonom;
+pub(crate) mod role_labels;
 mod rounded_container;
 mod rounded_north;
 mod rounded_south;

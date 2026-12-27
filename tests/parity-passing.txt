@@ -217,6 +217,7 @@ debug class/empty-packages.puml
 debug class/enum-values.puml
 debug class/extends-implements.puml
 debug class/generics.puml
+debug class/hidden-classes.puml
 debug class/hide-empty-members.puml
 debug class/hide-show.puml
 debug class/hide-stereotype.puml
@@ -242,6 +243,7 @@ debug class/members-modifiers.puml
 debug class/members-outside.puml
 debug class/members-separators.puml
 debug class/members-visibility.puml
+debug class/namespace-separator-backslash.puml
 debug class/namespace-separator.puml
 debug class/namespaces.puml
 debug class/newpage-dpi.puml
@@ -251,6 +253,7 @@ debug class/notes-multiline.puml
 debug class/notes-on-class.puml
 debug class/notes-on-link.puml
 debug class/notes-on-member.puml
+debug class/package-code-as-display.puml
 debug class/package-figure-stereotypes.puml
 debug class/packages-basic.puml
 debug class/packages-skinparam-style.puml
@@ -265,6 +268,8 @@ debug class/relations-label-arrows.puml
 debug class/relations-lengths.puml
 debug class/relations-styles.puml
 debug class/relations.puml
+debug class/role-labels-characters.puml
+debug class/role-labels.puml
 debug class/shadowing.puml
 debug class/skinparam-after-declaration.puml
 debug class/skinparam-class.puml
@@ -272,6 +277,7 @@ debug class/skinparam-monochrome.puml
 debug class/skinparam-shadowing-switched-off.puml
 debug class/skinparam-stereotype.puml
 debug class/spots.puml
+debug class/stereotype-style.puml
 debug class/stereotypes.puml
 debug class/style-class.puml
 debug class/styles-by-declaration-skinparam.puml
@@ -304,6 +310,8 @@ debug component/component-description.puml
 debug component/components-syntax.puml
 debug component/containers.puml
 debug component/directions.puml
+debug component/edge-label-node.puml
+debug component/edge-label-per-link.puml
 debug component/empty-packages.puml
 debug component/hide-unlinked.puml
 debug component/interface-stereotype-shadowing.puml
@@ -766,13 +774,16 @@ debug state/composite.puml
 debug state/concurrent-horizontal.puml
 debug state/concurrent-vertical.puml
 debug state/descriptions.puml
+debug state/edge-label-node.puml
 debug state/end-state.puml
 debug state/entry-exit-points.puml
 debug state/fork-join.puml
 debug state/hide-empty-description.puml
 debug state/hide-stereotype.puml
 debug state/history-states.puml
+debug state/history-style.puml
 debug state/history.puml
+debug state/junction.puml
 debug state/left-to-right.puml
 debug state/link-label-visibility.puml
 debug state/long-names.puml
@@ -1091,6 +1102,7 @@ dsvg class/empty-packages.puml
 dsvg class/enum-values.puml
 dsvg class/extends-implements.puml
 dsvg class/generics.puml
+dsvg class/hidden-classes.puml
 dsvg class/hide-empty-members.puml
 dsvg class/hide-show.puml
 dsvg class/hide-stereotype.puml
@@ -1116,6 +1128,7 @@ dsvg class/members-modifiers.puml
 dsvg class/members-outside.puml
 dsvg class/members-separators.puml
 dsvg class/members-visibility.puml
+dsvg class/namespace-separator-backslash.puml
 dsvg class/namespace-separator.puml
 dsvg class/namespaces.puml
 dsvg class/newpage-dpi.puml
@@ -1125,6 +1138,7 @@ dsvg class/notes-multiline.puml
 dsvg class/notes-on-class.puml
 dsvg class/notes-on-link.puml
 dsvg class/notes-on-member.puml
+dsvg class/package-code-as-display.puml
 dsvg class/package-figure-stereotypes.puml
 dsvg class/packages-basic.puml
 dsvg class/packages-skinparam-style.puml
@@ -1139,6 +1153,8 @@ dsvg class/relations-label-arrows.puml
 dsvg class/relations-lengths.puml
 dsvg class/relations-styles.puml
 dsvg class/relations.puml
+dsvg class/role-labels-characters.puml
+dsvg class/role-labels.puml
 dsvg class/shadowing.puml
 dsvg class/skinparam-after-declaration.puml
 dsvg class/skinparam-class.puml
@@ -1146,6 +1162,7 @@ dsvg class/skinparam-monochrome.puml
 dsvg class/skinparam-shadowing-switched-off.puml
 dsvg class/skinparam-stereotype.puml
 dsvg class/spots.puml
+dsvg class/stereotype-style.puml
 dsvg class/stereotypes.puml
 dsvg class/style-class.puml
 dsvg class/styles-by-declaration-skinparam.puml
@@ -1178,6 +1195,8 @@ dsvg component/component-description.puml
 dsvg component/components-syntax.puml
 dsvg component/containers.puml
 dsvg component/directions.puml
+dsvg component/edge-label-node.puml
+dsvg component/edge-label-per-link.puml
 dsvg component/empty-packages.puml
 dsvg component/hide-unlinked.puml
 dsvg component/interface-stereotype-shadowing.puml
@@ -1637,13 +1656,16 @@ dsvg state/composite.puml
 dsvg state/concurrent-horizontal.puml
 dsvg state/concurrent-vertical.puml
 dsvg state/descriptions.puml
+dsvg state/edge-label-node.puml
 dsvg state/end-state.puml
 dsvg state/entry-exit-points.puml
 dsvg state/fork-join.puml
 dsvg state/hide-empty-description.puml
 dsvg state/hide-stereotype.puml
 dsvg state/history-states.puml
+dsvg state/history-style.puml
 dsvg state/history.puml
+dsvg state/junction.puml
 dsvg state/left-to-right.puml
 dsvg state/link-label-visibility.puml
 dsvg state/long-names.puml
@@ -1962,6 +1984,7 @@ png class/empty-packages.puml
 png class/enum-values.puml
 png class/extends-implements.puml
 png class/generics.puml
+png class/hidden-classes.puml
 png class/hide-empty-members.puml
 png class/hide-show.puml
 png class/hide-stereotype.puml
@@ -1987,6 +2010,7 @@ png class/members-modifiers.puml
 png class/members-outside.puml
 png class/members-separators.puml
 png class/members-visibility.puml
+png class/namespace-separator-backslash.puml
 png class/namespace-separator.puml
 png class/namespaces.puml
 png class/newpage-dpi.puml
@@ -1996,6 +2020,7 @@ png class/notes-multiline.puml
 png class/notes-on-class.puml
 png class/notes-on-link.puml
 png class/notes-on-member.puml
+png class/package-code-as-display.puml
 png class/package-figure-stereotypes.puml
 png class/packages-basic.puml
 png class/packages-skinparam-style.puml
@@ -2010,6 +2035,8 @@ png class/relations-label-arrows.puml
 png class/relations-lengths.puml
 png class/relations-styles.puml
 png class/relations.puml
+png class/role-labels-characters.puml
+png class/role-labels.puml
 png class/shadowing.puml
 png class/skinparam-after-declaration.puml
 png class/skinparam-class.puml
@@ -2017,6 +2044,7 @@ png class/skinparam-monochrome.puml
 png class/skinparam-shadowing-switched-off.puml
 png class/skinparam-stereotype.puml
 png class/spots.puml
+png class/stereotype-style.puml
 png class/stereotypes.puml
 png class/style-class.puml
 png class/styles-by-declaration-skinparam.puml
@@ -2049,6 +2077,8 @@ png component/component-description.puml
 png component/components-syntax.puml
 png component/containers.puml
 png component/directions.puml
+png component/edge-label-node.puml
+png component/edge-label-per-link.puml
 png component/empty-packages.puml
 png component/hide-unlinked.puml
 png component/interface-stereotype-shadowing.puml
@@ -2512,13 +2542,16 @@ png state/composite.puml
 png state/concurrent-horizontal.puml
 png state/concurrent-vertical.puml
 png state/descriptions.puml
+png state/edge-label-node.puml
 png state/end-state.puml
 png state/entry-exit-points.puml
 png state/fork-join.puml
 png state/hide-empty-description.puml
 png state/hide-stereotype.puml
 png state/history-states.puml
+png state/history-style.puml
 png state/history.puml
+png state/junction.puml
 png state/left-to-right.puml
 png state/link-label-visibility.puml
 png state/long-names.puml
@@ -2839,6 +2872,7 @@ preproc class/empty-packages.puml
 preproc class/enum-values.puml
 preproc class/extends-implements.puml
 preproc class/generics.puml
+preproc class/hidden-classes.puml
 preproc class/hide-empty-members.puml
 preproc class/hide-show.puml
 preproc class/hide-stereotype.puml
@@ -2864,6 +2898,7 @@ preproc class/members-modifiers.puml
 preproc class/members-outside.puml
 preproc class/members-separators.puml
 preproc class/members-visibility.puml
+preproc class/namespace-separator-backslash.puml
 preproc class/namespace-separator.puml
 preproc class/namespaces.puml
 preproc class/newpage-dpi.puml
@@ -2873,6 +2908,7 @@ preproc class/notes-multiline.puml
 preproc class/notes-on-class.puml
 preproc class/notes-on-link.puml
 preproc class/notes-on-member.puml
+preproc class/package-code-as-display.puml
 preproc class/package-figure-stereotypes.puml
 preproc class/packages-basic.puml
 preproc class/packages-skinparam-style.puml
@@ -2887,6 +2923,8 @@ preproc class/relations-label-arrows.puml
 preproc class/relations-lengths.puml
 preproc class/relations-styles.puml
 preproc class/relations.puml
+preproc class/role-labels-characters.puml
+preproc class/role-labels.puml
 preproc class/shadowing.puml
 preproc class/skinparam-after-declaration.puml
 preproc class/skinparam-class.puml
@@ -2894,6 +2932,7 @@ preproc class/skinparam-monochrome.puml
 preproc class/skinparam-shadowing-switched-off.puml
 preproc class/skinparam-stereotype.puml
 preproc class/spots.puml
+preproc class/stereotype-style.puml
 preproc class/stereotypes.puml
 preproc class/style-class.puml
 preproc class/styles-by-declaration-skinparam.puml
@@ -2926,6 +2965,8 @@ preproc component/component-description.puml
 preproc component/components-syntax.puml
 preproc component/containers.puml
 preproc component/directions.puml
+preproc component/edge-label-node.puml
+preproc component/edge-label-per-link.puml
 preproc component/empty-packages.puml
 preproc component/hide-unlinked.puml
 preproc component/interface-stereotype-shadowing.puml
@@ -3395,13 +3436,16 @@ preproc state/composite.puml
 preproc state/concurrent-horizontal.puml
 preproc state/concurrent-vertical.puml
 preproc state/descriptions.puml
+preproc state/edge-label-node.puml
 preproc state/end-state.puml
 preproc state/entry-exit-points.puml
 preproc state/fork-join.puml
 preproc state/hide-empty-description.puml
 preproc state/hide-stereotype.puml
 preproc state/history-states.puml
+preproc state/history-style.puml
 preproc state/history.puml
+preproc state/junction.puml
 preproc state/left-to-right.puml
 preproc state/link-label-visibility.puml
 preproc state/long-names.puml
@@ -3728,6 +3772,8 @@ svg component/component-description.puml
 svg component/components-syntax.puml
 svg component/containers.puml
 svg component/directions.puml
+svg component/edge-label-node.puml
+svg component/edge-label-per-link.puml
 svg component/empty-packages.puml
 svg component/hide-unlinked.puml
 svg component/interface-stereotype-shadowing.puml
@@ -4176,13 +4222,16 @@ svg state/composite.puml
 svg state/concurrent-horizontal.puml
 svg state/concurrent-vertical.puml
 svg state/descriptions.puml
+svg state/edge-label-node.puml
 svg state/end-state.puml
 svg state/entry-exit-points.puml
 svg state/fork-join.puml
 svg state/hide-empty-description.puml
 svg state/hide-stereotype.puml
 svg state/history-states.puml
+svg state/history-style.puml
 svg state/history.puml
+svg state/junction.puml
 svg state/left-to-right.puml
 svg state/link-label-visibility.puml
 svg state/long-names.puml
@@ -4503,6 +4552,7 @@ url class/empty-packages.puml
 url class/enum-values.puml
 url class/extends-implements.puml
 url class/generics.puml
+url class/hidden-classes.puml
 url class/hide-empty-members.puml
 url class/hide-show.puml
 url class/hide-stereotype.puml
@@ -4528,6 +4578,7 @@ url class/members-modifiers.puml
 url class/members-outside.puml
 url class/members-separators.puml
 url class/members-visibility.puml
+url class/namespace-separator-backslash.puml
 url class/namespace-separator.puml
 url class/namespaces.puml
 url class/newpage-dpi.puml
@@ -4537,6 +4588,7 @@ url class/notes-multiline.puml
 url class/notes-on-class.puml
 url class/notes-on-link.puml
 url class/notes-on-member.puml
+url class/package-code-as-display.puml
 url class/package-figure-stereotypes.puml
 url class/packages-basic.puml
 url class/packages-skinparam-style.puml
@@ -4551,6 +4603,8 @@ url class/relations-label-arrows.puml
 url class/relations-lengths.puml
 url class/relations-styles.puml
 url class/relations.puml
+url class/role-labels-characters.puml
+url class/role-labels.puml
 url class/shadowing.puml
 url class/skinparam-after-declaration.puml
 url class/skinparam-class.puml
@@ -4558,6 +4612,7 @@ url class/skinparam-monochrome.puml
 url class/skinparam-shadowing-switched-off.puml
 url class/skinparam-stereotype.puml
 url class/spots.puml
+url class/stereotype-style.puml
 url class/stereotypes.puml
 url class/style-class.puml
 url class/styles-by-declaration-skinparam.puml
@@ -4590,6 +4645,8 @@ url component/component-description.puml
 url component/components-syntax.puml
 url component/containers.puml
 url component/directions.puml
+url component/edge-label-node.puml
+url component/edge-label-per-link.puml
 url component/empty-packages.puml
 url component/hide-unlinked.puml
 url component/interface-stereotype-shadowing.puml
@@ -5059,13 +5116,16 @@ url state/composite.puml
 url state/concurrent-horizontal.puml
 url state/concurrent-vertical.puml
 url state/descriptions.puml
+url state/edge-label-node.puml
 url state/end-state.puml
 url state/entry-exit-points.puml
 url state/fork-join.puml
 url state/hide-empty-description.puml
 url state/hide-stereotype.puml
 url state/history-states.puml
+url state/history-style.puml
 url state/history.puml
+url state/junction.puml
 url state/left-to-right.puml
 url state/link-label-visibility.puml
 url state/long-names.puml

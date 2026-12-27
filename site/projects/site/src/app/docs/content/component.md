@@ -147,6 +147,18 @@ Customer --> [Shop]
 @enduml
 ```
 
+`-[node]->` puts the label in the middle of its link, where it gets room of its own. `skinparam componentDiagramEdgeLabelStyle node` does so for every link but those with `-[nonode]->`:
+
+```rockuml
+@startuml
+skinparam componentDiagramEdgeLabelStyle node
+[Browser] --> [Gateway] : HTTPS
+[Gateway] --> [Orders] : gRPC
+[Gateway] --> [Users] : gRPC
+[Orders] -[nonode]-> [Users] : looks up
+@enduml
+```
+
 ## Notes and stereotypes
 
 Notes attach to components and interfaces; stereotypes label them with their kind.

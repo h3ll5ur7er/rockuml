@@ -1,9 +1,12 @@
 //! The commands of state diagrams, in the order `StateDiagramFactory` tries them.
 
+use std::sync::LazyLock;
+
+use regex::Regex;
+
 use super::StateDiagram;
 use crate::abel::{EntityId, GroupType, LeafType, LinkArg};
 use crate::color;
-use crate::command::unported::NotPortedCommands;
 use crate::command::{
     Command, CommandError, CommandResult, ParserPass, PatternCommand, SingleLine,
 };
@@ -11,11 +14,11 @@ use crate::creole::Display;
 use crate::decoration::symbol::USymbols;
 use crate::decoration::{LinkDecor, LinkType, WithLinkType};
 use crate::diagram::cuca::EntityDiagram;
-use crate::diagram::cuca_commands::{add_tags, colors_with_line};
+use crate::diagram::cuca_commands::{add_tags, colors_with_line, should_use_node_style};
 use crate::diagram::description::arrow_style;
 use crate::direction::Direction;
 use crate::klimt::url::Url;
-use crate::pattern::{RegexResult, RegexTree};
+use crate::pattern::{RegexResult, RegexTree, java_regex};
 use crate::stereo::{self, Stereogroup, Stereotype};
 use crate::text::LineLocation;
 
@@ -276,13 +279,26 @@ fn execute_link(
             LinkDecor::None
         },
     );
-    let label = arg.get("LABEL", 0);
-    if label.is_some_and(|label| !label.trim().is_empty()) && use_node_style(diagram, arg) {
-        // PlantUML names the node it draws the label in after the current time, so no output could match.
-        diagram.command_not_ported("EntityImageTransitionLabel");
-        return Ok(());
+    let label = arg.get("LABEL", 0).map(Display::with_newlines);
+    let arrow_style = arg.get_lazzy("ARROW_STYLE", 0);
+    let turned = matches!(direction, Some(Direction::Left | Direction::Up));
+    if let Some(label) = &label
+        && should_use_node_style(
+            diagram.cuca.skin(),
+            arrow_style,
+            "statediagramedgelabelstyle",
+        )
+    {
+        return create_transition_with_intermediate_node(
+            diagram,
+            location,
+            (cl1, cl2),
+            label,
+            link_type,
+            turned,
+            arrow_style,
+        );
     }
-    let label = label.map(Display::with_newlines);
     let cuca = &mut diagram.cuca;
     let link_arg = LinkArg::build_managing(
         label,
@@ -290,11 +306,10 @@ fn execute_link(
         cuca.skin().class_attribute_icon_size() > 0,
     );
     let mut link = cuca.new_link(Some(location), cl1, cl2, link_type, link_arg);
-    if matches!(direction, Some(Direction::Left | Direction::Up)) {
+    if turned {
         link = cuca.get_inv(link);
     }
-    cuca.link_mut(link)
-        .apply_style(arg.get_lazzy("ARROW_STYLE", 0));
+    cuca.link_mut(link).apply_style(arrow_style);
     if let Some(stereotype) = arg.get("STEREOTYPE", 0) {
         cuca.link_mut(link).stereotype = Some(Stereotype::new(stereotype));
     }
@@ -302,15 +317,74 @@ fn execute_link(
     Ok(())
 }
 
-/// Whether the label goes in a node of its own, as `-[node]->` or the skin asks (`shouldUseNodeStyle`).
-fn use_node_style(diagram: &StateDiagram, arg: &RegexResult) -> bool {
-    arg.get_lazzy("ARROW_STYLE", 0)
-        .is_some_and(|style| style.to_lowercase().contains("node"))
-        || diagram
-            .cuca
-            .skin()
-            .value("statediagramedgelabelstyle")
-            .is_some_and(|style| style.eq_ignore_ascii_case("node"))
+/// The transition from `source` to `target` through a node showing its label.
+fn create_transition_with_intermediate_node(
+    diagram: &mut StateDiagram,
+    location: &LineLocation,
+    (source, target): (EntityId, EntityId),
+    label: &Display,
+    link_type: LinkType,
+    turned: bool,
+    arrow_style: Option<&str>,
+) -> CommandResult {
+    static NODE_KEYWORD: LazyLock<Regex> = LazyLock::new(|| java_regex(",?node,?", true));
+    let transition_node = create_transition_node(diagram, location, source, target, label)?;
+    let cuca = &mut diagram.cuca;
+    cuca.entity_mut(transition_node).stereotype = Some(Stereotype::new("<<transition>>"));
+    let undecorated = LinkType::new(LinkDecor::None, LinkDecor::None);
+    let mut links = [
+        (source, transition_node, undecorated),
+        (transition_node, target, link_type),
+    ]
+    .map(|(from, to, link_type)| {
+        cuca.new_link(Some(location), from, to, link_type, LinkArg::no_display(2))
+    });
+    if turned {
+        links = links.map(|link| cuca.get_inv(link));
+    }
+    let arrow_style = arrow_style.map(|style| {
+        let style = NODE_KEYWORD.replace_all(style, "").replace(",,", ",");
+        let style = style.strip_prefix(',').unwrap_or(&style);
+        style.strip_suffix(',').unwrap_or(style).to_owned()
+    });
+    for link in links {
+        cuca.link_mut(link).apply_style(arrow_style.as_deref());
+        cuca.add_link(link);
+    }
+    Ok(())
+}
+
+/// The node showing the label of a transition. PlantUML ends its name with the current time; rockuml counts, so
+/// that a diagram always draws the same.
+fn create_transition_node(
+    diagram: &mut StateDiagram,
+    location: &LineLocation,
+    source: EntityId,
+    target: EntityId,
+    label: &Display,
+) -> Result<EntityId, CommandError> {
+    let cuca = &mut diagram.cuca;
+    let label_text = format!("[{}]", label.lines().join(", "))
+        .replace(|c: char| !c.is_ascii_alphanumeric(), "_");
+    let prefix = format!(
+        "transition_{}_{}_{label_text}_",
+        cuca.entity(source).get_name(cuca),
+        cuca.entity(target).get_name(cuca),
+    );
+    let mut count = 0;
+    loop {
+        let quark =
+            cuca.quark_in_context(true, StateDiagram::clean_id(&format!("{prefix}{count}")))?;
+        if cuca.quark(quark).get_data().is_none() {
+            return cuca.really_create_leaf(
+                Some(location),
+                quark,
+                label.clone(),
+                LeafType::StateTransitionLabel,
+            );
+        }
+        count += 1;
+    }
 }
 
 /// The state `code` names in a transition, created if needed; `None` when it may not be used here.

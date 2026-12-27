@@ -1,0 +1,25 @@
+@startuml
+<style>
+classDiagram {
+  class {
+    stereotype {
+      FontColor blue
+      FontSize 16
+      FontStyle bold
+    }
+  }
+}
+stereotype {
+  FontName Monospaced
+}
+.special {
+  FontColor green
+}
+</style>
+class A <<entity>>
+class B<T extends A> <<special>> <<second>>
+interface C
+class D<K, V>
+A --> B
+C <|.. D
+@enduml
