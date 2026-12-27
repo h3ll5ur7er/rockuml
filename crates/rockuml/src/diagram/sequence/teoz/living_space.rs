@@ -192,7 +192,13 @@ impl<'a> LivingSpace<'a> {
         } else {
             ug.clone()
         };
-        let url = self.diagram.participant(self.participant).url.as_ref();
+        let participant = self.diagram.participant(self.participant);
+        ug.start_group(&if head {
+            participant.group_type_head()
+        } else {
+            participant.group_type_tail()
+        });
+        let url = participant.url.as_ref();
         if let Some(url) = url {
             ug.start_url(url);
         }
@@ -200,9 +206,24 @@ impl<'a> LivingSpace<'a> {
         if url.is_some() {
             ug.close_url();
         }
+        ug.close_group();
     }
 
     pub(super) fn draw_line_and_liveboxes(&self, ug: &UGraphic, height: f64, context: Context2D) {
+        let participant = self.diagram.participant(self.participant);
+        ug.start_group(&participant.group_type_lifeline());
+        self.draw_alive_segments(ug, height, context);
+        ug.close_group();
+        self.live_boxes.draw_boxes(
+            ug,
+            context,
+            self.first_create_y(),
+            height,
+            &self.delays.borrow(),
+        );
+    }
+
+    fn draw_alive_segments(&self, ug: &UGraphic, height: f64, context: Context2D) {
         let mut alive = !self.create.get();
         let mut alive_since = 0.0;
         for (&Key(y), &now_alive) in self.alive_changes.borrow().iter() {
@@ -216,13 +237,6 @@ impl<'a> LivingSpace<'a> {
         if alive {
             self.draw_line(ug, context, alive_since, height);
         }
-        self.live_boxes.draw_boxes(
-            ug,
-            context,
-            self.first_create_y(),
-            height,
-            &self.delays.borrow(),
-        );
     }
 
     fn first_create_y(&self) -> f64 {

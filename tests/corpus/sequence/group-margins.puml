@@ -1,0 +1,27 @@
+@startuml
+participant "a rather wide participant" as x
+participant b
+participant c
+participant "another rather wide participant" as d
+participant e
+group narrow
+  b -> c : hi
+end
+group with a title much wider than its content
+  b -> b : self
+end
+alt outer
+  c -> b : back
+  loop inner
+    b -> c : go
+    c -> c : a longer self message
+    note right : with a note
+  end
+else otherwise
+  note over c : over the last one touched
+end
+group noted
+  d -> d : self
+end
+note right : after the group
+@enduml

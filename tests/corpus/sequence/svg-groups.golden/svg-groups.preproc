@@ -1,0 +1,31 @@
+@startuml
+hide footbox
+actor "Alice & <b>friends</b>" as Alice [[https://example.org/alice{A tooltip}]]
+participant "a.b@c" as Bob
+[-> Alice : from outside
+Alice -> Bob ++ : [[https://example.org/hello a link]] in the label
+Bob -> Bob : to self
+create Carol
+Bob -> Carol : new
+& Alice -> Bob : in parallel
+Bob -> Alice & Carol : to both
+return done
+...a while later...
+Carol ->] : leaves
+destroy Carol
+note over Alice : not in a group
+{one} Alice -> Bob [[https://example.org/all]] : linked
+participant Dave [
+  = Dave
+  second line
+]
+note over Erin
+  located by its text
+end note
+ref over Frank, Alice
+  located by its first line
+end ref
+newpage second page
+Alice -[hidden]> Bob : unseen
+Alice ->x Bob : lost
+@enduml

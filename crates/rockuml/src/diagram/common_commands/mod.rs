@@ -446,32 +446,26 @@ fn define_pragma<D: TitledDiagram>(diagram: &mut D, arg: &RegexResult, _: &LineL
 fn set_skinparam<D: TitledDiagram>(diagram: &mut D, arg: &RegexResult, _: &LineLocation) {
     let name = arg.get("NAME", 0).unwrap_or_default();
     let value = arg.get("VALUE", 0).unwrap_or_default();
-    if let Some(warning) = deprecation_warning(name) {
-        diagram.titled().add_warning(Warning(warning.to_owned()));
+    if let Some(warning) = deprecation_warning(name, value) {
+        diagram.titled().add_warning(warning);
     }
     diagram.titled().skin.set_param(name, value);
     diagram.titled().set_skin_param_used(true);
 }
 
 /// The warning for a deprecated skin parameter. As in PlantUML, `skinparam` blocks do not warn.
-fn deprecation_warning(name: &str) -> Option<&'static str> {
-    [
-        (
-            "handwritten",
-            "Please use '!option handwritten true' to enable handwritten ",
+fn deprecation_warning(name: &str, value: &str) -> Option<Warning> {
+    let message = match name.to_ascii_lowercase().as_str() {
+        "handwritten" => format!(
+            "'skinparam handwritten' is deprecated: write '!option handwritten {value}' instead"
         ),
-        (
-            "ParticipantPadding",
-            "Please use CSS style instead of skinparam ParticipantPadding",
+        "participantpadding" => format!(
+            "'skinparam ParticipantPadding' is ignored: use a style instead\n<style>\nparticipant {{\n  \
+             Padding {value}\n}}\n</style>"
         ),
-        (
-            "padding",
-            "Please use CSS style instead of skinparam padding",
-        ),
-    ]
-    .into_iter()
-    .find(|(deprecated, _)| deprecated.eq_ignore_ascii_case(name))
-    .map(|(_, warning)| warning)
+        _ => return None,
+    };
+    Some(Warning(message))
 }
 
 fn apply_style_sheet<D: TitledDiagram>(diagram: &mut D, lines: &BlocLines) -> CommandResult {

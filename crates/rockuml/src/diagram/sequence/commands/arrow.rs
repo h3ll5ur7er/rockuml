@@ -131,6 +131,7 @@ fn contains_any(text: &str, candidates: &[&str]) -> bool {
 /// The participant written in one of the four forms, created if new.
 fn get_or_create(
     diagram: &mut SequenceDiagram,
+    location: &LineLocation,
     arg: &RegexResult,
     names: &[&str; 5],
 ) -> ParticipantId {
@@ -151,7 +152,7 @@ fn get_or_create(
         )
     };
     let code = code.to_owned();
-    diagram.get_or_create_participant(&code, Some(display))
+    diagram.get_or_create_participant(location, &code, Some(display))
 }
 
 /// The arrow's `[...]` style: colours, `dashed`, `dotted` and `hidden`; `bold` changes nothing here.
@@ -209,16 +210,17 @@ fn is_reverse_define(dressing1: &str, dressing2: &str) -> Result<bool, CommandEr
 /// The sender and the receiver, created in the order they are written.
 fn participants(
     diagram: &mut SequenceDiagram,
+    location: &LineLocation,
     arg: &RegexResult,
     reverse_define: bool,
 ) -> (ParticipantId, ParticipantId) {
     if reverse_define {
-        let p2 = get_or_create(diagram, arg, &PART1);
-        let p1 = get_or_create(diagram, arg, &PART2);
+        let p2 = get_or_create(diagram, location, arg, &PART1);
+        let p1 = get_or_create(diagram, location, arg, &PART2);
         (p1, p2)
     } else {
-        let p1 = get_or_create(diagram, arg, &PART1);
-        let p2 = get_or_create(diagram, arg, &PART2);
+        let p1 = get_or_create(diagram, location, arg, &PART1);
+        let p2 = get_or_create(diagram, location, arg, &PART2);
         (p1, p2)
     }
 }
@@ -294,13 +296,13 @@ impl SingleLineCommand<SequenceDiagram> for CommandArrow {
     fn execute_arg(
         &self,
         diagram: &mut SequenceDiagram,
-        _location: &LineLocation,
+        location: &LineLocation,
         arg: &RegexResult,
     ) -> CommandResult {
         let dressing1 = dressing(arg, "ARROW_DRESSING1");
         let dressing2 = dressing(arg, "ARROW_DRESSING2");
         let reverse_define = is_reverse_define(&dressing1, &dressing2)?;
-        let (participant1, participant2) = participants(diagram, arg, reverse_define);
+        let (participant1, participant2) = participants(diagram, location, arg, reverse_define);
         let labels = match arg.get("MESSAGE", 0) {
             None => Display::create([""]),
             Some(message) => Display::with_newlines(message),
@@ -314,12 +316,13 @@ impl SingleLineCommand<SequenceDiagram> for CommandArrow {
         }
         let message_number = diagram.next_message_number();
         let mut common = MessageCommon::new(
+            location,
             diagram.manage_variable(&labels),
             configuration.clone(),
             message_number,
             diagram.style_builder(),
         );
-        let multicast = multicasts(diagram, arg.get("MULTICAST", 0));
+        let multicast = multicasts(diagram, location, arg.get("MULTICAST", 0));
         common.url = arg.get("URL", 0).and_then(Url::parse);
         common.stereotype = arg.get("STEREOTYPE", 0).map(Stereotype::new);
         common.parallel = arg.get("PARALLEL", 0).is_some();
@@ -392,12 +395,16 @@ fn manage_activations(
 }
 
 /// `Alice -> Bob & Carol`: the other receivers.
-fn multicasts(diagram: &mut SequenceDiagram, multicast: Option<&str>) -> Vec<ParticipantId> {
+fn multicasts(
+    diagram: &mut SequenceDiagram,
+    location: &LineLocation,
+    multicast: Option<&str>,
+) -> Vec<ParticipantId> {
     multicast
         .unwrap_or_default()
         .split('&')
         .map(crate::java::trim)
         .filter(|code| !code.is_empty())
-        .map(|code| diagram.get_or_create_participant(code, None))
+        .map(|code| diagram.get_or_create_participant(location, code, None))
         .collect()
 }

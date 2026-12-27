@@ -1,0 +1,592 @@
+DPI: 96
+dimension: [ 875.6384 ; 378.0000 ]
+scaleFactor: 1.0000
+seed: 3763517237032314806
+svgLinkTarget: _top
+hoverPathColorRGB: null
+preserveAspectRatio: none
+
+RECTANGLE:
+  pt1: [ 8.0000 ; 8.0000 ]
+  pt2: [ 863.6384 ; 63.0000 ]
+  xCorner: 5
+  yCorner: 5
+  stroke: 0.0-0.0-3.0
+  shadow: 0
+  color: ffffdd88
+  backcolor: ffffffcc
+
+TEXT:
+  text: The leading '/' note-merge syntax is deprecated; use '&' to place notes on the same row instead.
+  position: [ 15.0000 ; 17.0000 ]
+  orientation: 0
+  font: Monospaced.plain/10 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+TEXT:
+  text: 'note top' is not supported after 'end': use 'note left' or 'note right'
+  position: [ 15.0000 ; 37.0000 ]
+  orientation: 0
+  font: Monospaced.plain/10 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+TEXT:
+  text: 'note bottom' is not supported on a 'ref': this note is ignored. Use 'note left' or 'note right'
+  position: [ 15.0000 ; 57.0000 ]
+  orientation: 0
+  font: Monospaced.plain/10 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+RECTANGLE:
+  pt1: [ 78.3971 ; 223.0000 ]
+  pt2: [ 222.8954 ; 275.0000 ]
+  xCorner: 0
+  yCorner: 0
+  stroke: 0.0-0.0-1.5
+  shadow: 0
+  color: ff000000
+  backcolor: NULL_COLOR
+
+RECTANGLE:
+  pt1: [ 90.8971 ; 99.0000 ]
+  pt2: [ 98.8971 ; 339.0000 ]
+  xCorner: 0
+  yCorner: 0
+  stroke: 0.0-0.0-0.0
+  shadow: 0
+  color: NULL_COLOR
+  backcolor: NULL_COLOR
+
+LINE:
+  pt1: [ 94.3971 ; 99.0000 ]
+  pt2: [ 94.3971 ; 339.0000 ]
+  stroke: 5.0-5.0-0.5
+  shadow: 0
+  color: ff181818
+
+RECTANGLE:
+  pt1: [ 203.3954 ; 99.0000 ]
+  pt2: [ 211.3954 ; 339.0000 ]
+  xCorner: 0
+  yCorner: 0
+  stroke: 0.0-0.0-0.0
+  shadow: 0
+  color: NULL_COLOR
+  backcolor: NULL_COLOR
+
+LINE:
+  pt1: [ 206.8954 ; 99.0000 ]
+  pt2: [ 206.8954 ; 339.0000 ]
+  stroke: 5.0-5.0-0.5
+  shadow: 0
+  color: ff181818
+
+RECTANGLE:
+  pt1: [ 50.4185 ; 70.0000 ]
+  pt2: [ 138.3758 ; 98.0000 ]
+  xCorner: 5
+  yCorner: 5
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff181818
+  backcolor: ffe2e2f0
+
+TEXT:
+  text: Alice
+  position: [ 57.4185 ; 87.8889 ]
+  orientation: 0
+  font: SansSerif.plain/14 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+RECTANGLE:
+  pt1: [ 182.0429 ; 70.0000 ]
+  pt2: [ 231.7480 ; 98.0000 ]
+  xCorner: 5
+  yCorner: 5
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff181818
+  backcolor: ffe2e2f0
+
+TEXT:
+  text: Bob
+  position: [ 189.0429 ; 87.8889 ]
+  orientation: 0
+  font: SansSerif.plain/14 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+RECTANGLE:
+  pt1: [ 50.4185 ; 339.0000 ]
+  pt2: [ 138.3758 ; 367.0000 ]
+  xCorner: 5
+  yCorner: 5
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff181818
+  backcolor: ffe2e2f0
+
+TEXT:
+  text: Alice
+  position: [ 57.4185 ; 356.8889 ]
+  orientation: 0
+  font: SansSerif.plain/14 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+RECTANGLE:
+  pt1: [ 182.0429 ; 339.0000 ]
+  pt2: [ 231.7480 ; 367.0000 ]
+  xCorner: 5
+  yCorner: 5
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff181818
+  backcolor: ffe2e2f0
+
+TEXT:
+  text: Bob
+  position: [ 189.0429 ; 356.8889 ]
+  orientation: 0
+  font: SansSerif.plain/14 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+PATH:
+   - type: SEG_MOVETO
+     pt1: [ 0.0000 ; 0.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 0.0000 ; 23.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 86.0000 ; 23.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 86.0000 ; 10.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 76.0000 ; 0.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 0.0000 ; 0.0000 ]
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff181818
+  backcolor: fffeffdd
+
+PATH:
+   - type: SEG_MOVETO
+     pt1: [ 76.0000 ; 0.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 76.0000 ; 10.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 86.0000 ; 10.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 76.0000 ; 0.0000 ]
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff181818
+  backcolor: fffeffdd
+
+TEXT:
+  text: first
+  position: [ 57.2243 ; 127.1111 ]
+  orientation: 0
+  font: SansSerif.plain/13 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+PATH:
+   - type: SEG_MOVETO
+     pt1: [ 0.0000 ; 0.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 0.0000 ; 23.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 118.0000 ; 23.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 118.0000 ; 10.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 108.0000 ; 0.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 0.0000 ; 0.0000 ]
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff181818
+  backcolor: fffeffdd
+
+PATH:
+   - type: SEG_MOVETO
+     pt1: [ 108.0000 ; 0.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 108.0000 ; 10.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 118.0000 ; 10.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 108.0000 ; 0.0000 ]
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff181818
+  backcolor: fffeffdd
+
+TEXT:
+  text: merged
+  position: [ 153.5700 ; 127.1111 ]
+  orientation: 0
+  font: SansSerif.plain/13 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+PATH:
+   - type: SEG_MOVETO
+     pt1: [ 0.0000 ; 0.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 0.0000 ; 23.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 64.0000 ; 23.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 64.0000 ; 10.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 54.0000 ; 0.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 0.0000 ; 0.0000 ]
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff181818
+  backcolor: fffeffdd
+
+PATH:
+   - type: SEG_MOVETO
+     pt1: [ 54.0000 ; 0.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 54.0000 ; 10.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 64.0000 ; 10.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 54.0000 ; 0.0000 ]
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff181818
+  backcolor: fffeffdd
+
+TEXT:
+  text: left
+  position: [ 31.3384 ; 160.1111 ]
+  orientation: 0
+  font: SansSerif.plain/13 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+PATH:
+   - type: SEG_MOVETO
+     pt1: [ 0.0000 ; 0.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 0.0000 ; 36.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 373.0000 ; 36.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 373.0000 ; 10.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 363.0000 ; 0.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 0.0000 ; 0.0000 ]
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff181818
+  backcolor: fffeffdd
+
+PATH:
+   - type: SEG_MOVETO
+     pt1: [ 363.0000 ; 0.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 363.0000 ; 10.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 373.0000 ; 10.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 363.0000 ; 0.0000 ]
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff181818
+  backcolor: fffeffdd
+
+TEXT:
+  text: merged too,
+  position: [ 217.8954 ; 160.1111 ]
+  orientation: 0
+  font: SansSerif.plain/13 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+TEXT:
+  text: with the same warning
+  position: [ 217.8954 ; 173.1111 ]
+  orientation: 0
+  font: SansSerif.plain/13 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+PATH:
+   - type: SEG_MOVETO
+     pt1: [ 0.0000 ; 0.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 0.0000 ; 23.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 64.0000 ; 23.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 64.0000 ; 10.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 54.0000 ; 0.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 0.0000 ; 0.0000 ]
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff181818
+  backcolor: fffeffdd
+
+PATH:
+   - type: SEG_MOVETO
+     pt1: [ 54.0000 ; 0.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 54.0000 ; 10.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 64.0000 ; 10.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 54.0000 ; 0.0000 ]
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff181818
+  backcolor: fffeffdd
+
+TEXT:
+  text: both
+  position: [ 124.3008 ; 206.1111 ]
+  orientation: 0
+  font: SansSerif.plain/13 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+PATH:
+   - type: SEG_MOVETO
+     pt1: [ 0.0000 ; 0.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 0.0000 ; 23.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 271.0000 ; 23.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 271.0000 ; 10.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 261.0000 ; 0.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 0.0000 ; 0.0000 ]
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff181818
+  backcolor: fffeffdd
+
+PATH:
+   - type: SEG_MOVETO
+     pt1: [ 261.0000 ; 0.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 261.0000 ; 10.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 271.0000 ; 10.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 261.0000 ; 0.0000 ]
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff181818
+  backcolor: fffeffdd
+
+TEXT:
+  text: no warning here
+  position: [ 21.0000 ; 206.1111 ]
+  orientation: 0
+  font: SansSerif.plain/13 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+PATH:
+   - type: SEG_MOVETO
+     pt1: [ 0.0000 ; 0.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 109.2904 ; 0.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 109.2904 ; 5.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 99.2904 ; 15.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 0.0000 ; 15.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 0.0000 ; 0.0000 ]
+  stroke: 0.0-0.0-1.5
+  shadow: 0
+  color: ff000000
+  backcolor: ffeeeeee
+
+RECTANGLE:
+  pt1: [ 78.3971 ; 223.0000 ]
+  pt2: [ 222.8954 ; 275.0000 ]
+  xCorner: 0
+  yCorner: 0
+  stroke: 0.0-0.0-1.5
+  shadow: 0
+  color: ff000000
+  backcolor: NULL_COLOR
+
+TEXT:
+  text: work
+  position: [ 93.3971 ; 234.1111 ]
+  orientation: 0
+  font: SansSerif.bold/13 [BOLD]
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+PATH:
+   - type: SEG_MOVETO
+     pt1: [ 0.0000 ; 0.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 0.0000 ; 23.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 306.0000 ; 23.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 306.0000 ; 10.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 296.0000 ; 0.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 0.0000 ; 0.0000 ]
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff181818
+  backcolor: fffeffdd
+
+PATH:
+   - type: SEG_MOVETO
+     pt1: [ 296.0000 ; 0.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 296.0000 ; 10.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 306.0000 ; 10.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 296.0000 ; 0.0000 ]
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff181818
+  backcolor: fffeffdd
+
+TEXT:
+  text: not after a group
+  position: [ 233.8954 ; 243.1111 ]
+  orientation: 0
+  font: SansSerif.plain/13 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+POLYGON:
+  points:
+   - [ 194.8954 ; 263.0000 ]
+   - [ 204.8954 ; 267.0000 ]
+   - [ 194.8954 ; 271.0000 ]
+   - [ 198.8954 ; 267.0000 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+  backcolor: ff181818
+
+LINE:
+  pt1: [ 94.3971 ; 267.0000 ]
+  pt2: [ 200.8954 ; 267.0000 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+
+TEXT:
+  text: hello
+  position: [ 101.3971 ; 262.1111 ]
+  orientation: 0
+  font: SansSerif.plain/13 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+RECTANGLE:
+  pt1: [ 52.4185 ; 289.0000 ]
+  pt2: [ 229.7480 ; 324.0000 ]
+  xCorner: 0
+  yCorner: 0
+  stroke: 0.0-0.0-1.5
+  shadow: 0
+  color: ff000000
+  backcolor: NULL_COLOR
+
+PATH:
+   - type: SEG_MOVETO
+     pt1: [ 0.0000 ; 0.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 82.0000 ; 0.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 82.0000 ; 5.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 72.0000 ; 15.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 0.0000 ; 15.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 0.0000 ; 0.0000 ]
+  stroke: 0.0-0.0-2.0
+  shadow: 0
+  color: ff000000
+  backcolor: ffeeeeee
+
+TEXT:
+  text: ref
+  position: [ 65.4185 ; 301.1111 ]
+  orientation: 0
+  font: SansSerif.bold/13 [BOLD]
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+TEXT:
+  text: elsewhere
+  position: [ 93.9310 ; 317.3333 ]
+  orientation: 0
+  font: SansSerif.plain/12 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+PATH:
+   - type: SEG_MOVETO
+     pt1: [ 0.0000 ; 0.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 0.0000 ; 23.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 76.0000 ; 23.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 76.0000 ; 10.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 66.0000 ; 0.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 0.0000 ; 0.0000 ]
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff181818
+  backcolor: fffeffdd
+
+PATH:
+   - type: SEG_MOVETO
+     pt1: [ 66.0000 ; 0.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 66.0000 ; 10.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 76.0000 ; 10.0000 ]
+   - type: SEG_LINETO
+     pt1: [ 66.0000 ; 0.0000 ]
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff181818
+  backcolor: fffeffdd
+
+TEXT:
+  text: fine
+  position: [ 242.7480 ; 309.1111 ]
+  orientation: 0
+  font: SansSerif.plain/13 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+

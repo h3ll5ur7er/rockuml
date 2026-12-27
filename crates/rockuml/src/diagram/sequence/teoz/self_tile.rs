@@ -62,7 +62,7 @@ impl<'a> CommunicationTileSelf<'a> {
         })
     }
 
-    pub(super) fn living_space1(&self) -> &LivingSpace<'a> {
+    fn living_space1(&self) -> &LivingSpace<'a> {
         self.arguments.living_space(self.message.participant1)
     }
 
@@ -234,7 +234,14 @@ impl<'a> Tile<'a> for CommunicationTileSelf<'a> {
             live_delta_size: LIVE_DELTA_SIZE,
             ..Area::new(dimension.width, dimension.height)
         };
+        let uid = &self
+            .arguments
+            .diagram
+            .participant(self.message.participant1)
+            .uid;
+        ug.start_group(&self.message.common.group_type_message(uid, uid));
         component.draw_u(&ug.translated(x1, 0.0), &area, context);
+        ug.close_group();
     }
 
     fn stable_min_x(&self) -> Vec<Real> {

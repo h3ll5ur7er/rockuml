@@ -1,0 +1,29 @@
+@startuml
+participant Alice
+participant Bob
+participant Carol
+Bob -> Bob : check
+note right : first
+note right
+second,
+on two lines
+end note
+Bob -> Bob : left
+note left : nearest
+note left : further out
+Bob -> Bob ++ : both sides
+note left : one
+note right : two
+note right : three
+Bob <- Bob -- : reversed
+note right : loop on the left
+note left : beyond it
+Bob -> Bob : below, then beside
+note bottom : under
+note right : beside
+group nested
+  Alice -> Alice : in a group
+  note right : pushes the frame
+  note right : even more
+end
+@enduml

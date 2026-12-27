@@ -5,10 +5,13 @@ use std::rc::Rc;
 
 use crate::color::{Colors, HColor};
 use crate::creole::Display;
+use crate::diagram::chrome::Warning;
+use crate::klimt::group::{UGroup, UGroupType};
 use crate::klimt::url::Url;
 use crate::skin::arrow::ArrowConfiguration;
 use crate::stereo::Stereotype;
 use crate::style::StyleBuilder;
+use crate::text::LineLocation;
 
 /// A participant, by its place in the diagram's list of participants ever declared.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
@@ -53,6 +56,10 @@ pub(crate) struct LiveColors {
 }
 
 pub(crate) struct Participant {
+    /// Unknown for one first named by a block without a body.
+    pub location: Option<LineLocation>,
+    /// Names the participant in SVG: `part1`, `part2`, ... as they are created.
+    pub uid: String,
     pub code: String,
     pub display: Display,
     pub kind: ParticipantType,
@@ -64,6 +71,30 @@ pub(crate) struct Participant {
     pub url: Option<Url>,
     pub order: i32,
     pub style_builder: Rc<StyleBuilder>,
+}
+
+impl Participant {
+    /// The SVG group around the participant's head.
+    pub(crate) fn group_type_head(&self) -> UGroup {
+        self.group("participant participant-head", "head")
+    }
+
+    pub(crate) fn group_type_tail(&self) -> UGroup {
+        self.group("participant participant-tail", "tail")
+    }
+
+    pub(crate) fn group_type_lifeline(&self) -> UGroup {
+        self.group("participant-lifeline", "lifeline")
+    }
+
+    fn group(&self, class: &str, part: &str) -> UGroup {
+        let mut group = UGroup::at(self.location.as_ref());
+        group.put(UGroupType::Class, class);
+        group.put(UGroupType::DataQualifiedName, &self.code);
+        group.put(UGroupType::DataEntityUid, &self.uid);
+        group.put(UGroupType::DataUid, &format!("{}-{part}", self.uid));
+        group
+    }
 }
 
 /// A box drawn around several participants (`box ... end box`).
@@ -93,9 +124,13 @@ pub(crate) enum NotePosition {
 }
 
 impl NotePosition {
-    /// Where a note can go on a message (`AbstractMessage.addNote`); others are dropped.
-    fn is_on_message(self) -> bool {
-        matches!(self, Self::Left | Self::Right | Self::Bottom | Self::Top)
+    /// The position as written, for notes above or below what they are on.
+    fn level_name(self) -> Option<&'static str> {
+        match self {
+            Self::Bottom => Some("bottom"),
+            Self::Top => Some("top"),
+            Self::Left | Self::Right | Self::Over | Self::OverSeveral => None,
+        }
     }
 
     pub(crate) fn named(name: &str) -> Option<Self> {
@@ -152,6 +187,9 @@ impl Note {
 
 /// What every message shares (PlantUML's `AbstractMessage`).
 pub(crate) struct MessageCommon {
+    location: LineLocation,
+    /// Names the message in SVG: `msg1`, `msg2`, ... in the order of the diagram.
+    uid: String,
     pub label: Display,
     pub arrow_configuration: ArrowConfiguration,
     pub life_event_types: Vec<LifeEventType>,
@@ -170,12 +208,15 @@ pub(crate) struct MessageCommon {
 
 impl MessageCommon {
     pub(crate) fn new(
+        location: &LineLocation,
         label: Display,
         arrow_configuration: ArrowConfiguration,
         message_number: Option<String>,
         style_builder: Rc<StyleBuilder>,
     ) -> Self {
         Self {
+            location: location.clone(),
+            uid: String::new(),
             label,
             arrow_configuration,
             life_event_types: Vec::new(),
@@ -191,6 +232,20 @@ impl MessageCommon {
             part2_anchor: None,
             no_activation_authorized: Vec::new(),
         }
+    }
+
+    pub(crate) fn set_uid(&mut self, uid: String) {
+        self.uid = uid;
+    }
+
+    /// The SVG group around the message's arrow between two participants, given by their uids.
+    pub(crate) fn group_type_message(&self, participant1: &str, participant2: &str) -> UGroup {
+        let mut group = UGroup::at(Some(&self.location));
+        group.put(UGroupType::Class, "message");
+        group.put(UGroupType::DataParticipant1, participant1);
+        group.put(UGroupType::DataParticipant2, participant2);
+        group.put(UGroupType::DataUid, &self.uid);
+        group
     }
 
     fn has(&self, kind: LifeEventType) -> bool {
@@ -464,32 +519,40 @@ impl Event {
         }
     }
 
-    pub(crate) fn add_note(&mut self, note: Note) {
+    /// Attaches a note, and warns when it asks for a position the event has no room for.
+    pub(crate) fn add_note(&mut self, note: Note) -> Option<Warning> {
+        let level = note.position.level_name();
         match self {
-            Event::Message(message) => {
-                if note.position.is_on_message() {
-                    message.common.notes.push(note);
-                }
-            }
+            Event::Message(message) => message.common.notes.push(note),
             Event::MessageExo(exo) => {
                 // Notes on border messages always go to the side facing the diagram.
-                if note.position.is_on_message() {
-                    let position = if exo.kind.is_left_border() {
-                        NotePosition::Right
-                    } else {
-                        NotePosition::Left
-                    };
-                    exo.common.notes.push(Note { position, ..note });
+                let position = if exo.kind.is_left_border() {
+                    NotePosition::Right
+                } else {
+                    NotePosition::Left
+                };
+                exo.common.notes.push(Note { position, ..note });
+            }
+            Event::GroupingLeaf(leaf) => {
+                leaf.notes.push(note);
+                if let Some(level) = level {
+                    return Some(Warning(format!(
+                        "'note {level}' is not supported after 'end': use 'note left' or 'note right'"
+                    )));
                 }
             }
-            Event::GroupingLeaf(leaf) => leaf.notes.push(note),
             Event::Reference(reference) => {
-                if matches!(note.position, NotePosition::Left | NotePosition::Right) {
-                    reference.notes.push(note);
+                if let Some(level) = level {
+                    return Some(Warning(format!(
+                        "'note {level}' is not supported on a 'ref': this note is ignored. Use 'note left' or \
+                         'note right'"
+                    )));
                 }
+                reference.notes.push(note);
             }
             _ => unreachable!("only events that take notes get them"),
         }
+        None
     }
 
     pub(crate) fn set_message_common(&mut self, change: impl FnOnce(&mut MessageCommon)) {
