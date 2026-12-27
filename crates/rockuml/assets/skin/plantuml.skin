@@ -213,6 +213,14 @@ classDiagram,componentDiagram,objectDiagram {
   }
 }
 
+classDiagram {
+  class {
+    stereotype {
+      FontSize 12
+    }
+  }
+}
+
 visibilityIcon {
   public {
     LineColor #038048
@@ -549,6 +557,12 @@ nwdiagDiagram {
 	}
 	arrow {
 		FontSize 11
+	}
+}
+
+chartDiagram {
+	line {
+		LineThickness 2
 	}
 }
 

@@ -15,7 +15,7 @@ use crate::klimt::{HorizontalAlignment, TextBlock};
 use crate::text::StringLocated;
 
 /// What PlantUML's error images say they were made by.
-const PLANTUML_DESCRIPTION: &str = "PlantUML version 1.2026.8 / 149874a [2026-09-05 15:59:17 UTC]";
+const PLANTUML_DESCRIPTION: &str = "PlantUML version 1.2026.10 / a00edda [2026-11-11 11:25:09 UTC]";
 
 const RED: HColor = HColor::Simple(crate::color::XColor::rgb(0xFF, 0x00, 0x00));
 

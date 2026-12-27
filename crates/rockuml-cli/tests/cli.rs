@@ -98,7 +98,7 @@ fn version_flag_reports_the_plantuml_release_rockuml_is_compatible_with() {
     assert_eq!(
         stdout_lines(&["--version"]),
         [format!(
-            "rockuml {} (PlantUML 1.2026.8 compatible)",
+            "rockuml {} (PlantUML 1.2026.10 compatible)",
             env!("CARGO_PKG_VERSION")
         )]
     );
@@ -273,7 +273,7 @@ fn debug_texts_of_card(line: &str) -> Vec<String> {
 fn the_version_card_tells_rockuml_s_version() {
     let texts = debug_texts_of_card("version");
     assert_eq!(texts[..2], ["rockuml", env!("CARGO_PKG_VERSION")]);
-    assert_eq!(texts[2..4], ["PlantUML", "1.2026.8"]);
+    assert_eq!(texts[2..4], ["PlantUML", "1.2026.10"]);
     assert!(!texts.iter().any(|text| text.contains("Java")));
 }
 

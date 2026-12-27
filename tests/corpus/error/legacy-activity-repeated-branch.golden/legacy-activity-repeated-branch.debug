@@ -1,5 +1,5 @@
 DPI: 96
-dimension: [ 1816.5069 ; 161.0000 ]
+dimension: [ 1648.3778 ; 161.0000 ]
 scaleFactor: 1.0000
 seed: 2389717933555232090
 svgLinkTarget: null
@@ -8,14 +8,14 @@ preserveAspectRatio: none
 
 EMPTY:
   pt1: [ 0.0000 ; 0.0000 ]
-  pt2: [ 1816.5069 ; 161.0000 ]
+  pt2: [ 1648.3778 ; 161.0000 ]
 
 EMPTY:
   pt1: [ 5.0000 ; 5.0000 ]
-  pt2: [ 711.4921 ; 25.0000 ]
+  pt2: [ 850.4390 ; 25.0000 ]
 
 TEXT:
-  text: PlantUML version 1.2026.8 / 149874a [2026-09-05 15:59:17 UTC]
+  text: PlantUML version 1.2026.10 / a00edda [2026-11-11 11:25:09 UTC]
   position: [ 5.0000 ; 17.0000 ]
   orientation: 0
   font: SansSerif.bolditalic/12 [ITALIC, BOLD]
@@ -101,7 +101,7 @@ TEXT:
   extendedColor: ffff0000
 
 TEXT:
-  text:  You should send a mail to plantuml@gmail.com with this log (V1.2026.8) java.lang.IllegalStateException (Assumed diagram type: activity)
+  text:  You should send a mail to plantuml@gmail.com with this log (V1.2026.10) java.lang.IllegalStateException (Assumed diagram type: activity)
   position: [ 5.0000 ; 156.0000 ]
   orientation: 0
   font: SansSerif.bold/14 [BOLD]

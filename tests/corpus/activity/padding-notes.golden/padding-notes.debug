@@ -1,32 +1,14 @@
 DPI: 96
-dimension: [ 542.6880 ; 310.0000 ]
+dimension: [ 484.7395 ; 290.0000 ]
 scaleFactor: 1.0000
 seed: -6759375766739437026
 svgLinkTarget: _top
 hoverPathColorRGB: null
 preserveAspectRatio: none
 
-RECTANGLE:
-  pt1: [ 13.0000 ; 13.0000 ]
-  pt2: [ 525.6880 ; 28.0000 ]
-  xCorner: 5
-  yCorner: 5
-  stroke: 0.0-0.0-3.0
-  shadow: 0
-  color: ffffdd88
-  backcolor: ffffffcc
-
-TEXT:
-  text: Please use CSS style instead of skinparam padding
-  position: [ 20.0000 ; 22.0000 ]
-  orientation: 0
-  font: Monospaced.plain/10 []
-  color: ff000000
-  extendedColor: NULL_COLOR
-
 ELLIPSE:
-  pt1: [ 208.2349 ; 35.0000 ]
-  pt2: [ 228.2349 ; 55.0000 ]
+  pt1: [ 208.2349 ; 15.0000 ]
+  pt2: [ 228.2349 ; 35.0000 ]
   start: 0.0
   extend: 0.0
   stroke: 0.0-0.0-1.0
@@ -92,15 +74,15 @@ PATH:
 
 TEXT:
   text: one line
-  position: [ 307.5348 ; 98.6111 ]
+  position: [ 307.5348 ; 78.6111 ]
   orientation: 0
   font: SansSerif.plain/13 []
   color: ff000000
   extendedColor: NULL_COLOR
 
 RECTANGLE:
-  pt1: [ 158.9350 ; 75.0000 ]
-  pt2: [ 277.5348 ; 115.0000 ]
+  pt1: [ 158.9350 ; 55.0000 ]
+  pt2: [ 277.5348 ; 95.0000 ]
   xCorner: 25
   yCorner: 25
   stroke: 0.0-0.0-0.5
@@ -110,15 +92,15 @@ RECTANGLE:
 
 TEXT:
   text: Validate
-  position: [ 172.9350 ; 98.3333 ]
+  position: [ 172.9350 ; 78.3333 ]
   orientation: 0
   font: SansSerif.plain/12 []
   color: ff000000
   extendedColor: NULL_COLOR
 
 EMPTY:
-  pt1: [ 15.0000 ; 125.0000 ]
-  pt2: [ 145.3814 ; 189.0000 ]
+  pt1: [ 15.0000 ; 105.0000 ]
+  pt2: [ 145.3814 ; 169.0000 ]
 
 PATH:
    - type: SEG_MOVETO
@@ -154,7 +136,7 @@ PATH:
 
 TEXT:
   text: two
-  position: [ 35.0000 ; 154.1111 ]
+  position: [ 35.0000 ; 134.1111 ]
   orientation: 0
   font: SansSerif.plain/13 []
   color: ff000000
@@ -162,15 +144,15 @@ TEXT:
 
 TEXT:
   text: lines
-  position: [ 35.0000 ; 167.1111 ]
+  position: [ 35.0000 ; 147.1111 ]
   orientation: 0
   font: SansSerif.plain/13 []
   color: ff000000
   extendedColor: NULL_COLOR
 
 EMPTY:
-  pt1: [ 291.0885 ; 131.5000 ]
-  pt2: [ 464.7395 ; 182.5000 ]
+  pt1: [ 291.0885 ; 111.5000 ]
+  pt2: [ 464.7395 ; 162.5000 ]
 
 PATH:
    - type: SEG_MOVETO
@@ -206,15 +188,15 @@ PATH:
 
 TEXT:
   text: both sides
-  position: [ 311.0885 ; 160.6111 ]
+  position: [ 311.0885 ; 140.6111 ]
   orientation: 0
   font: SansSerif.plain/13 []
   color: ff000000
   extendedColor: NULL_COLOR
 
 RECTANGLE:
-  pt1: [ 145.3814 ; 137.0000 ]
-  pt2: [ 291.0885 ; 177.0000 ]
+  pt1: [ 145.3814 ; 117.0000 ]
+  pt2: [ 291.0885 ; 157.0000 ]
   xCorner: 25
   yCorner: 25
   stroke: 0.0-0.0-0.5
@@ -224,7 +206,7 @@ RECTANGLE:
 
 TEXT:
   text: Transform
-  position: [ 159.3814 ; 160.3333 ]
+  position: [ 159.3814 ; 140.3333 ]
   orientation: 0
   font: SansSerif.plain/12 []
   color: ff000000
@@ -264,15 +246,15 @@ PATH:
 
 TEXT:
   text: floating
-  position: [ 54.2940 ; 232.6111 ]
+  position: [ 54.2940 ; 212.6111 ]
   orientation: 0
   font: SansSerif.plain/13 []
   color: ff000000
   extendedColor: NULL_COLOR
 
 RECTANGLE:
-  pt1: [ 178.3387 ; 209.0000 ]
-  pt2: [ 258.1312 ; 249.0000 ]
+  pt1: [ 178.3387 ; 189.0000 ]
+  pt2: [ 258.1312 ; 229.0000 ]
   xCorner: 25
   yCorner: 25
   stroke: 0.0-0.0-0.5
@@ -282,15 +264,15 @@ RECTANGLE:
 
 TEXT:
   text: Store
-  position: [ 192.3387 ; 232.3333 ]
+  position: [ 192.3387 ; 212.3333 ]
   orientation: 0
   font: SansSerif.plain/12 []
   color: ff000000
   extendedColor: NULL_COLOR
 
 ELLIPSE:
-  pt1: [ 207.2349 ; 269.0000 ]
-  pt2: [ 229.2349 ; 291.0000 ]
+  pt1: [ 207.2349 ; 249.0000 ]
+  pt2: [ 229.2349 ; 271.0000 ]
   start: 0.0
   extend: 0.0
   stroke: 0.0-0.0-1.0
@@ -299,8 +281,8 @@ ELLIPSE:
   backcolor: NULL_COLOR
 
 ELLIPSE:
-  pt1: [ 212.2349 ; 274.0000 ]
-  pt2: [ 224.2349 ; 286.0000 ]
+  pt1: [ 212.2349 ; 254.0000 ]
+  pt2: [ 224.2349 ; 266.0000 ]
   start: 0.0
   extend: 0.0
   stroke: 0.0-0.0-1.0
@@ -309,72 +291,72 @@ ELLIPSE:
   backcolor: ff222222
 
 LINE:
-  pt1: [ 218.2349 ; 55.0000 ]
-  pt2: [ 218.2349 ; 75.0000 ]
+  pt1: [ 218.2349 ; 35.0000 ]
+  pt2: [ 218.2349 ; 55.0000 ]
   stroke: 0.0-0.0-1.0
   shadow: 0
   color: ff181818
 
 POLYGON:
   points:
-   - [ 214.2349 ; 65.0000 ]
-   - [ 218.2349 ; 75.0000 ]
-   - [ 222.2349 ; 65.0000 ]
-   - [ 218.2349 ; 69.0000 ]
+   - [ 214.2349 ; 45.0000 ]
+   - [ 218.2349 ; 55.0000 ]
+   - [ 222.2349 ; 45.0000 ]
+   - [ 218.2349 ; 49.0000 ]
   stroke: 0.0-0.0-1.0
   shadow: 0
   color: ff181818
   backcolor: ff181818
 
 LINE:
-  pt1: [ 218.2349 ; 115.0000 ]
-  pt2: [ 218.2349 ; 137.0000 ]
+  pt1: [ 218.2349 ; 95.0000 ]
+  pt2: [ 218.2349 ; 117.0000 ]
   stroke: 0.0-0.0-1.0
   shadow: 0
   color: ff181818
 
 POLYGON:
   points:
-   - [ 214.2349 ; 127.0000 ]
-   - [ 218.2349 ; 137.0000 ]
-   - [ 222.2349 ; 127.0000 ]
-   - [ 218.2349 ; 131.0000 ]
+   - [ 214.2349 ; 107.0000 ]
+   - [ 218.2349 ; 117.0000 ]
+   - [ 222.2349 ; 107.0000 ]
+   - [ 218.2349 ; 111.0000 ]
   stroke: 0.0-0.0-1.0
   shadow: 0
   color: ff181818
   backcolor: ff181818
 
 LINE:
-  pt1: [ 218.2349 ; 177.0000 ]
-  pt2: [ 218.2349 ; 209.0000 ]
+  pt1: [ 218.2349 ; 157.0000 ]
+  pt2: [ 218.2349 ; 189.0000 ]
   stroke: 0.0-0.0-1.0
   shadow: 0
   color: ff181818
 
 POLYGON:
   points:
-   - [ 214.2349 ; 199.0000 ]
-   - [ 218.2349 ; 209.0000 ]
-   - [ 222.2349 ; 199.0000 ]
-   - [ 218.2349 ; 203.0000 ]
+   - [ 214.2349 ; 179.0000 ]
+   - [ 218.2349 ; 189.0000 ]
+   - [ 222.2349 ; 179.0000 ]
+   - [ 218.2349 ; 183.0000 ]
   stroke: 0.0-0.0-1.0
   shadow: 0
   color: ff181818
   backcolor: ff181818
 
 LINE:
-  pt1: [ 218.2349 ; 249.0000 ]
-  pt2: [ 218.2349 ; 269.0000 ]
+  pt1: [ 218.2349 ; 229.0000 ]
+  pt2: [ 218.2349 ; 249.0000 ]
   stroke: 0.0-0.0-1.0
   shadow: 0
   color: ff181818
 
 POLYGON:
   points:
-   - [ 214.2349 ; 259.0000 ]
-   - [ 218.2349 ; 269.0000 ]
-   - [ 222.2349 ; 259.0000 ]
-   - [ 218.2349 ; 263.0000 ]
+   - [ 214.2349 ; 239.0000 ]
+   - [ 218.2349 ; 249.0000 ]
+   - [ 222.2349 ; 239.0000 ]
+   - [ 218.2349 ; 243.0000 ]
   stroke: 0.0-0.0-1.0
   shadow: 0
   color: ff181818

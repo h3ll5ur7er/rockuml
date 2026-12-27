@@ -1,5 +1,5 @@
 DPI: 96
-dimension: [ 834.3878 ; 777.5556 ]
+dimension: [ 1053.5208 ; 834.5556 ]
 scaleFactor: 1.0000
 seed: 4439377225791099140
 svgLinkTarget: _top
@@ -8,7 +8,7 @@ preserveAspectRatio: none
 
 RECTANGLE:
   pt1: [ 13.0000 ; 13.0000 ]
-  pt2: [ 817.3878 ; 28.0000 ]
+  pt2: [ 1036.5208 ; 28.0000 ]
   xCorner: 5
   yCorner: 5
   stroke: 0.0-0.0-3.0
@@ -17,7 +17,7 @@ RECTANGLE:
   backcolor: ffffffcc
 
 TEXT:
-  text: This syntax is deprecated, you must add <<#pink>> at the end of the line, after the ';'
+  text: This syntax is deprecated and the color is ignored: write ':reject; <<#pink>>' instead of '#pink:reject;'
   position: [ 20.0000 ; 22.0000 ]
   orientation: 0
   font: Monospaced.plain/10 []
@@ -25,8 +25,8 @@ TEXT:
   extendedColor: NULL_COLOR
 
 ELLIPSE:
-  pt1: [ 128.2720 ; 35.0000 ]
-  pt2: [ 148.2720 ; 55.0000 ]
+  pt1: [ 114.4092 ; 35.0000 ]
+  pt2: [ 134.4092 ; 55.0000 ]
   start: 0.0
   extend: 0.0
   stroke: 0.0-0.0-1.0
@@ -92,15 +92,15 @@ PATH:
 
 TEXT:
   text: from stdin
-  position: [ 222.7386 ; 94.6111 ]
+  position: [ 208.8757 ; 94.6111 ]
   orientation: 0
   font: SansSerif.plain/13 []
   color: ff000000
   extendedColor: NULL_COLOR
 
 RECTANGLE:
-  pt1: [ 79.8054 ; 75.0000 ]
-  pt2: [ 196.7386 ; 107.0000 ]
+  pt1: [ 65.9426 ; 75.0000 ]
+  pt2: [ 182.8757 ; 107.0000 ]
   xCorner: 25
   yCorner: 25
   stroke: 0.0-0.0-0.5
@@ -110,7 +110,7 @@ RECTANGLE:
 
 TEXT:
   text: read input
-  position: [ 89.8054 ; 94.3333 ]
+  position: [ 75.9426 ; 94.3333 ]
   orientation: 0
   font: SansSerif.plain/12 []
   color: ff000000
@@ -118,13 +118,13 @@ TEXT:
 
 POLYGON:
   points:
-   - [ 108.3901 ; 127.0000 ]
-   - [ 168.1539 ; 127.0000 ]
-   - [ 180.1539 ; 139.0000 ]
-   - [ 168.1539 ; 151.0000 ]
-   - [ 108.3901 ; 151.0000 ]
-   - [ 96.3901 ; 139.0000 ]
-   - [ 108.3901 ; 127.0000 ]
+   - [ 94.5273 ; 127.0000 ]
+   - [ 154.2910 ; 127.0000 ]
+   - [ 166.2910 ; 139.0000 ]
+   - [ 154.2910 ; 151.0000 ]
+   - [ 94.5273 ; 151.0000 ]
+   - [ 82.5273 ; 139.0000 ]
+   - [ 94.5273 ; 127.0000 ]
   stroke: 0.0-0.0-0.5
   shadow: 3
   color: ff181818
@@ -132,7 +132,7 @@ POLYGON:
 
 TEXT:
   text: valid?
-  position: [ 108.3901 ; 142.0556 ]
+  position: [ 94.5273 ; 142.0556 ]
   orientation: 0
   font: SansSerif.plain/11 []
   color: ff000000
@@ -140,7 +140,7 @@ TEXT:
 
 TEXT:
   text: yes
-  position: [ 64.1979 ; 136.5556 ]
+  position: [ 50.3350 ; 136.5556 ]
   orientation: 0
   font: SansSerif.plain/11 []
   color: ff000000
@@ -148,7 +148,7 @@ TEXT:
 
 TEXT:
   text: no
-  position: [ 180.1539 ; 136.5556 ]
+  position: [ 166.2910 ; 136.5556 ]
   orientation: 0
   font: SansSerif.plain/11 []
   color: ff000000
@@ -173,8 +173,8 @@ TEXT:
   extendedColor: NULL_COLOR
 
 RECTANGLE:
-  pt1: [ 152.6250 ; 161.0000 ]
-  pt2: [ 263.3728 ; 229.0000 ]
+  pt1: [ 141.0902 ; 161.0000 ]
+  pt2: [ 219.4561 ; 193.0000 ]
   xCorner: 25
   yCorner: 25
   stroke: 0.0-0.0-0.5
@@ -183,40 +183,54 @@ RECTANGLE:
   backcolor: fff1f1f1
 
 TEXT:
-  text: reject;
-  position: [ 162.6250 ; 180.3333 ]
+  text: reject
+  position: [ 151.0902 ; 180.3333 ]
   orientation: 0
   font: SansSerif.plain/12 []
   color: ff000000
   extendedColor: NULL_COLOR
 
-TEXT:
-  text:   stop
-  position: [ 162.6250 ; 192.3333 ]
-  orientation: 0
-  font: SansSerif.plain/12 []
-  color: ff000000
-  extendedColor: NULL_COLOR
+ELLIPSE:
+  pt1: [ 169.2732 ; 213.0000 ]
+  pt2: [ 191.2732 ; 235.0000 ]
+  start: 0.0
+  extend: 0.0
+  stroke: 0.0-0.0-1.0
+  shadow: 3
+  color: ff222222
+  backcolor: NULL_COLOR
+
+ELLIPSE:
+  pt1: [ 174.2732 ; 218.0000 ]
+  pt2: [ 186.2732 ; 230.0000 ]
+  start: 0.0
+  extend: 0.0
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: middle(ff222222 & ff222222 )
+  backcolor: ff222222
+
+RECTANGLE:
+  pt1: [ 61.8091 ; 255.0000 ]
+  pt2: [ 187.0092 ; 287.0000 ]
+  xCorner: 25
+  yCorner: 25
+  stroke: 0.0-0.0-0.5
+  shadow: 3
+  color: ff181818
+  backcolor: fff1f1f1
 
 TEXT:
-  text: endif
-  position: [ 162.6250 ; 204.3333 ]
-  orientation: 0
-  font: SansSerif.plain/12 []
-  color: ff000000
-  extendedColor: NULL_COLOR
-
-TEXT:
-  text: :prepare
-  position: [ 162.6250 ; 216.3333 ]
+  text: prepare
+  position: [ 71.8091 ; 274.3333 ]
   orientation: 0
   font: SansSerif.plain/12 []
   color: ff000000
   extendedColor: NULL_COLOR
 
 RECTANGLE:
-  pt1: [ 148.5281 ; 249.0000 ]
-  pt2: [ 267.4697 ; 255.0000 ]
+  pt1: [ 64.9383 ; 307.0000 ]
+  pt2: [ 183.8800 ; 313.0000 ]
   xCorner: 5
   yCorner: 5
   stroke: 0.0-0.0-1.0
@@ -225,8 +239,8 @@ RECTANGLE:
   backcolor: ff555555
 
 RECTANGLE:
-  pt1: [ 162.5281 ; 275.0000 ]
-  pt2: [ 193.9992 ; 307.0000 ]
+  pt1: [ 78.9383 ; 333.0000 ]
+  pt2: [ 110.4094 ; 365.0000 ]
   xCorner: 25
   yCorner: 25
   stroke: 0.0-0.0-0.5
@@ -236,15 +250,15 @@ RECTANGLE:
 
 TEXT:
   text: a
-  position: [ 172.5281 ; 294.3333 ]
+  position: [ 88.9383 ; 352.3333 ]
   orientation: 0
   font: SansSerif.plain/12 []
   color: ff000000
   extendedColor: NULL_COLOR
 
 RECTANGLE:
-  pt1: [ 221.9992 ; 275.0000 ]
-  pt2: [ 253.4697 ; 307.0000 ]
+  pt1: [ 138.4094 ; 333.0000 ]
+  pt2: [ 169.8800 ; 365.0000 ]
   xCorner: 25
   yCorner: 25
   stroke: 0.0-0.0-0.5
@@ -254,15 +268,15 @@ RECTANGLE:
 
 TEXT:
   text: b
-  position: [ 231.9992 ; 294.3333 ]
+  position: [ 148.4094 ; 352.3333 ]
   orientation: 0
   font: SansSerif.plain/12 []
   color: ff000000
   extendedColor: NULL_COLOR
 
 RECTANGLE:
-  pt1: [ 148.5281 ; 327.0000 ]
-  pt2: [ 267.4697 ; 333.0000 ]
+  pt1: [ 64.9383 ; 385.0000 ]
+  pt2: [ 183.8800 ; 391.0000 ]
   xCorner: 5
   yCorner: 5
   stroke: 0.0-0.0-1.0
@@ -271,8 +285,8 @@ RECTANGLE:
   backcolor: ff555555
 
 RECTANGLE:
-  pt1: [ 154.1341 ; 343.0000 ]
-  pt2: [ 285.8637 ; 509.0000 ]
+  pt1: [ 70.5443 ; 401.0000 ]
+  pt2: [ 202.2740 ; 567.0000 ]
   xCorner: 0
   yCorner: 0
   stroke: 0.0-0.0-1.5
@@ -296,8 +310,8 @@ PATH:
 
 UGraphicDebug SpecialText <timestamp>
 RECTANGLE:
-  pt1: [ 173.7757 ; 421.0000 ]
-  pt2: [ 242.2221 ; 453.0000 ]
+  pt1: [ 90.1860 ; 479.0000 ]
+  pt2: [ 158.6323 ; 511.0000 ]
   xCorner: 25
   yCorner: 25
   stroke: 0.0-0.0-0.5
@@ -307,7 +321,7 @@ RECTANGLE:
 
 TEXT:
   text: write
-  position: [ 183.7757 ; 440.3333 ]
+  position: [ 100.1860 ; 498.3333 ]
   orientation: 0
   font: SansSerif.plain/12 []
   color: ff000000
@@ -315,11 +329,11 @@ TEXT:
 
 POLYGON:
   points:
-   - [ 207.9989 ; 377.0000 ]
-   - [ 219.9989 ; 389.0000 ]
-   - [ 207.9989 ; 401.0000 ]
-   - [ 195.9989 ; 389.0000 ]
-   - [ 207.9989 ; 377.0000 ]
+   - [ 124.4092 ; 435.0000 ]
+   - [ 136.4092 ; 447.0000 ]
+   - [ 124.4092 ; 459.0000 ]
+   - [ 112.4092 ; 447.0000 ]
+   - [ 124.4092 ; 435.0000 ]
   stroke: 0.0-0.0-0.5
   shadow: 3
   color: ff181818
@@ -327,13 +341,13 @@ POLYGON:
 
 POLYGON:
   points:
-   - [ 176.1341 ; 473.0000 ]
-   - [ 239.8637 ; 473.0000 ]
-   - [ 251.8637 ; 485.0000 ]
-   - [ 239.8637 ; 497.0000 ]
-   - [ 176.1341 ; 497.0000 ]
-   - [ 164.1341 ; 485.0000 ]
-   - [ 176.1341 ; 473.0000 ]
+   - [ 92.5443 ; 531.0000 ]
+   - [ 156.2740 ; 531.0000 ]
+   - [ 168.2740 ; 543.0000 ]
+   - [ 156.2740 ; 555.0000 ]
+   - [ 92.5443 ; 555.0000 ]
+   - [ 80.5443 ; 543.0000 ]
+   - [ 92.5443 ; 531.0000 ]
   stroke: 0.0-0.0-0.5
   shadow: 3
   color: ff181818
@@ -341,7 +355,7 @@ POLYGON:
 
 TEXT:
   text: more?
-  position: [ 176.1341 ; 488.0556 ]
+  position: [ 92.5443 ; 546.0556 ]
   orientation: 0
   font: SansSerif.plain/11 []
   color: ff000000
@@ -349,13 +363,13 @@ TEXT:
 
 POLYGON:
   points:
-   - [ 183.8207 ; 529.0000 ]
-   - [ 232.1771 ; 529.0000 ]
-   - [ 244.1771 ; 541.0000 ]
-   - [ 232.1771 ; 553.0000 ]
-   - [ 183.8207 ; 553.0000 ]
-   - [ 171.8207 ; 541.0000 ]
-   - [ 183.8207 ; 529.0000 ]
+   - [ 100.2309 ; 587.0000 ]
+   - [ 148.5874 ; 587.0000 ]
+   - [ 160.5874 ; 599.0000 ]
+   - [ 148.5874 ; 611.0000 ]
+   - [ 100.2309 ; 611.0000 ]
+   - [ 88.2309 ; 599.0000 ]
+   - [ 100.2309 ; 587.0000 ]
   stroke: 0.0-0.0-0.5
   shadow: 3
   color: ff181818
@@ -363,15 +377,15 @@ POLYGON:
 
 TEXT:
   text: kind
-  position: [ 183.8207 ; 544.0556 ]
+  position: [ 100.2309 ; 602.0556 ]
   orientation: 0
   font: SansSerif.plain/11 []
   color: ff000000
   extendedColor: NULL_COLOR
 
 RECTANGLE:
-  pt1: [ 141.0902 ; 593.5556 ]
-  pt2: [ 172.5511 ; 625.5556 ]
+  pt1: [ 57.5005 ; 651.5556 ]
+  pt2: [ 88.9614 ; 683.5556 ]
   xCorner: 25
   yCorner: 25
   stroke: 0.0-0.0-0.5
@@ -381,15 +395,15 @@ RECTANGLE:
 
 TEXT:
   text: x
-  position: [ 151.0902 ; 612.8889 ]
+  position: [ 67.5005 ; 670.8889 ]
   orientation: 0
   font: SansSerif.plain/12 []
   color: ff000000
   extendedColor: NULL_COLOR
 
 RECTANGLE:
-  pt1: [ 243.4480 ; 593.5556 ]
-  pt2: [ 274.9062 ; 625.5556 ]
+  pt1: [ 159.8583 ; 651.5556 ]
+  pt2: [ 191.3165 ; 683.5556 ]
   xCorner: 25
   yCorner: 25
   stroke: 0.0-0.0-0.5
@@ -399,7 +413,7 @@ RECTANGLE:
 
 TEXT:
   text: y
-  position: [ 253.4480 ; 612.8889 ]
+  position: [ 169.8583 ; 670.8889 ]
   orientation: 0
   font: SansSerif.plain/12 []
   color: ff000000
@@ -407,21 +421,21 @@ TEXT:
 
 POLYGON:
   points:
-   - [ 207.9989 ; 635.5556 ]
-   - [ 207.9989 ; 635.5556 ]
-   - [ 219.9989 ; 647.5556 ]
-   - [ 207.9989 ; 659.5556 ]
-   - [ 207.9989 ; 659.5556 ]
-   - [ 195.9989 ; 647.5556 ]
-   - [ 207.9989 ; 635.5556 ]
+   - [ 124.4092 ; 693.5556 ]
+   - [ 124.4092 ; 693.5556 ]
+   - [ 136.4092 ; 705.5556 ]
+   - [ 124.4092 ; 717.5556 ]
+   - [ 124.4092 ; 717.5556 ]
+   - [ 112.4092 ; 705.5556 ]
+   - [ 124.4092 ; 693.5556 ]
   stroke: 0.0-0.0-0.5
   shadow: 3
   color: ff181818
   backcolor: fff1f1f1
 
 RECTANGLE:
-  pt1: [ 168.3775 ; 679.5556 ]
-  pt2: [ 247.6203 ; 711.5556 ]
+  pt1: [ 84.7878 ; 737.5556 ]
+  pt2: [ 164.0305 ; 769.5556 ]
   xCorner: 25
   yCorner: 25
   stroke: 0.0-0.0-0.5
@@ -431,15 +445,15 @@ RECTANGLE:
 
 TEXT:
   text: done
-  position: [ 178.3775 ; 698.8889 ]
+  position: [ 94.7878 ; 756.8889 ]
   orientation: 0
   font: SansSerif.plain/12 []
   color: ff000000
   extendedColor: NULL_COLOR
 
 ELLIPSE:
-  pt1: [ 197.9989 ; 731.5556 ]
-  pt2: [ 217.9989 ; 751.5556 ]
+  pt1: [ 114.4092 ; 789.5556 ]
+  pt2: [ 134.4092 ; 809.5556 ]
   start: 0.0
   extend: 0.0
   stroke: 0.0-0.0-1.5
@@ -448,396 +462,57 @@ ELLIPSE:
   backcolor: NULL_COLOR
 
 LINE:
-  pt1: [ 201.8117 ; 735.3684 ]
-  pt2: [ 214.1861 ; 747.7427 ]
+  pt1: [ 118.2220 ; 793.3684 ]
+  pt2: [ 130.5963 ; 805.7427 ]
   stroke: 0.0-0.0-2.5
   shadow: 0
   color: ff222222
 
 LINE:
-  pt1: [ 214.1861 ; 735.3684 ]
-  pt2: [ 201.8117 ; 747.7427 ]
+  pt1: [ 130.5963 ; 793.3684 ]
+  pt2: [ 118.2220 ; 805.7427 ]
   stroke: 0.0-0.0-2.5
   shadow: 0
   color: ff222222
 
 LINE:
-  pt1: [ 138.2720 ; 55.0000 ]
-  pt2: [ 138.2720 ; 75.0000 ]
+  pt1: [ 124.4092 ; 55.0000 ]
+  pt2: [ 124.4092 ; 75.0000 ]
   stroke: 0.0-0.0-1.0
   shadow: 0
   color: ff181818
 
 POLYGON:
   points:
-   - [ 134.2720 ; 65.0000 ]
-   - [ 138.2720 ; 75.0000 ]
-   - [ 142.2720 ; 65.0000 ]
-   - [ 138.2720 ; 69.0000 ]
+   - [ 120.4092 ; 65.0000 ]
+   - [ 124.4092 ; 75.0000 ]
+   - [ 128.4092 ; 65.0000 ]
+   - [ 124.4092 ; 69.0000 ]
   stroke: 0.0-0.0-1.0
   shadow: 0
   color: ff181818
   backcolor: ff181818
 
 LINE:
-  pt1: [ 178.2636 ; 255.0000 ]
-  pt2: [ 178.2636 ; 275.0000 ]
+  pt1: [ 180.2732 ; 193.0000 ]
+  pt2: [ 180.2732 ; 213.0000 ]
   stroke: 0.0-0.0-1.0
   shadow: 0
   color: ff181818
 
 POLYGON:
   points:
-   - [ 174.2636 ; 265.0000 ]
-   - [ 178.2636 ; 275.0000 ]
-   - [ 182.2636 ; 265.0000 ]
-   - [ 178.2636 ; 269.0000 ]
+   - [ 176.2732 ; 203.0000 ]
+   - [ 180.2732 ; 213.0000 ]
+   - [ 184.2732 ; 203.0000 ]
+   - [ 180.2732 ; 207.0000 ]
   stroke: 0.0-0.0-1.0
   shadow: 0
   color: ff181818
   backcolor: ff181818
 
 LINE:
-  pt1: [ 237.7345 ; 255.0000 ]
-  pt2: [ 237.7345 ; 275.0000 ]
-  stroke: 0.0-0.0-1.0
-  shadow: 0
-  color: ff181818
-
-POLYGON:
-  points:
-   - [ 233.7345 ; 265.0000 ]
-   - [ 237.7345 ; 275.0000 ]
-   - [ 241.7345 ; 265.0000 ]
-   - [ 237.7345 ; 269.0000 ]
-  stroke: 0.0-0.0-1.0
-  shadow: 0
-  color: ff181818
-  backcolor: ff181818
-
-LINE:
-  pt1: [ 178.2636 ; 307.0000 ]
-  pt2: [ 178.2636 ; 327.0000 ]
-  stroke: 0.0-0.0-1.0
-  shadow: 0
-  color: ff181818
-
-POLYGON:
-  points:
-   - [ 174.2636 ; 317.0000 ]
-   - [ 178.2636 ; 327.0000 ]
-   - [ 182.2636 ; 317.0000 ]
-   - [ 178.2636 ; 321.0000 ]
-  stroke: 0.0-0.0-1.0
-  shadow: 0
-  color: ff181818
-  backcolor: ff181818
-
-LINE:
-  pt1: [ 237.7345 ; 307.0000 ]
-  pt2: [ 237.7345 ; 327.0000 ]
-  stroke: 0.0-0.0-1.0
-  shadow: 0
-  color: ff181818
-
-POLYGON:
-  points:
-   - [ 233.7345 ; 317.0000 ]
-   - [ 237.7345 ; 327.0000 ]
-   - [ 241.7345 ; 317.0000 ]
-   - [ 237.7345 ; 321.0000 ]
-  stroke: 0.0-0.0-1.0
-  shadow: 0
-  color: ff181818
-  backcolor: ff181818
-
-LINE:
-  pt1: [ 207.9989 ; 229.0000 ]
-  pt2: [ 207.9989 ; 249.0000 ]
-  stroke: 0.0-0.0-1.0
-  shadow: 0
-  color: ff181818
-
-POLYGON:
-  points:
-   - [ 203.9989 ; 239.0000 ]
-   - [ 207.9989 ; 249.0000 ]
-   - [ 211.9989 ; 239.0000 ]
-   - [ 207.9989 ; 243.0000 ]
-  stroke: 0.0-0.0-1.0
-  shadow: 0
-  color: ff181818
-  backcolor: ff181818
-
-LINE:
-  pt1: [ 207.9989 ; 401.0000 ]
-  pt2: [ 207.9989 ; 421.0000 ]
-  stroke: 0.0-0.0-1.0
-  shadow: 0
-  color: ff181818
-
-POLYGON:
-  points:
-   - [ 203.9989 ; 411.0000 ]
-   - [ 207.9989 ; 421.0000 ]
-   - [ 211.9989 ; 411.0000 ]
-   - [ 207.9989 ; 415.0000 ]
-  stroke: 0.0-0.0-1.0
-  shadow: 0
-  color: ff181818
-  backcolor: ff181818
-
-LINE:
-  pt1: [ 251.8637 ; 485.0000 ]
-  pt2: [ 263.8637 ; 485.0000 ]
-  stroke: 0.0-0.0-1.0
-  shadow: 0
-  color: ff181818
-
-POLYGON:
-  points:
-   - [ 259.8637 ; 447.0000 ]
-   - [ 263.8637 ; 437.0000 ]
-   - [ 267.8637 ; 447.0000 ]
-   - [ 263.8637 ; 443.0000 ]
-  stroke: 0.0-0.0-1.0
-  shadow: 0
-  color: ff181818
-  backcolor: ff181818
-
-LINE:
-  pt1: [ 263.8637 ; 389.0000 ]
-  pt2: [ 263.8637 ; 485.0000 ]
-  stroke: 0.0-0.0-1.0
-  shadow: 0
-  color: ff181818
-
-LINE:
-  pt1: [ 263.8637 ; 389.0000 ]
-  pt2: [ 219.9989 ; 389.0000 ]
-  stroke: 0.0-0.0-1.0
-  shadow: 0
-  color: ff181818
-
-POLYGON:
-  points:
-   - [ 229.9989 ; 385.0000 ]
-   - [ 219.9989 ; 389.0000 ]
-   - [ 229.9989 ; 393.0000 ]
-   - [ 225.9989 ; 389.0000 ]
-  stroke: 0.0-0.0-1.0
-  shadow: 0
-  color: ff181818
-  backcolor: ff181818
-
-LINE:
-  pt1: [ 207.9989 ; 453.0000 ]
-  pt2: [ 207.9989 ; 473.0000 ]
-  stroke: 0.0-0.0-1.0
-  shadow: 0
-  color: ff181818
-
-POLYGON:
-  points:
-   - [ 203.9989 ; 463.0000 ]
-   - [ 207.9989 ; 473.0000 ]
-   - [ 211.9989 ; 463.0000 ]
-   - [ 207.9989 ; 467.0000 ]
-  stroke: 0.0-0.0-1.0
-  shadow: 0
-  color: ff181818
-  backcolor: ff181818
-
-LINE:
-  pt1: [ 207.9989 ; 333.0000 ]
-  pt2: [ 207.9989 ; 377.0000 ]
-  stroke: 0.0-0.0-1.0
-  shadow: 0
-  color: ff181818
-
-POLYGON:
-  points:
-   - [ 203.9989 ; 367.0000 ]
-   - [ 207.9989 ; 377.0000 ]
-   - [ 211.9989 ; 367.0000 ]
-   - [ 207.9989 ; 371.0000 ]
-  stroke: 0.0-0.0-1.0
-  shadow: 0
-  color: ff181818
-  backcolor: ff181818
-
-LINE:
-  pt1: [ 171.8207 ; 541.0000 ]
-  pt2: [ 156.8207 ; 541.0000 ]
-  stroke: 0.0-0.0-1.0
-  shadow: 0
-  color: ff181818
-
-LINE:
-  pt1: [ 156.8207 ; 541.0000 ]
-  pt2: [ 156.8207 ; 593.5556 ]
-  stroke: 0.0-0.0-1.0
-  shadow: 0
-  color: ff181818
-
-POLYGON:
-  points:
-   - [ 152.8207 ; 583.5556 ]
-   - [ 156.8207 ; 593.5556 ]
-   - [ 160.8207 ; 583.5556 ]
-   - [ 156.8207 ; 587.5556 ]
-  stroke: 0.0-0.0-1.0
-  shadow: 0
-  color: ff181818
-  backcolor: ff181818
-
-TEXT:
-  text: x
-  position: [ 156.8207 ; 572.0556 ]
-  orientation: 0
-  font: SansSerif.plain/11 []
-  color: ff000000
-  extendedColor: NULL_COLOR
-
-LINE:
-  pt1: [ 244.1771 ; 541.0000 ]
-  pt2: [ 259.1771 ; 541.0000 ]
-  stroke: 0.0-0.0-1.0
-  shadow: 0
-  color: ff181818
-
-LINE:
-  pt1: [ 259.1771 ; 541.0000 ]
-  pt2: [ 259.1771 ; 593.5556 ]
-  stroke: 0.0-0.0-1.0
-  shadow: 0
-  color: ff181818
-
-POLYGON:
-  points:
-   - [ 255.1771 ; 583.5556 ]
-   - [ 259.1771 ; 593.5556 ]
-   - [ 263.1771 ; 583.5556 ]
-   - [ 259.1771 ; 587.5556 ]
-  stroke: 0.0-0.0-1.0
-  shadow: 0
-  color: ff181818
-  backcolor: ff181818
-
-TEXT:
-  text: y
-  position: [ 259.1771 ; 572.0556 ]
-  orientation: 0
-  font: SansSerif.plain/11 []
-  color: ff000000
-  extendedColor: NULL_COLOR
-
-LINE:
-  pt1: [ 156.8207 ; 625.5556 ]
-  pt2: [ 156.8207 ; 647.5556 ]
-  stroke: 0.0-0.0-1.0
-  shadow: 0
-  color: ff181818
-
-LINE:
-  pt1: [ 156.8207 ; 647.5556 ]
-  pt2: [ 195.9989 ; 647.5556 ]
-  stroke: 0.0-0.0-1.0
-  shadow: 0
-  color: ff181818
-
-POLYGON:
-  points:
-   - [ 185.9989 ; 643.5556 ]
-   - [ 195.9989 ; 647.5556 ]
-   - [ 185.9989 ; 651.5556 ]
-   - [ 189.9989 ; 647.5556 ]
-  stroke: 0.0-0.0-1.0
-  shadow: 0
-  color: ff181818
-  backcolor: ff181818
-
-LINE:
-  pt1: [ 259.1771 ; 625.5556 ]
-  pt2: [ 259.1771 ; 647.5556 ]
-  stroke: 0.0-0.0-1.0
-  shadow: 0
-  color: ff181818
-
-LINE:
-  pt1: [ 259.1771 ; 647.5556 ]
-  pt2: [ 219.9989 ; 647.5556 ]
-  stroke: 0.0-0.0-1.0
-  shadow: 0
-  color: ff181818
-
-POLYGON:
-  points:
-   - [ 229.9989 ; 643.5556 ]
-   - [ 219.9989 ; 647.5556 ]
-   - [ 229.9989 ; 651.5556 ]
-   - [ 225.9989 ; 647.5556 ]
-  stroke: 0.0-0.0-1.0
-  shadow: 0
-  color: ff181818
-  backcolor: ff181818
-
-LINE:
-  pt1: [ 207.9989 ; 497.0000 ]
-  pt2: [ 207.9989 ; 529.0000 ]
-  stroke: 0.0-0.0-1.0
-  shadow: 0
-  color: ff181818
-
-POLYGON:
-  points:
-   - [ 203.9989 ; 519.0000 ]
-   - [ 207.9989 ; 529.0000 ]
-   - [ 211.9989 ; 519.0000 ]
-   - [ 207.9989 ; 523.0000 ]
-  stroke: 0.0-0.0-1.0
-  shadow: 0
-  color: ff181818
-  backcolor: ff181818
-
-LINE:
-  pt1: [ 207.9989 ; 659.5556 ]
-  pt2: [ 207.9989 ; 679.5556 ]
-  stroke: 0.0-0.0-1.0
-  shadow: 0
-  color: ff181818
-
-POLYGON:
-  points:
-   - [ 203.9989 ; 669.5556 ]
-   - [ 207.9989 ; 679.5556 ]
-   - [ 211.9989 ; 669.5556 ]
-   - [ 207.9989 ; 673.5556 ]
-  stroke: 0.0-0.0-1.0
-  shadow: 0
-  color: ff181818
-  backcolor: ff181818
-
-LINE:
-  pt1: [ 207.9989 ; 711.5556 ]
-  pt2: [ 207.9989 ; 731.5556 ]
-  stroke: 0.0-0.0-1.0
-  shadow: 0
-  color: ff181818
-
-POLYGON:
-  points:
-   - [ 203.9989 ; 721.5556 ]
-   - [ 207.9989 ; 731.5556 ]
-   - [ 211.9989 ; 721.5556 ]
-   - [ 207.9989 ; 725.5556 ]
-  stroke: 0.0-0.0-1.0
-  shadow: 0
-  color: ff181818
-  backcolor: ff181818
-
-LINE:
-  pt1: [ 96.3901 ; 139.0000 ]
+  pt1: [ 82.5273 ; 139.0000 ]
   pt2: [ 68.5451 ; 139.0000 ]
   stroke: 0.0-0.0-1.0
   shadow: 0
@@ -862,25 +537,25 @@ POLYGON:
   backcolor: ff181818
 
 LINE:
-  pt1: [ 180.1539 ; 139.0000 ]
-  pt2: [ 207.9989 ; 139.0000 ]
+  pt1: [ 166.2910 ; 139.0000 ]
+  pt2: [ 180.2732 ; 139.0000 ]
   stroke: 0.0-0.0-1.0
   shadow: 0
   color: ff181818
 
 LINE:
-  pt1: [ 207.9989 ; 139.0000 ]
-  pt2: [ 207.9989 ; 161.0000 ]
+  pt1: [ 180.2732 ; 139.0000 ]
+  pt2: [ 180.2732 ; 161.0000 ]
   stroke: 0.0-0.0-1.0
   shadow: 0
   color: ff181818
 
 POLYGON:
   points:
-   - [ 203.9989 ; 151.0000 ]
-   - [ 207.9989 ; 161.0000 ]
-   - [ 211.9989 ; 151.0000 ]
-   - [ 207.9989 ; 155.0000 ]
+   - [ 176.2732 ; 151.0000 ]
+   - [ 180.2732 ; 161.0000 ]
+   - [ 184.2732 ; 151.0000 ]
+   - [ 180.2732 ; 155.0000 ]
   stroke: 0.0-0.0-1.0
   shadow: 0
   color: ff181818
@@ -888,31 +563,406 @@ POLYGON:
 
 LINE:
   pt1: [ 68.5451 ; 193.0000 ]
-  pt2: [ 68.5451 ; 757.5556 ]
+  pt2: [ 68.5451 ; 240.0000 ]
   stroke: 0.0-0.0-1.0
   shadow: 0
   color: ff181818
 
 LINE:
-  pt1: [ 68.5451 ; 757.5556 ]
-  pt2: [ 138.2720 ; 757.5556 ]
+  pt1: [ 68.5451 ; 240.0000 ]
+  pt2: [ 124.4092 ; 240.0000 ]
   stroke: 0.0-0.0-1.0
   shadow: 0
   color: ff181818
 
 LINE:
-  pt1: [ 138.2720 ; 107.0000 ]
-  pt2: [ 138.2720 ; 127.0000 ]
+  pt1: [ 124.4092 ; 240.0000 ]
+  pt2: [ 124.4092 ; 255.0000 ]
   stroke: 0.0-0.0-1.0
   shadow: 0
   color: ff181818
 
 POLYGON:
   points:
-   - [ 134.2720 ; 117.0000 ]
-   - [ 138.2720 ; 127.0000 ]
-   - [ 142.2720 ; 117.0000 ]
-   - [ 138.2720 ; 121.0000 ]
+   - [ 120.4092 ; 245.0000 ]
+   - [ 124.4092 ; 255.0000 ]
+   - [ 128.4092 ; 245.0000 ]
+   - [ 124.4092 ; 249.0000 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+  backcolor: ff181818
+
+LINE:
+  pt1: [ 124.4092 ; 107.0000 ]
+  pt2: [ 124.4092 ; 127.0000 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+
+POLYGON:
+  points:
+   - [ 120.4092 ; 117.0000 ]
+   - [ 124.4092 ; 127.0000 ]
+   - [ 128.4092 ; 117.0000 ]
+   - [ 124.4092 ; 121.0000 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+  backcolor: ff181818
+
+LINE:
+  pt1: [ 94.6739 ; 313.0000 ]
+  pt2: [ 94.6739 ; 333.0000 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+
+POLYGON:
+  points:
+   - [ 90.6739 ; 323.0000 ]
+   - [ 94.6739 ; 333.0000 ]
+   - [ 98.6739 ; 323.0000 ]
+   - [ 94.6739 ; 327.0000 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+  backcolor: ff181818
+
+LINE:
+  pt1: [ 154.1447 ; 313.0000 ]
+  pt2: [ 154.1447 ; 333.0000 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+
+POLYGON:
+  points:
+   - [ 150.1447 ; 323.0000 ]
+   - [ 154.1447 ; 333.0000 ]
+   - [ 158.1447 ; 323.0000 ]
+   - [ 154.1447 ; 327.0000 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+  backcolor: ff181818
+
+LINE:
+  pt1: [ 94.6739 ; 365.0000 ]
+  pt2: [ 94.6739 ; 385.0000 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+
+POLYGON:
+  points:
+   - [ 90.6739 ; 375.0000 ]
+   - [ 94.6739 ; 385.0000 ]
+   - [ 98.6739 ; 375.0000 ]
+   - [ 94.6739 ; 379.0000 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+  backcolor: ff181818
+
+LINE:
+  pt1: [ 154.1447 ; 365.0000 ]
+  pt2: [ 154.1447 ; 385.0000 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+
+POLYGON:
+  points:
+   - [ 150.1447 ; 375.0000 ]
+   - [ 154.1447 ; 385.0000 ]
+   - [ 158.1447 ; 375.0000 ]
+   - [ 154.1447 ; 379.0000 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+  backcolor: ff181818
+
+LINE:
+  pt1: [ 124.4092 ; 287.0000 ]
+  pt2: [ 124.4092 ; 307.0000 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+
+POLYGON:
+  points:
+   - [ 120.4092 ; 297.0000 ]
+   - [ 124.4092 ; 307.0000 ]
+   - [ 128.4092 ; 297.0000 ]
+   - [ 124.4092 ; 301.0000 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+  backcolor: ff181818
+
+LINE:
+  pt1: [ 124.4092 ; 459.0000 ]
+  pt2: [ 124.4092 ; 479.0000 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+
+POLYGON:
+  points:
+   - [ 120.4092 ; 469.0000 ]
+   - [ 124.4092 ; 479.0000 ]
+   - [ 128.4092 ; 469.0000 ]
+   - [ 124.4092 ; 473.0000 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+  backcolor: ff181818
+
+LINE:
+  pt1: [ 168.2740 ; 543.0000 ]
+  pt2: [ 180.2740 ; 543.0000 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+
+POLYGON:
+  points:
+   - [ 176.2740 ; 505.0000 ]
+   - [ 180.2740 ; 495.0000 ]
+   - [ 184.2740 ; 505.0000 ]
+   - [ 180.2740 ; 501.0000 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+  backcolor: ff181818
+
+LINE:
+  pt1: [ 180.2740 ; 447.0000 ]
+  pt2: [ 180.2740 ; 543.0000 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+
+LINE:
+  pt1: [ 180.2740 ; 447.0000 ]
+  pt2: [ 136.4092 ; 447.0000 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+
+POLYGON:
+  points:
+   - [ 146.4092 ; 443.0000 ]
+   - [ 136.4092 ; 447.0000 ]
+   - [ 146.4092 ; 451.0000 ]
+   - [ 142.4092 ; 447.0000 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+  backcolor: ff181818
+
+LINE:
+  pt1: [ 124.4092 ; 511.0000 ]
+  pt2: [ 124.4092 ; 531.0000 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+
+POLYGON:
+  points:
+   - [ 120.4092 ; 521.0000 ]
+   - [ 124.4092 ; 531.0000 ]
+   - [ 128.4092 ; 521.0000 ]
+   - [ 124.4092 ; 525.0000 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+  backcolor: ff181818
+
+LINE:
+  pt1: [ 124.4092 ; 391.0000 ]
+  pt2: [ 124.4092 ; 435.0000 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+
+POLYGON:
+  points:
+   - [ 120.4092 ; 425.0000 ]
+   - [ 124.4092 ; 435.0000 ]
+   - [ 128.4092 ; 425.0000 ]
+   - [ 124.4092 ; 429.0000 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+  backcolor: ff181818
+
+LINE:
+  pt1: [ 88.2309 ; 599.0000 ]
+  pt2: [ 73.2309 ; 599.0000 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+
+LINE:
+  pt1: [ 73.2309 ; 599.0000 ]
+  pt2: [ 73.2309 ; 651.5556 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+
+POLYGON:
+  points:
+   - [ 69.2309 ; 641.5556 ]
+   - [ 73.2309 ; 651.5556 ]
+   - [ 77.2309 ; 641.5556 ]
+   - [ 73.2309 ; 645.5556 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+  backcolor: ff181818
+
+TEXT:
+  text: x
+  position: [ 73.2309 ; 630.0556 ]
+  orientation: 0
+  font: SansSerif.plain/11 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+LINE:
+  pt1: [ 160.5874 ; 599.0000 ]
+  pt2: [ 175.5874 ; 599.0000 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+
+LINE:
+  pt1: [ 175.5874 ; 599.0000 ]
+  pt2: [ 175.5874 ; 651.5556 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+
+POLYGON:
+  points:
+   - [ 171.5874 ; 641.5556 ]
+   - [ 175.5874 ; 651.5556 ]
+   - [ 179.5874 ; 641.5556 ]
+   - [ 175.5874 ; 645.5556 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+  backcolor: ff181818
+
+TEXT:
+  text: y
+  position: [ 175.5874 ; 630.0556 ]
+  orientation: 0
+  font: SansSerif.plain/11 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+LINE:
+  pt1: [ 73.2309 ; 683.5556 ]
+  pt2: [ 73.2309 ; 705.5556 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+
+LINE:
+  pt1: [ 73.2309 ; 705.5556 ]
+  pt2: [ 112.4092 ; 705.5556 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+
+POLYGON:
+  points:
+   - [ 102.4092 ; 701.5556 ]
+   - [ 112.4092 ; 705.5556 ]
+   - [ 102.4092 ; 709.5556 ]
+   - [ 106.4092 ; 705.5556 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+  backcolor: ff181818
+
+LINE:
+  pt1: [ 175.5874 ; 683.5556 ]
+  pt2: [ 175.5874 ; 705.5556 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+
+LINE:
+  pt1: [ 175.5874 ; 705.5556 ]
+  pt2: [ 136.4092 ; 705.5556 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+
+POLYGON:
+  points:
+   - [ 146.4092 ; 701.5556 ]
+   - [ 136.4092 ; 705.5556 ]
+   - [ 146.4092 ; 709.5556 ]
+   - [ 142.4092 ; 705.5556 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+  backcolor: ff181818
+
+LINE:
+  pt1: [ 124.4092 ; 555.0000 ]
+  pt2: [ 124.4092 ; 587.0000 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+
+POLYGON:
+  points:
+   - [ 120.4092 ; 577.0000 ]
+   - [ 124.4092 ; 587.0000 ]
+   - [ 128.4092 ; 577.0000 ]
+   - [ 124.4092 ; 581.0000 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+  backcolor: ff181818
+
+LINE:
+  pt1: [ 124.4092 ; 717.5556 ]
+  pt2: [ 124.4092 ; 737.5556 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+
+POLYGON:
+  points:
+   - [ 120.4092 ; 727.5556 ]
+   - [ 124.4092 ; 737.5556 ]
+   - [ 128.4092 ; 727.5556 ]
+   - [ 124.4092 ; 731.5556 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+  backcolor: ff181818
+
+LINE:
+  pt1: [ 124.4092 ; 769.5556 ]
+  pt2: [ 124.4092 ; 789.5556 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+
+POLYGON:
+  points:
+   - [ 120.4092 ; 779.5556 ]
+   - [ 124.4092 ; 789.5556 ]
+   - [ 128.4092 ; 779.5556 ]
+   - [ 124.4092 ; 783.5556 ]
   stroke: 0.0-0.0-1.0
   shadow: 0
   color: ff181818

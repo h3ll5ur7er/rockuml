@@ -1,6 +1,6 @@
 {
   "_comment": "What tools/features/status.py cannot find out by itself. For every PlantUML diagram factory: the Rust modules that port it (relative to crates/rockuml/src), or else a status (soon, later, never) and the reason. Commands, built-in functions, flags and formats are ported when rockuml names them; the entries here only explain the ones that are not.",
-  "inventory": "plantuml-1.2026.8.json",
+  "inventory": "plantuml-1.2026.10.json",
   "diagrams": {
     "SequenceDiagramFactory": {
       "title": "Sequence diagrams",

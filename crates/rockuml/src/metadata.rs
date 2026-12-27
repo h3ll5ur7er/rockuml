@@ -167,7 +167,7 @@ mod tests {
         assert!(!svg(Metadata::Omitted).contains("plantuml-src"));
         assert_eq!(
             from_png(&exported(Png, Metadata::Embedded)).as_deref(),
-            Some("@startuml\nA -> B\n@enduml\n\n1.2026.8")
+            Some("@startuml\nA -> B\n@enduml\n\n1.2026.10")
         );
         assert_eq!(from_png(&exported(Png, Metadata::Omitted)), None);
     }

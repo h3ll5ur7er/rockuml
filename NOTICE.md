@@ -2,7 +2,7 @@
 
 ## rockuml
 
-rockuml is a Rust port of [PlantUML](https://plantuml.com) 1.2026.8, made from the sources of PlantUML's
+rockuml is a Rust port of [PlantUML](https://plantuml.com) 1.2026.10, made from the sources of PlantUML's
 LGPL edition. PlantUML is (C) Copyright 2009-2024 Arnaud Roques and is distributed under the GNU Lesser
 General Public License, version 3 or later.
 

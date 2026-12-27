@@ -1,5 +1,5 @@
 DPI: 96
-dimension: [ 358.0000 ; 299.0000 ]
+dimension: [ 352.0000 ; 299.0000 ]
 scaleFactor: 1.0000
 seed: -2848498515159105097
 svgLinkTarget: _top
@@ -154,8 +154,8 @@ EMPTY:
 
 COMMENT: class Enrollment
 RECTANGLE:
-  pt1: [ 143.0000 ; 110.0000 ]
-  pt2: [ 343.2112 ; 186.0000 ]
+  pt1: [ 137.0000 ; 110.0000 ]
+  pt2: [ 337.2112 ; 186.0000 ]
   xCorner: 5
   yCorner: 5
   stroke: 0.0-0.0-0.5
@@ -164,12 +164,12 @@ RECTANGLE:
   backcolor: fff1f1f1
 
 EMPTY:
-  pt1: [ 143.0000 ; 110.0000 ]
-  pt2: [ 169.0000 ; 142.0000 ]
+  pt1: [ 137.0000 ; 110.0000 ]
+  pt2: [ 163.0000 ; 142.0000 ]
 
 ELLIPSE:
-  pt1: [ 147.0000 ; 115.0000 ]
-  pt2: [ 169.0000 ; 137.0000 ]
+  pt1: [ 141.0000 ; 115.0000 ]
+  pt2: [ 163.0000 ; 137.0000 ]
   start: 0.0
   extend: 0.0
   stroke: 0.0-0.0-1.0
@@ -179,36 +179,36 @@ ELLIPSE:
 
 CENTERED_CHAR:
   char: C
-  position: [ 158.0000 ; 126.0000 ]
+  position: [ 152.0000 ; 126.0000 ]
   font: Monospaced.bold/17
   color: ff000000
 
 EMPTY:
-  pt1: [ 169.0000 ; 119.0000 ]
-  pt2: [ 343.2112 ; 133.0000 ]
+  pt1: [ 163.0000 ; 119.0000 ]
+  pt2: [ 337.2112 ; 133.0000 ]
 
 TEXT:
   text: Enrollment
-  position: [ 172.0000 ; 129.8889 ]
+  position: [ 166.0000 ; 129.8889 ]
   orientation: 0
   font: SansSerif.plain/14 []
   color: ff000000
   extendedColor: NULL_COLOR
 
 LINE:
-  pt1: [ 144.0000 ; 142.0000 ]
-  pt2: [ 342.2112 ; 142.0000 ]
+  pt1: [ 138.0000 ; 142.0000 ]
+  pt2: [ 336.2112 ; 142.0000 ]
   stroke: 0.0-0.0-0.5
   shadow: 0
   color: ff181818
 
 EMPTY:
-  pt1: [ 143.0000 ; 142.0000 ]
-  pt2: [ 328.5620 ; 178.0000 ]
+  pt1: [ 137.0000 ; 142.0000 ]
+  pt2: [ 322.5620 ; 178.0000 ]
 
 TEXT:
   text: grade : String
-  position: [ 149.0000 ; 156.8889 ]
+  position: [ 143.0000 ; 156.8889 ]
   orientation: 0
   font: SansSerif.plain/14 []
   color: ff000000
@@ -216,26 +216,26 @@ TEXT:
 
 TEXT:
   text: date : Date
-  position: [ 149.0000 ; 170.8889 ]
+  position: [ 143.0000 ; 170.8889 ]
   orientation: 0
   font: SansSerif.plain/14 []
   color: ff000000
   extendedColor: NULL_COLOR
 
 LINE:
-  pt1: [ 144.0000 ; 178.0000 ]
-  pt2: [ 342.2112 ; 178.0000 ]
+  pt1: [ 138.0000 ; 178.0000 ]
+  pt2: [ 336.2112 ; 178.0000 ]
   stroke: 0.0-0.0-0.5
   shadow: 0
   color: ff181818
 
 EMPTY:
-  pt1: [ 143.0000 ; 178.0000 ]
-  pt2: [ 155.0000 ; 186.0000 ]
+  pt1: [ 137.0000 ; 178.0000 ]
+  pt2: [ 149.0000 ; 186.0000 ]
 
 ELLIPSE:
-  pt1: [ 109.0000 ; 136.0000 ]
-  pt2: [ 113.0000 ; 140.0000 ]
+  pt1: [ 115.0000 ; 146.0000 ]
+  pt2: [ 119.0000 ; 150.0000 ]
   start: 0.0
   extend: 0.0
   stroke: 0.0-0.0-1.0
@@ -247,9 +247,9 @@ PATH:
    - type: SEG_MOVETO
      pt1: [ 111.0000 ; 68.0688 ]
    - type: SEG_CUBICTO
-     pt1: [ 111.0000 ; 88.8513 ]
-     pt2: [ 111.0000 ; 115.3010 ]
-     pt3: [ 111.0000 ; 129.9581 ]
+     pt1: [ 111.0000 ; 95.6204 ]
+     pt2: [ 111.0000 ; 133.1323 ]
+     pt3: [ 111.0000 ; 139.9237 ]
   stroke: 0.0-0.0-1.0
   shadow: 0
   color: ff181818
@@ -269,23 +269,23 @@ TEXT:
 
 PATH:
    - type: SEG_MOVETO
-     pt1: [ 111.0000 ; 154.0228 ]
+     pt1: [ 111.0000 ; 144.1567 ]
    - type: SEG_CUBICTO
-     pt1: [ 111.0000 ; 168.6577 ]
-     pt2: [ 111.0000 ; 195.0736 ]
-     pt3: [ 111.0000 ; 215.8533 ]
+     pt1: [ 111.0000 ; 151.1629 ]
+     pt2: [ 111.0000 ; 188.5335 ]
+     pt3: [ 111.0000 ; 215.9832 ]
   stroke: 0.0-0.0-1.0
   shadow: 0
   color: ff181818
   backcolor: NULL_COLOR
 
 EMPTY:
-  pt1: [ 60.0000 ; 206.8533 ]
-  pt2: [ 117.4928 ; 221.8533 ]
+  pt1: [ 60.0000 ; 206.9832 ]
+  pt2: [ 117.4928 ; 221.9832 ]
 
 TEXT:
   text: 1..*
-  position: [ 61.0000 ; 217.9644 ]
+  position: [ 61.0000 ; 218.0943 ]
   orientation: 0
   font: SansSerif.plain/13 []
   color: ff000000
@@ -293,11 +293,11 @@ TEXT:
 
 PATH:
    - type: SEG_MOVETO
-     pt1: [ 119.3672 ; 142.0000 ]
+     pt1: [ 113.3438 ; 142.0000 ]
    - type: SEG_CUBICTO
-     pt1: [ 125.1876 ; 142.0000 ]
-     pt2: [ 131.0079 ; 142.0000 ]
-     pt3: [ 136.8283 ; 142.0000 ]
+     pt1: [ 119.1653 ; 142.0000 ]
+     pt2: [ 124.9868 ; 142.0000 ]
+     pt3: [ 130.8083 ; 142.0000 ]
   stroke: 7.0-7.0-1.0
   shadow: 0
   color: ff181818

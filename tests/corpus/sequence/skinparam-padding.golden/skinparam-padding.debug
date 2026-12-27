@@ -1,5 +1,5 @@
 DPI: 96
-dimension: [ 669.2343 ; 198.0000 ]
+dimension: [ 760.5012 ; 248.0000 ]
 scaleFactor: 1.0000
 seed: 1720733757096571104
 svgLinkTarget: _top
@@ -8,7 +8,7 @@ preserveAspectRatio: none
 
 RECTANGLE:
   pt1: [ 8.0000 ; 8.0000 ]
-  pt2: [ 657.2343 ; 23.0000 ]
+  pt2: [ 748.5012 ; 73.0000 ]
   xCorner: 5
   yCorner: 5
   stroke: 0.0-0.0-3.0
@@ -17,16 +17,56 @@ RECTANGLE:
   backcolor: ffffffcc
 
 TEXT:
-  text: Please use CSS style instead of skinparam ParticipantPadding
+  text: 'skinparam ParticipantPadding' is ignored: use a style instead
   position: [ 15.0000 ; 17.0000 ]
   orientation: 0
   font: Monospaced.plain/10 []
   color: ff000000
   extendedColor: NULL_COLOR
 
+TEXT:
+  text: <style>
+  position: [ 15.0000 ; 27.0000 ]
+  orientation: 0
+  font: Monospaced.plain/10 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+TEXT:
+  text: participant {
+  position: [ 15.0000 ; 37.0000 ]
+  orientation: 0
+  font: Monospaced.plain/10 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+TEXT:
+  text:   Padding 20
+  position: [ 15.0000 ; 47.0000 ]
+  orientation: 0
+  font: Monospaced.plain/10 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+TEXT:
+  text: }
+  position: [ 15.0000 ; 57.0000 ]
+  orientation: 0
+  font: Monospaced.plain/10 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+TEXT:
+  text: </style>
+  position: [ 15.0000 ; 67.0000 ]
+  orientation: 0
+  font: Monospaced.plain/10 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+
 RECTANGLE:
-  pt1: [ 26.0000 ; 31.0000 ]
-  pt2: [ 228.2128 ; 184.0000 ]
+  pt1: [ 26.0000 ; 81.0000 ]
+  pt2: [ 228.2128 ; 234.0000 ]
   xCorner: 0
   yCorner: 0
   stroke: 0.0-0.0-0.5
@@ -36,15 +76,15 @@ RECTANGLE:
 
 TEXT:
   text: Foo1
-  position: [ 106.2281 ; 41.1111 ]
+  position: [ 106.2281 ; 91.1111 ]
   orientation: 0
   font: SansSerif.bold/13 [BOLD]
   color: ff000000
   extendedColor: NULL_COLOR
 
 RECTANGLE:
-  pt1: [ 260.2128 ; 31.0000 ]
-  pt2: [ 445.3984 ; 184.0000 ]
+  pt1: [ 260.2128 ; 81.0000 ]
+  pt2: [ 445.3984 ; 234.0000 ]
   xCorner: 0
   yCorner: 0
   stroke: 0.0-0.0-0.5
@@ -54,15 +94,15 @@ RECTANGLE:
 
 TEXT:
   text: Foo2
-  position: [ 331.9284 ; 41.1111 ]
+  position: [ 331.9284 ; 91.1111 ]
   orientation: 0
   font: SansSerif.bold/13 [BOLD]
   color: ff000000
   extendedColor: NULL_COLOR
 
 RECTANGLE:
-  pt1: [ 72.5541 ; 77.0000 ]
-  pt2: [ 80.5541 ; 149.0000 ]
+  pt1: [ 72.5541 ; 127.0000 ]
+  pt2: [ 80.5541 ; 199.0000 ]
   xCorner: 0
   yCorner: 0
   stroke: 0.0-0.0-0.0
@@ -71,15 +111,15 @@ RECTANGLE:
   backcolor: NULL_COLOR
 
 LINE:
-  pt1: [ 76.0541 ; 77.0000 ]
-  pt2: [ 76.0541 ; 149.0000 ]
+  pt1: [ 76.0541 ; 127.0000 ]
+  pt2: [ 76.0541 ; 199.0000 ]
   stroke: 5.0-5.0-0.5
   shadow: 0
   color: ff181818
 
 RECTANGLE:
-  pt1: [ 174.6605 ; 77.0000 ]
-  pt2: [ 182.6605 ; 149.0000 ]
+  pt1: [ 174.6605 ; 127.0000 ]
+  pt2: [ 182.6605 ; 199.0000 ]
   xCorner: 0
   yCorner: 0
   stroke: 0.0-0.0-0.0
@@ -88,15 +128,15 @@ RECTANGLE:
   backcolor: NULL_COLOR
 
 LINE:
-  pt1: [ 178.1605 ; 77.0000 ]
-  pt2: [ 178.1605 ; 149.0000 ]
+  pt1: [ 178.1605 ; 127.0000 ]
+  pt2: [ 178.1605 ; 199.0000 ]
   stroke: 5.0-5.0-0.5
   shadow: 0
   color: ff181818
 
 RECTANGLE:
-  pt1: [ 302.5073 ; 77.0000 ]
-  pt2: [ 310.5073 ; 149.0000 ]
+  pt1: [ 302.5073 ; 127.0000 ]
+  pt2: [ 310.5073 ; 199.0000 ]
   xCorner: 0
   yCorner: 0
   stroke: 0.0-0.0-0.0
@@ -105,15 +145,15 @@ RECTANGLE:
   backcolor: NULL_COLOR
 
 LINE:
-  pt1: [ 306.0073 ; 77.0000 ]
-  pt2: [ 306.0073 ; 149.0000 ]
+  pt1: [ 306.0073 ; 127.0000 ]
+  pt2: [ 306.0073 ; 199.0000 ]
   stroke: 5.0-5.0-0.5
   shadow: 0
   color: ff181818
 
 RECTANGLE:
-  pt1: [ 396.1001 ; 77.0000 ]
-  pt2: [ 404.1001 ; 149.0000 ]
+  pt1: [ 396.1001 ; 127.0000 ]
+  pt2: [ 404.1001 ; 199.0000 ]
   xCorner: 0
   yCorner: 0
   stroke: 0.0-0.0-0.0
@@ -122,15 +162,15 @@ RECTANGLE:
   backcolor: NULL_COLOR
 
 LINE:
-  pt1: [ 399.6001 ; 77.0000 ]
-  pt2: [ 399.6001 ; 149.0000 ]
+  pt1: [ 399.6001 ; 127.0000 ]
+  pt2: [ 399.6001 ; 199.0000 ]
   stroke: 5.0-5.0-0.5
   shadow: 0
   color: ff181818
 
 RECTANGLE:
-  pt1: [ 507.6845 ; 77.0000 ]
-  pt2: [ 515.6845 ; 149.0000 ]
+  pt1: [ 507.6845 ; 127.0000 ]
+  pt2: [ 515.6845 ; 199.0000 ]
   xCorner: 0
   yCorner: 0
   stroke: 0.0-0.0-0.0
@@ -139,15 +179,15 @@ RECTANGLE:
   backcolor: NULL_COLOR
 
 LINE:
-  pt1: [ 511.1845 ; 77.0000 ]
-  pt2: [ 511.1845 ; 149.0000 ]
+  pt1: [ 511.1845 ; 127.0000 ]
+  pt2: [ 511.1845 ; 199.0000 ]
   stroke: 5.0-5.0-0.5
   shadow: 0
   color: ff181818
 
 RECTANGLE:
-  pt1: [ 30.0000 ; 48.0000 ]
-  pt2: [ 122.1083 ; 76.0000 ]
+  pt1: [ 30.0000 ; 98.0000 ]
+  pt2: [ 122.1083 ; 126.0000 ]
   xCorner: 5
   yCorner: 5
   stroke: 0.0-0.0-0.5
@@ -157,15 +197,15 @@ RECTANGLE:
 
 TEXT:
   text: Alice1
-  position: [ 37.0000 ; 65.8889 ]
+  position: [ 37.0000 ; 115.8889 ]
   orientation: 0
   font: SansSerif.plain/14 []
   color: ff000000
   extendedColor: NULL_COLOR
 
 RECTANGLE:
-  pt1: [ 132.1083 ; 48.0000 ]
-  pt2: [ 224.2128 ; 76.0000 ]
+  pt1: [ 132.1083 ; 98.0000 ]
+  pt2: [ 224.2128 ; 126.0000 ]
   xCorner: 5
   yCorner: 5
   stroke: 0.0-0.0-0.5
@@ -175,15 +215,15 @@ RECTANGLE:
 
 TEXT:
   text: Alice2
-  position: [ 139.1083 ; 65.8889 ]
+  position: [ 139.1083 ; 115.8889 ]
   orientation: 0
   font: SansSerif.plain/14 []
   color: ff000000
   extendedColor: NULL_COLOR
 
 RECTANGLE:
-  pt1: [ 264.2128 ; 48.0000 ]
-  pt2: [ 347.8018 ; 76.0000 ]
+  pt1: [ 264.2128 ; 98.0000 ]
+  pt2: [ 347.8018 ; 126.0000 ]
   xCorner: 5
   yCorner: 5
   stroke: 0.0-0.0-0.5
@@ -193,15 +233,15 @@ RECTANGLE:
 
 TEXT:
   text: Bob1
-  position: [ 271.2128 ; 65.8889 ]
+  position: [ 271.2128 ; 115.8889 ]
   orientation: 0
   font: SansSerif.plain/14 []
   color: ff000000
   extendedColor: NULL_COLOR
 
 RECTANGLE:
-  pt1: [ 357.8018 ; 48.0000 ]
-  pt2: [ 441.3984 ; 76.0000 ]
+  pt1: [ 357.8018 ; 98.0000 ]
+  pt2: [ 441.3984 ; 126.0000 ]
   xCorner: 5
   yCorner: 5
   stroke: 0.0-0.0-0.5
@@ -211,15 +251,15 @@ RECTANGLE:
 
 TEXT:
   text: Bob2
-  position: [ 364.8018 ; 65.8889 ]
+  position: [ 364.8018 ; 115.8889 ]
   orientation: 0
   font: SansSerif.plain/14 []
   color: ff000000
   extendedColor: NULL_COLOR
 
 RECTANGLE:
-  pt1: [ 481.3984 ; 48.0000 ]
-  pt2: [ 540.9705 ; 76.0000 ]
+  pt1: [ 481.3984 ; 98.0000 ]
+  pt2: [ 540.9705 ; 126.0000 ]
   xCorner: 5
   yCorner: 5
   stroke: 0.0-0.0-0.5
@@ -229,15 +269,15 @@ RECTANGLE:
 
 TEXT:
   text: Out
-  position: [ 488.3984 ; 65.8889 ]
+  position: [ 488.3984 ; 115.8889 ]
   orientation: 0
   font: SansSerif.plain/14 []
   color: ff000000
   extendedColor: NULL_COLOR
 
 RECTANGLE:
-  pt1: [ 30.0000 ; 149.0000 ]
-  pt2: [ 122.1083 ; 177.0000 ]
+  pt1: [ 30.0000 ; 199.0000 ]
+  pt2: [ 122.1083 ; 227.0000 ]
   xCorner: 5
   yCorner: 5
   stroke: 0.0-0.0-0.5
@@ -247,15 +287,15 @@ RECTANGLE:
 
 TEXT:
   text: Alice1
-  position: [ 37.0000 ; 166.8889 ]
+  position: [ 37.0000 ; 216.8889 ]
   orientation: 0
   font: SansSerif.plain/14 []
   color: ff000000
   extendedColor: NULL_COLOR
 
 RECTANGLE:
-  pt1: [ 132.1083 ; 149.0000 ]
-  pt2: [ 224.2128 ; 177.0000 ]
+  pt1: [ 132.1083 ; 199.0000 ]
+  pt2: [ 224.2128 ; 227.0000 ]
   xCorner: 5
   yCorner: 5
   stroke: 0.0-0.0-0.5
@@ -265,15 +305,15 @@ RECTANGLE:
 
 TEXT:
   text: Alice2
-  position: [ 139.1083 ; 166.8889 ]
+  position: [ 139.1083 ; 216.8889 ]
   orientation: 0
   font: SansSerif.plain/14 []
   color: ff000000
   extendedColor: NULL_COLOR
 
 RECTANGLE:
-  pt1: [ 264.2128 ; 149.0000 ]
-  pt2: [ 347.8018 ; 177.0000 ]
+  pt1: [ 264.2128 ; 199.0000 ]
+  pt2: [ 347.8018 ; 227.0000 ]
   xCorner: 5
   yCorner: 5
   stroke: 0.0-0.0-0.5
@@ -283,15 +323,15 @@ RECTANGLE:
 
 TEXT:
   text: Bob1
-  position: [ 271.2128 ; 166.8889 ]
+  position: [ 271.2128 ; 216.8889 ]
   orientation: 0
   font: SansSerif.plain/14 []
   color: ff000000
   extendedColor: NULL_COLOR
 
 RECTANGLE:
-  pt1: [ 357.8018 ; 149.0000 ]
-  pt2: [ 441.3984 ; 177.0000 ]
+  pt1: [ 357.8018 ; 199.0000 ]
+  pt2: [ 441.3984 ; 227.0000 ]
   xCorner: 5
   yCorner: 5
   stroke: 0.0-0.0-0.5
@@ -301,15 +341,15 @@ RECTANGLE:
 
 TEXT:
   text: Bob2
-  position: [ 364.8018 ; 166.8889 ]
+  position: [ 364.8018 ; 216.8889 ]
   orientation: 0
   font: SansSerif.plain/14 []
   color: ff000000
   extendedColor: NULL_COLOR
 
 RECTANGLE:
-  pt1: [ 481.3984 ; 149.0000 ]
-  pt2: [ 540.9705 ; 177.0000 ]
+  pt1: [ 481.3984 ; 199.0000 ]
+  pt2: [ 540.9705 ; 227.0000 ]
   xCorner: 5
   yCorner: 5
   stroke: 0.0-0.0-0.5
@@ -319,7 +359,7 @@ RECTANGLE:
 
 TEXT:
   text: Out
-  position: [ 488.3984 ; 166.8889 ]
+  position: [ 488.3984 ; 216.8889 ]
   orientation: 0
   font: SansSerif.plain/14 []
   color: ff000000
@@ -327,25 +367,25 @@ TEXT:
 
 POLYGON:
   points:
-   - [ 294.0073 ; 100.0000 ]
-   - [ 304.0073 ; 104.0000 ]
-   - [ 294.0073 ; 108.0000 ]
-   - [ 298.0073 ; 104.0000 ]
+   - [ 294.0073 ; 150.0000 ]
+   - [ 304.0073 ; 154.0000 ]
+   - [ 294.0073 ; 158.0000 ]
+   - [ 298.0073 ; 154.0000 ]
   stroke: 0.0-0.0-1.0
   shadow: 0
   color: ff181818
   backcolor: ff181818
 
 LINE:
-  pt1: [ 76.0541 ; 104.0000 ]
-  pt2: [ 300.0073 ; 104.0000 ]
+  pt1: [ 76.0541 ; 154.0000 ]
+  pt2: [ 300.0073 ; 154.0000 ]
   stroke: 0.0-0.0-1.0
   shadow: 0
   color: ff181818
 
 TEXT:
   text: hello
-  position: [ 83.0541 ; 99.1111 ]
+  position: [ 83.0541 ; 149.1111 ]
   orientation: 0
   font: SansSerif.plain/13 []
   color: ff000000
@@ -353,25 +393,25 @@ TEXT:
 
 POLYGON:
   points:
-   - [ 499.1845 ; 127.0000 ]
-   - [ 509.1845 ; 131.0000 ]
-   - [ 499.1845 ; 135.0000 ]
-   - [ 503.1845 ; 131.0000 ]
+   - [ 499.1845 ; 177.0000 ]
+   - [ 509.1845 ; 181.0000 ]
+   - [ 499.1845 ; 185.0000 ]
+   - [ 503.1845 ; 181.0000 ]
   stroke: 0.0-0.0-1.0
   shadow: 0
   color: ff181818
   backcolor: ff181818
 
 LINE:
-  pt1: [ 76.0541 ; 131.0000 ]
-  pt2: [ 505.1845 ; 131.0000 ]
+  pt1: [ 76.0541 ; 181.0000 ]
+  pt2: [ 505.1845 ; 181.0000 ]
   stroke: 0.0-0.0-1.0
   shadow: 0
   color: ff181818
 
 TEXT:
   text: out
-  position: [ 83.0541 ; 126.1111 ]
+  position: [ 83.0541 ; 176.1111 ]
   orientation: 0
   font: SansSerif.plain/13 []
   color: ff000000

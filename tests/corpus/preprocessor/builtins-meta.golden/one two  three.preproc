@@ -6,5 +6,5 @@ A -> B : call=42
 C -> B : says hi
 A -> B : captured=[D -> B : says hi]
 A -> B : xargs=[@startuml one two  three]
-A -> B : stdlib=2.13.0 theme={}
+A -> B : stdlib=2.14.0 theme={}
 @enduml

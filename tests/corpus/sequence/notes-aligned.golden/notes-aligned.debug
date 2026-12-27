@@ -1,5 +1,5 @@
 DPI: 96
-dimension: [ 688.6598 ; 189.0000 ]
+dimension: [ 862.2142 ; 209.0000 ]
 scaleFactor: 1.0000
 seed: 15173122246518830
 svgLinkTarget: _top
@@ -7,8 +7,26 @@ hoverPathColorRGB: null
 preserveAspectRatio: none
 
 RECTANGLE:
-  pt1: [ 195.6516 ; 39.0000 ]
-  pt2: [ 203.6516 ; 150.0000 ]
+  pt1: [ 8.0000 ; 8.0000 ]
+  pt2: [ 850.2142 ; 23.0000 ]
+  xCorner: 5
+  yCorner: 5
+  stroke: 0.0-0.0-3.0
+  shadow: 0
+  color: ffffdd88
+  backcolor: ffffffcc
+
+TEXT:
+  text: The leading '/' note-merge syntax is deprecated; use '&' to place notes on the same row instead.
+  position: [ 15.0000 ; 17.0000 ]
+  orientation: 0
+  font: Monospaced.plain/10 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+RECTANGLE:
+  pt1: [ 195.6516 ; 59.0000 ]
+  pt2: [ 203.6516 ; 170.0000 ]
   xCorner: 0
   yCorner: 0
   stroke: 0.0-0.0-0.0
@@ -17,15 +35,15 @@ RECTANGLE:
   backcolor: NULL_COLOR
 
 LINE:
-  pt1: [ 199.1516 ; 39.0000 ]
-  pt2: [ 199.1516 ; 150.0000 ]
+  pt1: [ 199.1516 ; 59.0000 ]
+  pt2: [ 199.1516 ; 170.0000 ]
   stroke: 5.0-5.0-0.5
   shadow: 0
   color: ff181818
 
 RECTANGLE:
-  pt1: [ 529.9815 ; 39.0000 ]
-  pt2: [ 537.9815 ; 150.0000 ]
+  pt1: [ 529.9815 ; 59.0000 ]
+  pt2: [ 537.9815 ; 170.0000 ]
   xCorner: 0
   yCorner: 0
   stroke: 0.0-0.0-0.0
@@ -34,15 +52,15 @@ RECTANGLE:
   backcolor: NULL_COLOR
 
 LINE:
-  pt1: [ 533.4815 ; 39.0000 ]
-  pt2: [ 533.4815 ; 150.0000 ]
+  pt1: [ 533.4815 ; 59.0000 ]
+  pt2: [ 533.4815 ; 170.0000 ]
   stroke: 5.0-5.0-0.5
   shadow: 0
   color: ff181818
 
 RECTANGLE:
-  pt1: [ 155.1730 ; 10.0000 ]
-  pt2: [ 243.1303 ; 38.0000 ]
+  pt1: [ 155.1730 ; 30.0000 ]
+  pt2: [ 243.1303 ; 58.0000 ]
   xCorner: 5
   yCorner: 5
   stroke: 0.0-0.0-0.5
@@ -52,15 +70,15 @@ RECTANGLE:
 
 TEXT:
   text: Alice
-  position: [ 162.1730 ; 27.8889 ]
+  position: [ 162.1730 ; 47.8889 ]
   orientation: 0
   font: SansSerif.plain/14 []
   color: ff000000
   extendedColor: NULL_COLOR
 
 RECTANGLE:
-  pt1: [ 508.6290 ; 10.0000 ]
-  pt2: [ 558.3340 ; 38.0000 ]
+  pt1: [ 508.6290 ; 30.0000 ]
+  pt2: [ 558.3340 ; 58.0000 ]
   xCorner: 5
   yCorner: 5
   stroke: 0.0-0.0-0.5
@@ -70,15 +88,15 @@ RECTANGLE:
 
 TEXT:
   text: Bob
-  position: [ 515.6290 ; 27.8889 ]
+  position: [ 515.6290 ; 47.8889 ]
   orientation: 0
   font: SansSerif.plain/14 []
   color: ff000000
   extendedColor: NULL_COLOR
 
 RECTANGLE:
-  pt1: [ 155.1730 ; 150.0000 ]
-  pt2: [ 243.1303 ; 178.0000 ]
+  pt1: [ 155.1730 ; 170.0000 ]
+  pt2: [ 243.1303 ; 198.0000 ]
   xCorner: 5
   yCorner: 5
   stroke: 0.0-0.0-0.5
@@ -88,15 +106,15 @@ RECTANGLE:
 
 TEXT:
   text: Alice
-  position: [ 162.1730 ; 167.8889 ]
+  position: [ 162.1730 ; 187.8889 ]
   orientation: 0
   font: SansSerif.plain/14 []
   color: ff000000
   extendedColor: NULL_COLOR
 
 RECTANGLE:
-  pt1: [ 508.6290 ; 150.0000 ]
-  pt2: [ 558.3340 ; 178.0000 ]
+  pt1: [ 508.6290 ; 170.0000 ]
+  pt2: [ 558.3340 ; 198.0000 ]
   xCorner: 5
   yCorner: 5
   stroke: 0.0-0.0-0.5
@@ -106,7 +124,7 @@ RECTANGLE:
 
 TEXT:
   text: Bob
-  position: [ 515.6290 ; 167.8889 ]
+  position: [ 515.6290 ; 187.8889 ]
   orientation: 0
   font: SansSerif.plain/14 []
   color: ff000000
@@ -146,7 +164,7 @@ PATH:
 
 TEXT:
   text: initial state of Alice
-  position: [ 21.0000 ; 67.1111 ]
+  position: [ 21.0000 ; 87.1111 ]
   orientation: 0
   font: SansSerif.plain/13 []
   color: ff000000
@@ -186,7 +204,7 @@ PATH:
 
 TEXT:
   text: initial state of Bob
-  position: [ 399.3033 ; 67.1111 ]
+  position: [ 399.3033 ; 87.1111 ]
   orientation: 0
   font: SansSerif.plain/13 []
   color: ff000000
@@ -194,25 +212,25 @@ TEXT:
 
 POLYGON:
   points:
-   - [ 210.1516 ; 95.0000 ]
-   - [ 200.1516 ; 99.0000 ]
-   - [ 210.1516 ; 103.0000 ]
-   - [ 206.1516 ; 99.0000 ]
+   - [ 210.1516 ; 115.0000 ]
+   - [ 200.1516 ; 119.0000 ]
+   - [ 210.1516 ; 123.0000 ]
+   - [ 206.1516 ; 119.0000 ]
   stroke: 0.0-0.0-1.0
   shadow: 0
   color: ff181818
   backcolor: ff181818
 
 LINE:
-  pt1: [ 204.1516 ; 99.0000 ]
-  pt2: [ 532.4815 ; 99.0000 ]
+  pt1: [ 204.1516 ; 119.0000 ]
+  pt2: [ 532.4815 ; 119.0000 ]
   stroke: 0.0-0.0-1.0
   shadow: 0
   color: ff181818
 
 TEXT:
   text: hello
-  position: [ 216.1516 ; 94.1111 ]
+  position: [ 216.1516 ; 114.1111 ]
   orientation: 0
   font: SansSerif.plain/13 []
   color: ff000000
@@ -252,7 +270,7 @@ PATH:
 
 TEXT:
   text: synced
-  position: [ 316.4174 ; 127.1111 ]
+  position: [ 316.4174 ; 147.1111 ]
   orientation: 0
   font: SansSerif.plain/13 []
   color: ff000000
@@ -292,7 +310,7 @@ PATH:
 
 TEXT:
   text: and again
-  position: [ 136.4519 ; 127.1111 ]
+  position: [ 136.4519 ; 147.1111 ]
   orientation: 0
   font: SansSerif.plain/13 []
   color: ff000000

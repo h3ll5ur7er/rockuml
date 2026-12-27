@@ -142,7 +142,7 @@ fn the_server_reports_errors_and_what_it_cannot_do() {
     assert!(head.contains("Content-Type: application/json"), "{head}");
     assert_eq!(
         String::from_utf8(body).unwrap(),
-        r#"{"version":"1.2026.8","PicoWebServer":true,"formats":["png","svg"]}"#
+        r#"{"version":"1.2026.10","PicoWebServer":true,"formats":["png","svg"]}"#
     );
 }
 

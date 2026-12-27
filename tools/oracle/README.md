@@ -1,14 +1,12 @@
 # Golden-model oracle
 
-The goldens in `tests/corpus` come from PlantUML 1.2026.8, built from the reference sources. Java is only needed
+The goldens in `tests/corpus` come from PlantUML 1.2026.10, built from the reference sources. Java is only needed
 to regenerate goldens. Building and testing rockuml never needs it.
 
 ## One-time setup
 
-1. Put the reference sources in `reference/plantuml-lgpl-1.2026.8-sources` (git-ignored).
-   Maven Central has them as `net.sourceforge.plantuml:plantuml-lgpl:1.2026.8:sources`; that jar was built 47 minutes
-   later than the sources the goldens come from, so set `COMPILE_TIMESTAMP` in
-   `net/sourceforge/plantuml/version/CompilationInfo.java` to `1788623957000L` (error images print it).
+1. Put the reference sources in `reference/plantuml-lgpl-1.2026.10-sources` (git-ignored).
+   Maven Central has them as `net.sourceforge.plantuml:plantuml-lgpl:1.2026.10:sources`.
 2. Unpack a portable JDK 21 into `tools/jdk/` (git-ignored), for example the Temurin zip from
    `https://api.adoptium.net/v3/binary/latest/21/ga/windows/x64/jdk/hotspot/normal/eclipse`.
    On Linux, `bash tools/oracle/setup-linux-jdk.sh` sets up `tools/jdk/linux` from an installed JDK 21 instead (see
@@ -18,7 +16,7 @@ to regenerate goldens. Building and testing rockuml never needs it.
 **Do not install Graphviz** and do not set `GRAPHVIZ_DOT`. Without `dot`, PlantUML lays out graphs with Smetana,
 which is the engine rockuml ports, so the goldens stay comparable.
 
-`fixes.patch` fixes regressions of 1.2026.8 that rockuml does not copy, in copies of the sources it touches;
+`fixes.patch` fixes regressions of 1.2026.10 that rockuml does not copy, in copies of the sources it touches;
 `reference/` stays as it is. Each fix says why. So far there is one: `newpage` in class and description
 diagrams exports every page again, not only the first.
 

@@ -10,7 +10,7 @@ note right of Oracle : try another theme\nin the first line
 @enduml
 ```
 
-A theme restyles a whole diagram with one line: colours, fonts, borders and shadows, for every kind of element. `!theme name` goes near the top of the diagram, and everything after it follows the theme. rockuml carries all 44 themes of PlantUML 1.2026.8; they work in the browser too, so edit the template above and try them.
+A theme restyles a whole diagram with one line: colours, fonts, borders and shadows, for every kind of element. `!theme name` goes near the top of the diagram, and everything after it follows the theme. rockuml carries all 44 themes of PlantUML 1.2026.10; they work in the browser too, so edit the template above and try them.
 
 ## Choosing a theme
 

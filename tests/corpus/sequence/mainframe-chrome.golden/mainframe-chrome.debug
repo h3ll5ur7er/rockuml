@@ -1,5 +1,5 @@
 DPI: 96
-dimension: [ 807.6474 ; 414.0000 ]
+dimension: [ 791.6791 ; 444.0000 ]
 scaleFactor: 1.0000
 seed: 818136886618347292
 svgLinkTarget: _top
@@ -7,24 +7,24 @@ hoverPathColorRGB: null
 preserveAspectRatio: none
 
 EMPTY:
-  pt1: [ 672.9426 ; 5.0000 ]
-  pt2: [ 802.6474 ; 16.0000 ]
+  pt1: [ 656.9743 ; 5.0000 ]
+  pt2: [ 786.6791 ; 16.0000 ]
 
 TEXT:
   text: page header
-  position: [ 672.9426 ; 12.7778 ]
+  position: [ 656.9743 ; 12.7778 ]
   orientation: 0
   font: SansSerif.plain/10 []
   color: ff888888
   extendedColor: NULL_COLOR
 
 EMPTY:
-  pt1: [ 336.8785 ; 16.0000 ]
-  pt2: [ 470.7690 ; 51.0000 ]
+  pt1: [ 328.8943 ; 16.0000 ]
+  pt2: [ 462.7848 ; 51.0000 ]
 
 TEXT:
   text: The title
-  position: [ 346.8785 ; 36.8889 ]
+  position: [ 338.8943 ; 36.8889 ]
   orientation: 0
   font: SansSerif.bold/14 [BOLD]
   color: ff000000
@@ -54,7 +54,7 @@ TEXT:
 
 RECTANGLE:
   pt1: [ 10.0000 ; 110.0000 ]
-  pt2: [ 797.6474 ; 371.0000 ]
+  pt2: [ 781.6791 ; 401.0000 ]
   xCorner: 0
   yCorner: 0
   stroke: 0.0-0.0-1.5
@@ -79,7 +79,7 @@ PATH:
 UGraphicDebug SpecialText <timestamp>
 RECTANGLE:
   pt1: [ 18.0000 ; 152.0000 ]
-  pt2: [ 781.6474 ; 207.0000 ]
+  pt2: [ 765.6791 ; 237.0000 ]
   xCorner: 5
   yCorner: 5
   stroke: 0.0-0.0-3.0
@@ -88,7 +88,7 @@ RECTANGLE:
   backcolor: ffffffcc
 
 TEXT:
-  text: Please use CSS style instead of skinparam ParticipantPadding
+  text: 'skinparam ParticipantPadding' is ignored: use a style instead
   position: [ 25.0000 ; 161.0000 ]
   orientation: 0
   font: Monospaced.plain/10 []
@@ -96,7 +96,15 @@ TEXT:
   extendedColor: NULL_COLOR
 
 TEXT:
-  text: Please use CSS style instead of skinparam padding
+  text: <style>
+  position: [ 25.0000 ; 171.0000 ]
+  orientation: 0
+  font: Monospaced.plain/10 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+TEXT:
+  text: participant {
   position: [ 25.0000 ; 181.0000 ]
   orientation: 0
   font: Monospaced.plain/10 []
@@ -104,16 +112,40 @@ TEXT:
   extendedColor: NULL_COLOR
 
 TEXT:
-  text: Please use '!option handwritten true' to enable handwritten 
+  text:   Padding 20
+  position: [ 25.0000 ; 191.0000 ]
+  orientation: 0
+  font: Monospaced.plain/10 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+TEXT:
+  text: }
   position: [ 25.0000 ; 201.0000 ]
   orientation: 0
   font: Monospaced.plain/10 []
   color: ff000000
   extendedColor: NULL_COLOR
 
+TEXT:
+  text: </style>
+  position: [ 25.0000 ; 211.0000 ]
+  orientation: 0
+  font: Monospaced.plain/10 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+TEXT:
+  text: 'skinparam handwritten' is deprecated: write '!option handwritten false' instead
+  position: [ 25.0000 ; 231.0000 ]
+  orientation: 0
+  font: Monospaced.plain/10 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+
 RECTANGLE:
-  pt1: [ 60.4786 ; 243.0000 ]
-  pt2: [ 68.4786 ; 315.0000 ]
+  pt1: [ 60.4786 ; 273.0000 ]
+  pt2: [ 68.4786 ; 345.0000 ]
   xCorner: 0
   yCorner: 0
   stroke: 0.0-0.0-0.0
@@ -122,15 +154,15 @@ RECTANGLE:
   backcolor: NULL_COLOR
 
 LINE:
-  pt1: [ 63.9786 ; 243.0000 ]
-  pt2: [ 63.9786 ; 315.0000 ]
+  pt1: [ 63.9786 ; 273.0000 ]
+  pt2: [ 63.9786 ; 345.0000 ]
   stroke: 5.0-5.0-0.5
   shadow: 0
   color: ff181818
 
 RECTANGLE:
-  pt1: [ 167.1660 ; 243.0000 ]
-  pt2: [ 175.1660 ; 315.0000 ]
+  pt1: [ 167.1660 ; 273.0000 ]
+  pt2: [ 175.1660 ; 345.0000 ]
   xCorner: 0
   yCorner: 0
   stroke: 0.0-0.0-0.0
@@ -139,15 +171,15 @@ RECTANGLE:
   backcolor: NULL_COLOR
 
 LINE:
-  pt1: [ 170.6660 ; 243.0000 ]
-  pt2: [ 170.6660 ; 315.0000 ]
+  pt1: [ 170.6660 ; 273.0000 ]
+  pt2: [ 170.6660 ; 345.0000 ]
   stroke: 5.0-5.0-0.5
   shadow: 0
   color: ff181818
 
 RECTANGLE:
-  pt1: [ 20.0000 ; 214.0000 ]
-  pt2: [ 107.9573 ; 242.0000 ]
+  pt1: [ 20.0000 ; 244.0000 ]
+  pt2: [ 107.9573 ; 272.0000 ]
   xCorner: 5
   yCorner: 5
   stroke: 0.0-0.0-0.5
@@ -157,15 +189,15 @@ RECTANGLE:
 
 TEXT:
   text: Alice
-  position: [ 27.0000 ; 231.8889 ]
+  position: [ 27.0000 ; 261.8889 ]
   orientation: 0
   font: SansSerif.plain/14 []
   color: ff000000
   extendedColor: NULL_COLOR
 
 RECTANGLE:
-  pt1: [ 145.8135 ; 214.0000 ]
-  pt2: [ 195.5185 ; 242.0000 ]
+  pt1: [ 145.8135 ; 244.0000 ]
+  pt2: [ 195.5185 ; 272.0000 ]
   xCorner: 5
   yCorner: 5
   stroke: 0.0-0.0-0.5
@@ -175,15 +207,15 @@ RECTANGLE:
 
 TEXT:
   text: Bob
-  position: [ 152.8135 ; 231.8889 ]
+  position: [ 152.8135 ; 261.8889 ]
   orientation: 0
   font: SansSerif.plain/14 []
   color: ff000000
   extendedColor: NULL_COLOR
 
 RECTANGLE:
-  pt1: [ 20.0000 ; 315.0000 ]
-  pt2: [ 107.9573 ; 343.0000 ]
+  pt1: [ 20.0000 ; 345.0000 ]
+  pt2: [ 107.9573 ; 373.0000 ]
   xCorner: 5
   yCorner: 5
   stroke: 0.0-0.0-0.5
@@ -193,15 +225,15 @@ RECTANGLE:
 
 TEXT:
   text: Alice
-  position: [ 27.0000 ; 332.8889 ]
+  position: [ 27.0000 ; 362.8889 ]
   orientation: 0
   font: SansSerif.plain/14 []
   color: ff000000
   extendedColor: NULL_COLOR
 
 RECTANGLE:
-  pt1: [ 145.8135 ; 315.0000 ]
-  pt2: [ 195.5185 ; 343.0000 ]
+  pt1: [ 145.8135 ; 345.0000 ]
+  pt2: [ 195.5185 ; 373.0000 ]
   xCorner: 5
   yCorner: 5
   stroke: 0.0-0.0-0.5
@@ -211,7 +243,7 @@ RECTANGLE:
 
 TEXT:
   text: Bob
-  position: [ 152.8135 ; 332.8889 ]
+  position: [ 152.8135 ; 362.8889 ]
   orientation: 0
   font: SansSerif.plain/14 []
   color: ff000000
@@ -219,25 +251,25 @@ TEXT:
 
 POLYGON:
   points:
-   - [ 158.6660 ; 266.0000 ]
-   - [ 168.6660 ; 270.0000 ]
-   - [ 158.6660 ; 274.0000 ]
-   - [ 162.6660 ; 270.0000 ]
+   - [ 158.6660 ; 296.0000 ]
+   - [ 168.6660 ; 300.0000 ]
+   - [ 158.6660 ; 304.0000 ]
+   - [ 162.6660 ; 300.0000 ]
   stroke: 0.0-0.0-1.0
   shadow: 0
   color: ff181818
   backcolor: ff181818
 
 LINE:
-  pt1: [ 63.9786 ; 270.0000 ]
-  pt2: [ 164.6660 ; 270.0000 ]
+  pt1: [ 63.9786 ; 300.0000 ]
+  pt2: [ 164.6660 ; 300.0000 ]
   stroke: 0.0-0.0-1.0
   shadow: 0
   color: ff181818
 
 TEXT:
   text: Hello
-  position: [ 70.9786 ; 265.1111 ]
+  position: [ 70.9786 ; 295.1111 ]
   orientation: 0
   font: SansSerif.plain/13 []
   color: ff000000
@@ -245,49 +277,49 @@ TEXT:
 
 POLYGON:
   points:
-   - [ 74.9786 ; 293.0000 ]
-   - [ 64.9786 ; 297.0000 ]
-   - [ 74.9786 ; 301.0000 ]
-   - [ 70.9786 ; 297.0000 ]
+   - [ 74.9786 ; 323.0000 ]
+   - [ 64.9786 ; 327.0000 ]
+   - [ 74.9786 ; 331.0000 ]
+   - [ 70.9786 ; 327.0000 ]
   stroke: 0.0-0.0-1.0
   shadow: 0
   color: ff181818
   backcolor: ff181818
 
 LINE:
-  pt1: [ 68.9786 ; 297.0000 ]
-  pt2: [ 169.6660 ; 297.0000 ]
+  pt1: [ 68.9786 ; 327.0000 ]
+  pt2: [ 169.6660 ; 327.0000 ]
   stroke: 2.0-2.0-1.0
   shadow: 0
   color: ff181818
 
 TEXT:
   text: ok
-  position: [ 80.9786 ; 292.1111 ]
+  position: [ 80.9786 ; 322.1111 ]
   orientation: 0
   font: SansSerif.plain/13 []
   color: ff000000
   extendedColor: NULL_COLOR
 
 EMPTY:
-  pt1: [ 329.0267 ; 381.0000 ]
-  pt2: [ 478.6208 ; 398.0000 ]
+  pt1: [ 321.0425 ; 411.0000 ]
+  pt2: [ 470.6366 ; 428.0000 ]
 
 TEXT:
   text: a caption
-  position: [ 330.0267 ; 392.8889 ]
+  position: [ 322.0425 ; 422.8889 ]
   orientation: 0
   font: SansSerif.plain/14 []
   color: ff000000
   extendedColor: NULL_COLOR
 
 EMPTY:
-  pt1: [ 340.7162 ; 398.0000 ]
-  pt2: [ 466.9312 ; 409.0000 ]
+  pt1: [ 332.7321 ; 428.0000 ]
+  pt2: [ 458.9471 ; 439.0000 ]
 
 TEXT:
   text: the footer
-  position: [ 340.7162 ; 405.7778 ]
+  position: [ 332.7321 ; 435.7778 ]
   orientation: 0
   font: SansSerif.plain/10 []
   color: ff888888
