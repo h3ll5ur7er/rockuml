@@ -120,8 +120,8 @@ This page compares rockuml with PlantUML 1.2026.10, feature by feature: what is 
 | [Regular expression diagrams](https://h3ll5ur7er.github.io/rockuml/docs/regex) | ✅ Ported | 22 of 22 match PlantUML |  | `PSystemRegexFactory` |
 | [Entity relationship diagrams (Chen)](https://h3ll5ur7er.github.io/rockuml/docs/chen) | ✅ Ported | 6 of 6 match PlantUML |  | `ChenEerDiagramFactory` |
 | Ditaa diagrams | 🗓️ Planned later |  | On hold: a port of the vendored ditaa code, about 10 000 lines, whose bitmaps can only be compared by pixels. | `PSystemDitaaFactory` |
-| Math (`@startmath`) | 🗓️ Planned later |  | On hold: needs a TeX math layout engine. PlantUML 1.2026.10 brings its own (JLaTeXMath, `org/scilab`), which could be ported. | `PSystemMathFactory` |
-| LaTeX math (`@startlatex`) | 🗓️ Planned later |  | On hold: needs a TeX math layout engine. PlantUML 1.2026.10 brings its own (JLaTeXMath, `org/scilab`), which could be ported. | `PSystemLatexFactory` |
+| Math (`@startmath`) | 🗓️ Planned later |  | On hold: needs a TeX math layout engine. PlantUML's, JLaTeXMath, is under the GPL and left out of the LGPL edition rockuml ports. | `PSystemMathFactory` |
+| LaTeX math (`@startlatex`) | 🗓️ Planned later |  | On hold: needs a TeX math layout engine. PlantUML's, JLaTeXMath, is under the GPL and left out of the LGPL edition rockuml ports. | `PSystemLatexFactory` |
 | PlantUML's donors | ⛔ Not planned |  | About PlantUML itself, not about diagrams. | `PSystemDonorsFactory` |
 | Easter egg | ⛔ Not planned |  | Easter eggs are PlantUML's own. | `PSystemPathFactory` |
 | Easter egg | ⛔ Not planned |  | Easter eggs are PlantUML's own. | `PSystemDedicationFactory` |

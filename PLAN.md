@@ -192,7 +192,7 @@ rockuml/
 | **1 – core UML** | sequence (teoz), class/object, usecase/component/deployment, state, activity v3, Smetana layout, PNG output, wasm build | ~90% of real-world use |
 | **2 – popular extras** | mindmap, wbs, gantt, timing, json, yaml, nwdiag, salt, chen ER, PDF (svg2pdf), `-pipe` / `-o` / dir globbing parity, http server mode | the http server makes the VS Code/JetBrains PlantUML plugins work against rockuml (server URL `http://localhost:port`) |
 | **3 – long tail** | ebnf, regex, chart, packetdiag, hcl, git, files, board, wire, bpm, flow, legacy activity v1, txt/utxt ASCII art, EPS, LaTeX/TikZ, ditaa (port the vendored `org/stathissideris`, 10k lines), xmi/scxml/graphml, external `dot` engine, `splines=ortho` (port `lib/ortho` from Graphviz C) | on demand |
-| **Math** | `<math>`/`<latex>`/`@startmath` | Java uses JLaTeXMath (in tree since 1.2026.10, `org/scilab`). Options: port the ASCIIMath→TeX converter (pure Java, 1.1k lines) plus a Rust TeX-math layout crate (evaluate ReX-style crates), or render to MathML inside SVG `foreignObject` (browser only). Decide when we get there. |
+| **Math** | `<math>`/`<latex>`/`@startmath` | Java uses JLaTeXMath (GPL with a linking exception, so not in the LGPL tree). Options: port the ASCIIMath→TeX converter (pure Java, 1.1k lines) plus a Rust TeX-math layout crate (evaluate ReX-style crates), or render to MathML inside SVG `foreignObject` (browser only). Decide when we get there. |
 | **Drop** | easter eggs (eggs, dedication, donors, fun, charlie...), swing GUI, ftp, telnet, stats, licensing, argon2, ELK, viz.js, TeaVM, Ant task, HTML5 canvas, VDX, braille | `@startuml` + `version`/`license` should still print something sensible |
 
 ---
@@ -756,8 +756,8 @@ The welcome screen, `colors`, `license`, `version`, `skinparameters`, `listfonts
 ### Phases 27+ — The rest
 - The undocumented flow, wire and BPM diagrams, ported faithfully like the others.
 - On hold, not dropped: ditaa (the vendored `org/stathissideris`, 10k lines, a bitmap drawn by Java2D, comparable
-  by pixels only) and `@startmath`/`@startlatex` (PlantUML 1.2026.10 brings JLaTeXMath along as
-  `org/scilab`, drawing formulas as paths, so it can be ported now).
+  by pixels only) and `@startmath`/`@startlatex` (drawn by JLaTeXMath, which is GPL with an
+  exception for linking: the LGPL sources hold only its fonts. Porting it would take a crate under its own license).
 
 ### Phase 27 — Graphviz sources
 - **Status: done.** `@startdot` (`PSystemDotFactory`, `PSystemDot`): the lines from a graph's header on go to an

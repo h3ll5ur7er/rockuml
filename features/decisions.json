@@ -340,12 +340,12 @@
     "PSystemMathFactory": {
       "title": "Math (`@startmath`)",
       "status": "later",
-      "reason": "On hold: needs a TeX math layout engine. PlantUML 1.2026.10 brings its own (JLaTeXMath, `org/scilab`), which could be ported."
+      "reason": "On hold: needs a TeX math layout engine. PlantUML's, JLaTeXMath, is under the GPL and left out of the LGPL edition rockuml ports."
     },
     "PSystemLatexFactory": {
       "title": "LaTeX math (`@startlatex`)",
       "status": "later",
-      "reason": "On hold: needs a TeX math layout engine. PlantUML 1.2026.10 brings its own (JLaTeXMath, `org/scilab`), which could be ported."
+      "reason": "On hold: needs a TeX math layout engine. PlantUML's, JLaTeXMath, is under the GPL and left out of the LGPL edition rockuml ports."
     },
     "PSystemDefinitionFactory": {
       "title": "Definitions drawn on their own (`@startdef`)",
