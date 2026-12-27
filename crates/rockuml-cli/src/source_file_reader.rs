@@ -85,6 +85,10 @@ impl<'a> SourceFileReader<'a> {
         }
     }
 
+    pub(crate) fn has_blocks(&self) -> bool {
+        !self.blocks.is_empty()
+    }
+
     pub(crate) fn has_error(&self) -> bool {
         self.blocks.iter().any(BlockUml::is_error)
     }
@@ -117,6 +121,11 @@ impl<'a> SourceFileReader<'a> {
         for index in 0..self.blocks.len() {
             self.export_block(index, status, console);
         }
+        self.report_error_line(console);
+    }
+
+    /// Where the first faulty block is wrong.
+    pub(crate) fn report_error_line(&self, console: &mut Console) {
         if let Some(line) = self.blocks.iter().find_map(BlockUml::error_line) {
             console.error(&format!(
                 "Error line {} in file: {}",
