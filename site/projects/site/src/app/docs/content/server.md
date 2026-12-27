@@ -59,6 +59,8 @@ Any tool that can use a PlantUML server URL works the same way: point it at `htt
 | `GET /serverinfo` | the server's version |
 | `GET /stopserver` | stops the server, if started with `:stop` |
 
+`POST /render` takes the options that shape the image: the format, `--theme`, `-D`, `-S`, `-P`, `--charset`, `-filedir` and `--disable-metadata`. It refuses the ones that reach into the server's machine, like `--config`, `-I`, `--dot-path` and `-o`.
+
 `<code>` is the diagram source in PlantUML's URL encoding; `rockuml --encode-url` makes one from a file. The status codes and the headers that carry an image's size and errors are PlantUML's, so plugins can't tell the difference.
 
 ```bash

@@ -224,7 +224,7 @@
         "dot"
       ],
       "docs": "dot",
-      "notes": "Runs the installed Graphviz `dot`, as PlantUML does, so the command line draws it and the browser build reports it as not available. `-f debug` and `svg-deterministic` always report the crash PlantUML usually reports for them."
+      "notes": "Runs the installed Graphviz `dot`, as PlantUML does, so the command line draws it and the browser build reports it as not available. `-f debug` and `svg-deterministic` always report the crash PlantUML usually reports for them. SVG needs the `INSECURE` or `INTERNET_WITH_DOTSVG` security profile, as in PlantUML."
     },
     "ChartDiagramFactory": {
       "title": "Charts",
@@ -340,12 +340,12 @@
     "PSystemMathFactory": {
       "title": "Math (`@startmath`)",
       "status": "later",
-      "reason": "On hold: needs a TeX math layout engine, which PlantUML borrows from JLaTeXMath (not in its sources); the approach is still to be chosen."
+      "reason": "On hold: needs a TeX math layout engine. PlantUML 1.2026.10 brings its own (JLaTeXMath, `org/scilab`), which could be ported."
     },
     "PSystemLatexFactory": {
       "title": "LaTeX math (`@startlatex`)",
       "status": "later",
-      "reason": "On hold: needs a TeX math layout engine, which PlantUML borrows from JLaTeXMath (not in its sources); the approach is still to be chosen."
+      "reason": "On hold: needs a TeX math layout engine. PlantUML 1.2026.10 brings its own (JLaTeXMath, `org/scilab`), which could be ported."
     },
     "PSystemDefinitionFactory": {
       "title": "Definitions drawn on their own (`@startdef`)",
@@ -495,31 +495,7 @@
       "status": "never",
       "reason": "About PlantUML itself, not about diagrams."
     },
-    "PSystemEggFactory": {
-      "title": "Easter egg",
-      "status": "never",
-      "reason": "Easter eggs are PlantUML's own.",
-      "group": "Easter eggs"
-    },
-    "PSystemAppleTwoFactory": {
-      "title": "Easter egg",
-      "status": "never",
-      "reason": "Easter eggs are PlantUML's own.",
-      "group": "Easter eggs"
-    },
-    "PSystemRIPFactory": {
-      "title": "Easter egg",
-      "status": "never",
-      "reason": "Easter eggs are PlantUML's own.",
-      "group": "Easter eggs"
-    },
     "PSystemPathFactory": {
-      "title": "Easter egg",
-      "status": "never",
-      "reason": "Easter eggs are PlantUML's own.",
-      "group": "Easter eggs"
-    },
-    "PSystemCharlieFactory": {
       "title": "Easter egg",
       "status": "never",
       "reason": "Easter eggs are PlantUML's own.",

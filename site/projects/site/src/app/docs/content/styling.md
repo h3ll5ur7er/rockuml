@@ -113,14 +113,14 @@ M --> Neo : wake up
 
 Shadows fall below and to the right of boxes, notes and figures, blurred, in SVG and PNG alike. `skinparam shadowing
 true` turns them on everywhere, the `rose` skin draws them, and the `Shadowing` style property sets them for one kind
-of element:
+of element, as a distance or as `true` and `false`:
 
 ```rockuml
 @startuml
 skinparam shadowing true
 <style>
 note {
-  Shadowing 0
+  Shadowing false
 }
 </style>
 actor Frodo
@@ -176,6 +176,8 @@ Towel -- Babelfish
 @enduml
 ```
 
+A mistake in a style sheet, like a thickness that is no number, is an error at the line it is on.
+
 `<style file=house.css>` reads a style sheet from a file, relative to the diagram, or from a URL. This reads files, so it works with the `rockuml` binary and not in the browser:
 
 ```plantuml
@@ -222,7 +224,7 @@ The common properties are:
 | `Padding`, `Margin` | `8` |
 | `MaximumWidth` | `150` (wraps longer texts) |
 | `HorizontalAlignment` | `left`, `center`, `right` |
-| `Shadowing` | `4` (how far the shadow falls), `0` for none |
+| `Shadowing` | `4` (how far the shadow falls), `true` for the usual 3, `0` or `false` for none |
 
 ### Stereotypes
 

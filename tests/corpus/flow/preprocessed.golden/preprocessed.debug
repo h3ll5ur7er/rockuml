@@ -7,24 +7,6 @@ hoverPathColorRGB: null
 preserveAspectRatio: none
 
 RECTANGLE:
-  pt1: [ 106.6131 ; 88.0000 ]
-  pt2: [ 493.3869 ; 122.0000 ]
-  xCorner: 25
-  yCorner: 25
-  stroke: 0.0-0.0-1.5
-  shadow: 0
-  color: ffa80036
-  backcolor: fffefece
-
-TEXT:
-  text: Notify %upper($owner)
-  position: [ 116.6131 ; 108.8889 ]
-  orientation: 0
-  font: Serif.plain/14 []
-  color: ff000000
-  extendedColor: NULL_COLOR
-
-RECTANGLE:
   pt1: [ 8.5866 ; 18.0000 ]
   pt2: [ 191.4134 ; 52.0000 ]
   xCorner: 25
@@ -55,6 +37,24 @@ RECTANGLE:
 TEXT:
   text: Store it
   position: [ 50.0182 ; 108.8889 ]
+  orientation: 0
+  font: Serif.plain/14 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+RECTANGLE:
+  pt1: [ 106.6131 ; 88.0000 ]
+  pt2: [ 493.3869 ; 122.0000 ]
+  xCorner: 25
+  yCorner: 25
+  stroke: 0.0-0.0-1.5
+  shadow: 0
+  color: ffa80036
+  backcolor: fffefece
+
+TEXT:
+  text: Notify %upper($owner)
+  position: [ 116.6131 ; 108.8889 ]
   orientation: 0
   font: Serif.plain/14 []
   color: ff000000

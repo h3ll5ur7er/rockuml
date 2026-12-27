@@ -66,7 +66,7 @@ locals {
 
 ## What PlantUML reads
 
-rockuml reads HCL exactly as PlantUML 1.2026.8 does, which is a small part of the language:
+rockuml reads HCL exactly as PlantUML 1.2026.10 does, which is a small part of the language:
 
 - Nested blocks need an equals sign: `tags = { ... }`, not `tags { ... }`. Their attributes go on lines of their own, without commas.
 - Lines are joined without a separator, so attributes must be indented or end with a quoted value: `count = 2` on a line of its own at the start of the line runs into the next one.

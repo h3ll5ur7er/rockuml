@@ -8,7 +8,7 @@ n idea
 @endflow
 ```
 
-Between `@startflow` and `@endflow`, rockuml draws a flow diagram: yellow boxes with rounded corners on a grid, each placed a step away from the one before, and red links between them. PlantUML has these diagrams but does not document them; rockuml reads and draws them as PlantUML 1.2026.8 does.
+Between `@startflow` and `@endflow`, rockuml draws a flow diagram: yellow boxes with rounded corners on a grid, each placed a step away from the one before, and red links between them. PlantUML has these diagrams but does not document them; rockuml reads and draws them as PlantUML 1.2026.10 does.
 
 ## Boxes
 

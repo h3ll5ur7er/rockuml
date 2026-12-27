@@ -39,6 +39,18 @@ note right : cape: $cape, total: $total
 
 `!global $name` sets a variable visible inside functions too, and `!local $name` one that stays inside the function that sets it.
 
+In expressions and function arguments, `$name` and `name` are the same variable. Text only replaces the spelling the variable was set with. Setting one without the dollar still works, but PlantUML is about to drop it, so a note above the diagram asks for the `$`:
+
+```rockuml
+@startuml
+!$captain = "Picard"
+!ship = "Enterprise"
+!if captain == "Picard" && $ship == "Enterprise"
+$captain -> ship : engage
+!endif
+@enduml
+```
+
 ### JSON values
 
 Variables can hold JSON, and `$data.key` or `$data.list[1]` reads into it:
@@ -167,7 +179,7 @@ Zoro --> L : name has %strlen($name) letters, hex of 255 is %dec2hex(255)
 
 ## Includes
 
-`!include file.puml` inserts another file at that point, so diagrams can share definitions. `!include_once` ignores a file that is already included, `!include_many` allows it again, and `!includesub file!PART` inserts only a part marked with `!startsub PART` … `!endsub` in that file. `!include <library/file>` takes a file from the [standard library](docs/sprites#the-standard-library).
+`!include file.puml` inserts another file at that point, so diagrams can share definitions. A file that is already included is skipped; `!include_many` takes it again, and `!include_once` reports an error instead. `!include file.puml!1` takes the second diagram of the file (they count from 0), `!include file.puml!NAME` the one that starts with `@startuml(id=NAME)`, and `!includesub file!PART` inserts only a part marked with `!startsub PART` … `!endsub` in that file. `!include <library/file>` takes a file from the [standard library](docs/sprites#the-standard-library).
 
 ```plantuml
 @startuml
@@ -178,6 +190,8 @@ Zoro --> L : name has %strlen($name) letters, hex of 255 is %dec2hex(255)
 Customer -> Shop : browse
 @enduml
 ```
+
+`!import shared.zip` opens a ZIP archive: later includes in the same source file that find no file on disk look for it in there.
 
 Includes read files and URLs, so they work with the `rockuml` binary and the [server](docs/server), not in the browser. The command line's `-I file` includes a file before every diagram.
 
