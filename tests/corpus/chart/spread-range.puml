@@ -1,0 +1,9 @@
+@startchart
+h-axis "Angle" -10 --> 10 spacing 5 grid
+v-axis "Force" -5 --> 20 grid
+line "Measured" [12, 8, , 3, -2] #1f77b4
+line "Joined" [15, , 5] #ff7f0e connect
+line "Smooth" [0, 9, 18, 4, 1] #2ca02c interpolate
+scatter "Marks" [2, 6, 10] #d62728 labels <<triangle>>
+legend bottom
+@endchart

@@ -39,6 +39,16 @@ impl BarRenderer<'_> {
         }
     }
 
+    /// The values of the categories that have one, each with its category's index.
+    fn present_values(&self, series: &ChartSeries) -> impl Iterator<Item = (usize, f64)> {
+        series
+            .values
+            .iter()
+            .take(self.category_count)
+            .enumerate()
+            .filter_map(|(i, value)| Some((i, (*value)?)))
+    }
+
     /// Where a value lies on the plot, from its top.
     fn value_y(&self, value: f64) -> f64 {
         self.plot_height
@@ -50,13 +60,16 @@ impl BarRenderer<'_> {
         self.value_y(0.0).min(self.plot_height).max(0.0)
     }
 
+    /// A bar without height, of a zero value, is left out.
     fn draw_bar(ug: &UGraphic, style: &Style, color: &HColor, width: f64, height: f64) {
-        ug.with_color(style.value(PName::LineColor).as_color())
-            .with_stroke(UStroke::with_thickness(
-                style.value(PName::LineThickness).as_double(),
-            ))
-            .with_backcolor(color.clone())
-            .draw(&UShape::Rectangle(URectangle::new(width, height)));
+        if height > 0.0 {
+            ug.with_color(style.value(PName::LineColor).as_color())
+                .with_stroke(UStroke::with_thickness(
+                    style.value(PName::LineThickness).as_double(),
+                ))
+                .with_backcolor(color.clone())
+                .draw(&UShape::Rectangle(URectangle::new(width, height)));
+        }
     }
 
     pub(super) fn draw(&self, ug: &UGraphic, series: &ChartSeries, color: &HColor) {
@@ -75,12 +88,10 @@ impl BarRenderer<'_> {
         let style = self.bar_style(Some(series));
         let bar_width = category_width * Self::bar_width_ratio(&style);
         let bar_offset = (category_width - bar_width) / 2.0;
-        for (i, &value) in series.values.iter().take(self.category_count).enumerate() {
+        for (i, value) in self.present_values(series) {
             let x = i as f64 * category_width + bar_offset;
             let (y, bar_height) = self.bar_extent(value);
-            if bar_height > 0.0 {
-                Self::draw_bar(&ug.translated(x, y), &style, color, bar_width, bar_height);
-            }
+            Self::draw_bar(&ug.translated(x, y), &style, color, bar_width, bar_height);
             if series.show_labels {
                 self.draw_label(ug, value, x + bar_width / 2.0, y, bar_height);
             }
@@ -105,7 +116,7 @@ impl BarRenderer<'_> {
         } else {
             y - 5.0
         };
-        draw_value_label(ug, self.skin, value, x, label_y);
+        draw_value_label(ug, self.skin, value, &HColor::BLACK, x, label_y);
     }
 
     fn draw_horizontal(&self, ug: &UGraphic, series: &ChartSeries, color: &HColor) {
@@ -113,13 +124,14 @@ impl BarRenderer<'_> {
         let style = self.bar_style(Some(series));
         let bar_height = category_height * Self::bar_width_ratio(&style);
         let bar_offset = (category_height - bar_height) / 2.0;
-        for (i, &value) in series.values.iter().take(self.category_count).enumerate() {
+        for (i, value) in self.present_values(series) {
             let y = i as f64 * category_height + bar_offset;
             let bar_width =
                 ((value - self.axis.min) / (self.axis.max - self.axis.min) * self.plot_width).abs();
             Self::draw_bar(&ug.translated(0.0, y), &style, color, bar_width, bar_height);
             if series.show_labels {
-                let block = value_label(self.skin, value, HorizontalAlignment::Left);
+                let block =
+                    value_label(self.skin, value, &HColor::BLACK, HorizontalAlignment::Left);
                 let height = block.calculate_dimension(ug.string_bounder()).height;
                 block.draw_u(&ug.translated(bar_width + 5.0, y + bar_height / 2.0 - height / 2.0));
             }
@@ -138,7 +150,7 @@ impl BarRenderer<'_> {
         let style = self.bar_style(None);
         for category in 0..self.category_count {
             for (index, (series, color)) in bars.iter().zip(colors).enumerate() {
-                let Some(&value) = series.values.get(category) else {
+                let Some(value) = series.values.get(category).copied().flatten() else {
                     continue;
                 };
                 let x = category as f64 * category_width + group_offset + index as f64 * bar_width;
@@ -165,7 +177,7 @@ impl BarRenderer<'_> {
             let mut positive_y = zero_y;
             let mut negative_y = zero_y;
             for (series, color) in bars.iter().zip(colors) {
-                let Some(&value) = series.values.get(category) else {
+                let Some(value) = series.values.get(category).copied().flatten() else {
                     continue;
                 };
                 let x = category as f64 * category_width + bar_offset;

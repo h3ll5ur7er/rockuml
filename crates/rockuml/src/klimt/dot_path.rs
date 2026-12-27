@@ -10,6 +10,10 @@ pub(crate) struct DotPath {
 }
 
 impl DotPath {
+    pub(crate) fn of(beziers: Vec<XCubicCurve2D>) -> Self {
+        Self { beziers }
+    }
+
     #[must_use]
     pub(crate) fn add_curve(&self, curve: XCubicCurve2D) -> Self {
         let mut beziers = self.beziers.clone();

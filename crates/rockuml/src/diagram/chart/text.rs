@@ -40,8 +40,15 @@ pub(super) fn format_value(value: f64, decimals: usize) -> String {
 }
 
 /// A value's label, bold and centred over (`x`, `y`) (`drawLabel` of the bar, area and scatter renderers).
-pub(super) fn draw_value_label(ug: &UGraphic, skin: &SkinParam, value: f64, x: f64, y: f64) {
-    let block = value_label(skin, value, HorizontalAlignment::Center);
+pub(super) fn draw_value_label(
+    ug: &UGraphic,
+    skin: &SkinParam,
+    value: f64,
+    color: &HColor,
+    x: f64,
+    y: f64,
+) {
+    let block = value_label(skin, value, color, HorizontalAlignment::Center);
     let dimension = block.calculate_dimension(ug.string_bounder());
     block.draw_u(&ug.translated(x - dimension.width / 2.0, y - dimension.height - 2.0));
 }
@@ -49,13 +56,14 @@ pub(super) fn draw_value_label(ug: &UGraphic, skin: &SkinParam, value: f64, x: f
 pub(super) fn value_label(
     skin: &SkinParam,
     value: f64,
+    color: &HColor,
     alignment: HorizontalAlignment,
 ) -> SheetBlock2 {
     let font = UFont::new("SansSerif", UFontFace::BOLD, 10);
     text_block(
         skin,
         &format_value(value, 2),
-        &font_configuration(font, &HColor::BLACK),
+        &font_configuration(font, color),
         alignment,
     )
 }

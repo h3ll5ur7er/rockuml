@@ -1,0 +1,23 @@
+@startchart
+<style>
+chartDiagram {
+  line {
+    LineThickness 3.5
+  }
+  .thin {
+    LineThickness 1
+    LineColor #9467bd
+  }
+}
+</style>
+h-axis [A, B, C, D, E, F]
+v-axis 0 --> 100
+v2-axis "Rate" 0 --> 10
+line "Smooth" [10, 80, 30, 60, 95, 20] #1f77b4 interpolate
+line "Skipping" [90, 40, , 70, , 5] #ff7f0e interpolate connect
+line "Two" [20, 25] #2ca02c interpolate
+line "One" [50] interpolate
+line <<thin>> "Thin" [15, 35, 55, , 45, 65]
+line "Rate" [1, 9, 2, 8, 3, 7] #17becf y2 labels interpolate
+legend bottom
+@endchart
