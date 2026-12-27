@@ -76,8 +76,7 @@ impl<'a> CreoleParser<'a> {
             .map(|line| (manage_guillemet(line), &self.font));
         let labels = display
             .stereotype()
-            .map(Stereotype::labels)
-            .unwrap_or_default()
+            .map_or_default(Stereotype::labels)
             .into_iter()
             .map(|label| (label, stereotype_font));
         if display.is_stereotype_first() {

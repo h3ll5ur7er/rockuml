@@ -203,7 +203,14 @@ impl<'a> Tile<'a> for CommunicationExoTile<'a> {
             text_delta_x,
             ..Area::new(x2 - x1, dimension.height)
         };
+        let uid = &self
+            .arguments
+            .diagram
+            .participant(self.message.participant)
+            .uid;
+        ug.start_group(&self.message.common.group_type_message(uid, uid));
         self.component
             .draw_u(&ug.translated(x1, 0.0), &area, context);
+        ug.close_group();
     }
 }

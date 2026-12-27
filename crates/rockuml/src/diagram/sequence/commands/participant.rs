@@ -115,7 +115,7 @@ impl SingleLineCommand<SequenceDiagram> for CommandParticipant {
     fn execute_arg(
         &self,
         diagram: &mut SequenceDiagram,
-        _location: &LineLocation,
+        location: &LineLocation,
         arg: &RegexResult,
     ) -> CommandResult {
         let code = arg.get("CODE", 0).unwrap_or_default().to_owned();
@@ -133,7 +133,7 @@ impl SingleLineCommand<SequenceDiagram> for CommandParticipant {
         };
         let kind = kind.expect("the pattern only matches participant types");
         let order = participant_order(arg);
-        let participant = diagram.create_new_participant(kind, &code, display, order);
+        let participant = diagram.create_new_participant(location, kind, &code, display, order);
         decorate(diagram, participant, arg)?;
         let color = arg.get("COLOR", 0).map(color_named).transpose()?;
         if let Some(color) = color {
@@ -205,6 +205,7 @@ fn multiline(diagram: &mut SequenceDiagram, lines: &BlocLines) -> CommandResult 
     let body = lines.sub_extract(1, 1).without_empty_columns();
     let order = participant_order(&arg);
     let participant = diagram.create_new_participant(
+        body.location(),
         ParticipantType::Participant,
         &code,
         Some(body.to_display()),

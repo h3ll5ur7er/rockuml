@@ -104,8 +104,7 @@ fn sort_key(usage: &str) -> String {
         let first = only_letters
             .chars()
             .next()
-            .map(String::from)
-            .unwrap_or_default();
+            .map_or_default(String::from);
         format!("{first}{only_letters}")
     } else {
         only_letters

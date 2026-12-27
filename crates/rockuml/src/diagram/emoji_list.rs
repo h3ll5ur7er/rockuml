@@ -53,8 +53,7 @@ impl PSystemListEmoji {
             .map(|(code, emoji)| {
                 let shortcut = emoji
                     .shortcut()
-                    .map(|shortcut| format!(" \"\"<U+003C>:{shortcut}:<U+003E> \"\""))
-                    .unwrap_or_default();
+                    .map_or_default(|shortcut| format!(" \"\"<U+003C>:{shortcut}:<U+003E> \"\""));
                 GraphicStrings::create_black_on_white(&[format!(
                     "<size:13>\"\"<U+003C>:{code}:<U+003E> \"\"<:{code}:> <#0:{code}:>{shortcut}"
                 )])

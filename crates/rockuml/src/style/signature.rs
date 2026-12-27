@@ -92,8 +92,7 @@ impl StyleSignature {
         stereotype: Option<&crate::stereo::Stereotype>,
     ) -> Self {
         stereotype
-            .map(crate::stereo::Stereotype::labels_without_guillemets)
-            .unwrap_or_default()
+            .map_or_default(crate::stereo::Stereotype::labels_without_guillemets)
             .iter()
             .fold(self.clone(), |signature, label| {
                 signature.with_stereotype(label)

@@ -23,6 +23,7 @@ use crate::klimt::font::StringBounder;
 use crate::klimt::geom::ClockwiseTopRightBottomLeft;
 use crate::stereo::Stereotype;
 use crate::style::SName;
+use crate::text::LineLocation;
 use autonumber::AutoNumber;
 use model::{
     Event, EventId, GroupingLeaf, GroupingStart, GroupingType, LifeEvent, LifeEventType,
@@ -58,6 +59,7 @@ pub(crate) struct SequenceDiagram {
     current_englober: Option<usize>,
     autoactivate: bool,
     link_anchors: Vec<LinkAnchor>,
+    message_count: usize,
     /// What `hide stereotype` hid of every participant, as a set.
     hidden_portions: Vec<EntityPortion>,
 }
@@ -109,6 +111,7 @@ impl CommandFactory for SequenceDiagramFactory {
             current_englober: None,
             autoactivate: false,
             link_anchors: Vec::new(),
+            message_count: 0,
             hidden_portions: Vec::new(),
         }
     }
@@ -170,8 +173,9 @@ impl SequenceDiagram {
     }
 
     /// `getOrCreateParticipant`, with the name as display unless given.
-    pub(crate) fn get_or_create_participant(
+    pub(crate) fn get_or_create_participant<'l>(
         &mut self,
+        location: impl Into<Option<&'l LineLocation>>,
         code: &str,
         display: Option<Display>,
     ) -> ParticipantId {
@@ -179,22 +183,30 @@ impl SequenceDiagram {
             return existing;
         }
         let display = display.unwrap_or_else(|| Display::with_newlines(code));
-        self.add_participant(ParticipantType::Participant, code, display, 0)
+        self.add_participant(
+            location.into(),
+            ParticipantType::Participant,
+            code,
+            display,
+            0,
+        )
     }
 
-    pub(crate) fn create_new_participant(
+    pub(crate) fn create_new_participant<'l>(
         &mut self,
+        location: impl Into<Option<&'l LineLocation>>,
         kind: ParticipantType,
         code: &str,
         display: Option<Display>,
         order: i32,
     ) -> ParticipantId {
         let display = display.unwrap_or_else(|| Display::with_newlines(code));
-        self.add_participant(kind, code, display, order)
+        self.add_participant(location.into(), kind, code, display, order)
     }
 
     fn add_participant(
         &mut self,
+        location: Option<&LineLocation>,
         kind: ParticipantType,
         code: &str,
         display: Display,
@@ -202,6 +214,8 @@ impl SequenceDiagram {
     ) -> ParticipantId {
         let id = ParticipantId(self.participants.len());
         self.participants.push(Participant {
+            location: location.cloned(),
+            uid: format!("part{}", id.0 + 1),
             code: code.to_owned(),
             display,
             kind,
@@ -260,6 +274,9 @@ impl SequenceDiagram {
             let brother = self.last_event_index(|event| event.message_common().is_some());
             event.set_message_common(|common| common.parallel_brother = brother);
         }
+        self.message_count += 1;
+        let uid = format!("msg{}", self.message_count);
+        event.set_message_common(|common| common.set_uid(uid));
         let id = self.events.len();
         self.last_event_with_deactivate = Some(id);
         self.last_delay = None;

@@ -927,7 +927,7 @@ impl<'a> TContext<'a> {
             .apply_functions_and_variables(memory, &line.with_text(name.clone()))?
             .ok_or(TimError::Fatal)?;
         let Some(theme) = self.load_theme(&real_name, from.as_deref(), line)? else {
-            let location = from.map(|from| format!(" in {from}")).unwrap_or_default();
+            let location = from.map_or_default(|from| format!(" in {from}"));
             return fail(format!("Cannot load theme {real_name}{location}"), line);
         };
         let (body, metadata) = skip_yaml_header(theme);

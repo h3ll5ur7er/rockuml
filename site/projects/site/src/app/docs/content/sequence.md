@@ -142,6 +142,23 @@ Rachel -> Cafe : one coffee, please
 
 A colour after the declaration colours the participant. Names can hold line breaks (`"Planet\nExpress"`) and [text formatting](docs/creole). `order 10` after a declaration sorts participants by number instead of by declaration.
 
+A [style](docs/styling) can give participants a `MinimumWidth`; `HorizontalAlignment` then places the names in the wider boxes:
+
+```rockuml
+@startuml
+<style>
+participant {
+  MinimumWidth 120
+  HorizontalAlignment center
+}
+</style>
+participant R2D2
+participant C3PO
+R2D2 -> C3PO : beep boop
+C3PO -> R2D2 : how rude!
+@enduml
+```
+
 ### Boxes
 
 `box` groups participants under a heading, with an optional colour, until `end box`:
@@ -291,6 +308,35 @@ note across : the boring part is over
 @enduml
 ```
 
+A message can have several notes, also a message to self. Notes on the same side go one beside the other:
+
+```rockuml
+@startuml
+participant Sherlock
+participant Watson
+Sherlock -> Sherlock : think
+note right : the dog
+note right : did nothing
+note left : in the night
+Sherlock -> Watson : elementary!
+@enduml
+```
+
+A leading `&` puts a note on the same row as the note or message before it. A note that would cover another one of that row goes below it instead:
+
+```rockuml
+@startuml
+participant Pinky
+participant Brain
+Pinky -> Brain : what are we doing tonight?
+note over Pinky : curious
+& note over Brain : plotting
+& note over Brain : as every night
+@enduml
+```
+
+The older way to share a row, a leading `/`, still works, but PlantUML has deprecated it and draws a warning above the diagram.
+
 ## Dividers, delays and space
 
 `== text ==` divides a diagram into phases. `...` is a delay, `... 5 minutes later ...` a delay with a label. `|||` adds some space and `||45||` a given amount.
@@ -371,3 +417,16 @@ Kirito -> SAO : wait, what?
 ## Splitting a long sequence
 
 `newpage` starts a new page, with an optional title, as described in [Common commands](docs/basics#several-pages). Activations and numbering carry on across the pages.
+
+## Scripting the SVG
+
+SVG output groups what it draws, so that a page's CSS and scripts can find it:
+
+| Drawn                    | `class`                        | `id`                            |
+| ------------------------ | ------------------------------ | ------------------------------- |
+| A message                | `message`                      | `msg1`, `msg2`, ...             |
+| A participant at the top | `participant participant-head` | `part1-head`, `part2-head`, ... |
+| ... and at the bottom    | `participant participant-tail` | `part1-tail`, ...               |
+| A lifeline               | `participant-lifeline`         | `part1-lifeline`, ...           |
+
+Messages name their two ends in `data-entity-1` and `data-entity-2` (`part1`, ...). Participants and lifelines have a `data-qualified-name` with the participant's name and a `data-entity-uid`. `data-source-line` is the line each was written on, counting from 0 at `@startuml`.

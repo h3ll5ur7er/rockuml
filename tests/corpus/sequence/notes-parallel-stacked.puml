@@ -1,0 +1,26 @@
+@startuml
+participant Alice
+participant Bob
+participant Carol
+Alice -> Bob : hello
+note over Alice : first
+& note over Alice : second, below the first
+& note over Carol : beside the first
+& note over Alice
+third,
+two lines
+end note
+Bob -> Carol : next
+note left of Bob : left
+& note right of Bob : right
+& note left of Bob : left again
+& note right of Bob : right again
+note over Alice : a note wider than the gap
+& note over Bob : to the next participant
+note over Alice, Bob : over two
+& note over Alice, Bob : over the same two
+& note over Bob, Carol : over the others
+Alice -> Bob : done
+& note over Carol : level with the arrow
+& note over Carol : under it
+@enduml

@@ -841,8 +841,7 @@ fn decoded_title(tooltip: &str) -> String {
         u32::from_str_radix(&captures[1], 16)
             .ok()
             .and_then(|code| char::from_u32(code & 0xFFFF))
-            .map(String::from)
-            .unwrap_or_default()
+            .map_or_default(String::from)
     });
     decoded.replace("\\n", "\n")
 }

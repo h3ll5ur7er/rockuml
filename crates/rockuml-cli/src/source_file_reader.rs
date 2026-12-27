@@ -404,8 +404,7 @@ fn is_fresh(file: &Path, diagram: &dyn Diagram, format: FileFormat) -> bool {
 
 pub(crate) fn file_name(file: &Path) -> String {
     file.file_name()
-        .map(|name| name.to_string_lossy().into_owned())
-        .unwrap_or_default()
+        .map_or_default(|name| name.to_string_lossy().into_owned())
 }
 
 #[cfg(test)]

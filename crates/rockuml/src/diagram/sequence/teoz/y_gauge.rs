@@ -1,4 +1,10 @@
+use std::rc::Rc;
+
+use crate::diagram::sequence::model::{NotePosition, ParticipantId};
 use crate::real::Real;
+
+/// The side of a participant a note takes: another note there would be drawn over it.
+pub(super) type NoteFootprint = (ParticipantId, NotePosition);
 
 /// Where a tile sits vertically: its top and bottom, and for messages the arrow's line and the point the
 /// tile was chained from, so that parallel messages can share the arrow line (PlantUML's `YGauge`).
@@ -11,6 +17,8 @@ pub(super) struct YGauge {
     pub max: Real,
     pub contact: Option<Real>,
     pub origin: Option<Real>,
+    /// What the notes sharing the arrow line take; only notes set and read it.
+    note_anchors_in_run: Option<Rc<[NoteFootprint]>>,
 }
 
 impl YGauge {
@@ -20,7 +28,30 @@ impl YGauge {
             max,
             contact: None,
             origin: None,
+            note_anchors_in_run: None,
         }
+    }
+
+    /// The gauge of a tile wrapped with a note: its top and arrow line stay, its bottom may go down.
+    pub(super) fn wrapping(inner: &YGauge, height: f64) -> Self {
+        Self {
+            min: inner.min.clone(),
+            max: inner.min.add_at_least(height),
+            contact: inner.contact.clone(),
+            origin: inner.origin.clone(),
+            note_anchors_in_run: None,
+        }
+    }
+
+    pub(super) fn with_note_anchors_in_run(self, footprints: &[NoteFootprint]) -> Self {
+        Self {
+            note_anchors_in_run: Some(footprints.into()),
+            ..self
+        }
+    }
+
+    pub(super) fn note_anchors_in_run(&self) -> &[NoteFootprint] {
+        self.note_anchors_in_run.as_deref().unwrap_or_default()
     }
 
     pub(super) fn create(min: &Real, height: f64) -> Self {
@@ -40,6 +71,7 @@ impl YGauge {
             max: contact.add_at_least(height - contact_relative),
             contact: Some(contact),
             origin: Some(origin),
+            note_anchors_in_run: None,
         }
     }
 
@@ -56,6 +88,7 @@ impl YGauge {
             max,
             contact: Some(contact.clone()),
             origin: Some(origin.clone()),
+            note_anchors_in_run: None,
         }
     }
 
@@ -67,6 +100,7 @@ impl YGauge {
             min,
             contact: current.contact.clone(),
             origin: current.origin.clone(),
+            note_anchors_in_run: None,
         }
     }
 }

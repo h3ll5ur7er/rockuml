@@ -151,7 +151,7 @@ pub(super) fn build_one<'a>(
 ) -> Result<Box<dyn Tile<'a> + 'a>, NotYetPorted> {
     let diagram = arguments.diagram;
     Ok(match diagram.event(event) {
-        Event::Message(message) => message_tile(arguments, event, message, current_y)?,
+        Event::Message(message) => message_tile(arguments, event, message, current_y),
         Event::MessageExo(exo) => exo_tile(arguments, event, exo, current_y),
         Event::Note(note) => Box::new(NoteTile::new(arguments.clone(), event, note, current_y)),
         Event::Notes(notes) => Box::new(NotesTile::new(arguments.clone(), event, notes, current_y)),
@@ -230,7 +230,7 @@ fn message_tile<'a>(
     event: EventId,
     message: &'a Message,
     current_y: &YGauge,
-) -> Result<Box<dyn Tile<'a> + 'a>, NotYetPorted> {
+) -> Box<dyn Tile<'a> + 'a> {
     if message.is_self_message() {
         return self_message_tile(arguments, event, message, current_y);
     }
@@ -266,42 +266,35 @@ fn message_tile<'a>(
             _ => note_level_tile(arguments, result, note),
         };
     }
-    Ok(result)
+    result
 }
 
-/// A message to self with its notes. Only the first note can go beside it: PlantUML fails on a later one.
+/// A message to self, wrapped by a tile per note on it: notes on the same side go one beside the other.
 fn self_message_tile<'a>(
     arguments: &Rc<TileArguments<'a>>,
     event: EventId,
     message: &'a Message,
     current_y: &YGauge,
-) -> Result<Box<dyn Tile<'a> + 'a>, NotYetPorted> {
-    let tile = CommunicationTileSelf::new(arguments.clone(), event, message, current_y);
-    let notes = message.common.notes.as_slice();
-    let beside = notes
-        .first()
-        .and_then(|first| side(first.position).map(|side| (first, side)));
-    let (mut result, notes_above_or_below): (Box<dyn Tile<'a> + 'a>, _) = match beside {
-        Some((first, side)) => (
-            Box::new(CommunicationTileSelfNote::new(
+) -> Box<dyn Tile<'a> + 'a> {
+    let mut result: Box<dyn Tile<'a> + 'a> = Box::new(CommunicationTileSelf::new(
+        arguments.clone(),
+        event,
+        message,
+        current_y,
+    ));
+    for note in &message.common.notes {
+        result = match side(note.position) {
+            Some(side) => Box::new(CommunicationTileSelfNote::new(
                 arguments.clone(),
-                tile,
-                first,
+                result,
+                message.participant1,
+                note,
                 side,
             )),
-            &notes[1..],
-        ),
-        None => (Box::new(tile), notes),
-    };
-    for note in notes_above_or_below {
-        if side(note.position).is_some() {
-            return Err(NotYetPorted(
-                "a note beside a message to self after another note",
-            ));
-        }
-        result = note_level_tile(arguments, result, note);
+            None => note_level_tile(arguments, result, note),
+        };
     }
-    Ok(result)
+    result
 }
 
 fn side(position: NotePosition) -> Option<Side> {

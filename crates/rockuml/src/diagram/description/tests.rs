@@ -238,7 +238,7 @@ fn dump_model(diagram: &DescriptionDiagram) -> String {
                 ""
             },
             link.get_length(),
-            quoted(Some(&link.get_label().map(lines).unwrap_or_default())),
+            quoted(Some(&link.get_label().map_or_default(lines))),
             quoted(link.get_quantifier1()),
             quoted(link.get_quantifier2()),
             screaming(link.get_link_arrow()),

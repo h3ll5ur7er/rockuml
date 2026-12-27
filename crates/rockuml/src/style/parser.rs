@@ -160,7 +160,7 @@ impl RawStyleParser {
         }
         if let Some(variable) = head.strip_prefix("--") {
             let value = self.read_value();
-            let value = self.resolve_variables(value);
+            let value = self.resolve_variables(&value);
             self.variables.insert(variable.to_owned(), value);
             return Ok(());
         }
@@ -227,7 +227,7 @@ impl RawStyleParser {
         let Some(property) = PName::retrieve(name) else {
             return Ok(());
         };
-        let value = self.resolve_variables(value);
+        let value = self.resolve_variables(&value);
         self.check_numeric_value(property, &value)?;
         if let Some(rule) = self.stack.last_mut() {
             rule.put_property(property, value);
@@ -380,11 +380,11 @@ impl RawStyleParser {
     }
 
     /// Replaces each `var(--name)` whose variable is known.
-    fn resolve_variables(&self, value: String) -> String {
+    fn resolve_variables(&self, value: &str) -> String {
         static VAR_REF: LazyLock<Regex> =
             LazyLock::new(|| Regex::new(r"var\(\s*-*([A-Za-z_][-A-Za-z0-9_]*)\s*\)").unwrap());
         VAR_REF
-            .replace_all(&value, |captures: &regex::Captures| {
+            .replace_all(value, |captures: &regex::Captures| {
                 self.variables
                     .get(&captures[1])
                     .cloned()

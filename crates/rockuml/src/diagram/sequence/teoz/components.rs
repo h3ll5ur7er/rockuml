@@ -81,6 +81,7 @@ pub(super) fn participant_component(
         ParticipantType::Participant | ParticipantType::Collections => {
             Box::new(ComponentRoseParticipant::new(
                 TextualPart::new(text_block, style.padding()),
+                style.horizontal_alignment().unwrap_or_default(),
                 fashion,
                 style.value(PName::MinimumWidth).as_double(),
                 model.kind == ParticipantType::Collections,
@@ -409,8 +410,7 @@ pub(super) fn grouping_else(
     let label = leaf
         .comment
         .as_ref()
-        .map(|comment| format!("[{comment}]"))
-        .unwrap_or_default();
+        .map_or_default(|comment| format!("[{comment}]"));
     let text = TextualPart::new(
         component_text(
             &Display::with_newlines(&label),

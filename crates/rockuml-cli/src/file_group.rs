@@ -114,13 +114,12 @@ static DIAGRAM_FILES: LazyLock<Regex> = LazyLock::new(|| Regex::new(DIAGRAM_FILE
 
 fn entries(directory: &Path) -> Vec<PathBuf> {
     fs::read_dir(directory)
-        .map(|entries| {
+        .map_or_default(|entries| {
             entries
                 .filter_map(Result::ok)
                 .map(|entry| entry.path())
                 .collect()
         })
-        .unwrap_or_default()
 }
 
 /// A wildcard pattern as the regular expression PlantUML matches paths written with `/` against: `?` is

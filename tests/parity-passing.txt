@@ -697,6 +697,7 @@ debug sequence/delays.puml
 debug sequence/destroy-activation.puml
 debug sequence/dividers.puml
 debug sequence/exo-arrows.puml
+debug sequence/group-margins.puml
 debug sequence/group-unclosed.puml
 debug sequence/groups-and-notes.puml
 debug sequence/groups-colors.puml
@@ -725,13 +726,16 @@ debug sequence/note-on-group.puml
 debug sequence/notes-across.puml
 debug sequence/notes-aligned.puml
 debug sequence/notes-creole.puml
+debug sequence/notes-merge-deprecated.puml
 debug sequence/notes-on-messages.puml
 debug sequence/notes-over.puml
+debug sequence/notes-parallel-stacked.puml
 debug sequence/notes-shapes.puml
 debug sequence/notes-sides.puml
 debug sequence/notes-styled.puml
 debug sequence/participant-colors.puml
 debug sequence/participant-display.puml
+debug sequence/participant-minimum-width.puml
 debug sequence/participant-multiline.puml
 debug sequence/participant-quoted.puml
 debug sequence/participant-shapes-stack.puml
@@ -744,6 +748,7 @@ debug sequence/return-without-activation.puml
 debug sequence/return.puml
 debug sequence/reverse-arrows.puml
 debug sequence/secondary-group.puml
+debug sequence/self-message-notes-beside.puml
 debug sequence/self-message-several-notes.puml
 debug sequence/self-messages.puml
 debug sequence/shadowing.puml
@@ -758,6 +763,7 @@ debug sequence/stereotypes.puml
 debug sequence/strictuml.puml
 debug sequence/style-block.puml
 debug sequence/style-stereotype.puml
+debug sequence/svg-groups.puml
 debug sequence/teoz-delays-dividers.puml
 debug sequence/teoz-notes-actor-awesome.puml
 debug sequence/teoz-notes-actor-hollow.puml
@@ -1589,6 +1595,7 @@ dsvg sequence/delays.puml
 dsvg sequence/destroy-activation.puml
 dsvg sequence/dividers.puml
 dsvg sequence/exo-arrows.puml
+dsvg sequence/group-margins.puml
 dsvg sequence/group-unclosed.puml
 dsvg sequence/groups-and-notes.puml
 dsvg sequence/groups-colors.puml
@@ -1616,13 +1623,16 @@ dsvg sequence/newpage.puml
 dsvg sequence/note-on-group.puml
 dsvg sequence/notes-across.puml
 dsvg sequence/notes-creole.puml
+dsvg sequence/notes-merge-deprecated.puml
 dsvg sequence/notes-on-messages.puml
 dsvg sequence/notes-over.puml
+dsvg sequence/notes-parallel-stacked.puml
 dsvg sequence/notes-shapes.puml
 dsvg sequence/notes-sides.puml
 dsvg sequence/notes-styled.puml
 dsvg sequence/participant-colors.puml
 dsvg sequence/participant-display.puml
+dsvg sequence/participant-minimum-width.puml
 dsvg sequence/participant-multiline.puml
 dsvg sequence/participant-quoted.puml
 dsvg sequence/participant-shapes-stack.puml
@@ -1635,6 +1645,7 @@ dsvg sequence/return-without-activation.puml
 dsvg sequence/return.puml
 dsvg sequence/reverse-arrows.puml
 dsvg sequence/secondary-group.puml
+dsvg sequence/self-message-notes-beside.puml
 dsvg sequence/self-message-several-notes.puml
 dsvg sequence/self-messages.puml
 dsvg sequence/shadowing.puml
@@ -1649,6 +1660,7 @@ dsvg sequence/stereotypes.puml
 dsvg sequence/strictuml.puml
 dsvg sequence/style-block.puml
 dsvg sequence/style-stereotype.puml
+dsvg sequence/svg-groups.puml
 dsvg sequence/teoz-delays-dividers.puml
 dsvg sequence/teoz-notes-actor-awesome.puml
 dsvg sequence/teoz-notes-actor-hollow.puml
@@ -2484,6 +2496,7 @@ png sequence/delays.puml
 png sequence/destroy-activation.puml
 png sequence/dividers.puml
 png sequence/exo-arrows.puml
+png sequence/group-margins.puml
 png sequence/group-unclosed.puml
 png sequence/groups-and-notes.puml
 png sequence/groups-colors.puml
@@ -2511,13 +2524,16 @@ png sequence/newpage.puml
 png sequence/note-on-group.puml
 png sequence/notes-across.puml
 png sequence/notes-creole.puml
+png sequence/notes-merge-deprecated.puml
 png sequence/notes-on-messages.puml
 png sequence/notes-over.puml
+png sequence/notes-parallel-stacked.puml
 png sequence/notes-shapes.puml
 png sequence/notes-sides.puml
 png sequence/notes-styled.puml
 png sequence/participant-colors.puml
 png sequence/participant-display.puml
+png sequence/participant-minimum-width.puml
 png sequence/participant-multiline.puml
 png sequence/participant-quoted.puml
 png sequence/participant-shapes-stack.puml
@@ -2530,6 +2546,7 @@ png sequence/return-without-activation.puml
 png sequence/return.puml
 png sequence/reverse-arrows.puml
 png sequence/secondary-group.puml
+png sequence/self-message-notes-beside.puml
 png sequence/self-message-several-notes.puml
 png sequence/self-messages.puml
 png sequence/shadowing.puml
@@ -2544,6 +2561,7 @@ png sequence/stereotypes.puml
 png sequence/strictuml.puml
 png sequence/style-block.puml
 png sequence/style-stereotype.puml
+png sequence/svg-groups.puml
 png sequence/teoz-delays-dividers.puml
 png sequence/teoz-notes-actor-awesome.puml
 png sequence/teoz-notes-actor-hollow.puml
@@ -3386,6 +3404,7 @@ preproc sequence/delays.puml
 preproc sequence/destroy-activation.puml
 preproc sequence/dividers.puml
 preproc sequence/exo-arrows.puml
+preproc sequence/group-margins.puml
 preproc sequence/group-unclosed.puml
 preproc sequence/groups-and-notes.puml
 preproc sequence/groups-colors.puml
@@ -3414,13 +3433,16 @@ preproc sequence/note-on-group.puml
 preproc sequence/notes-across.puml
 preproc sequence/notes-aligned.puml
 preproc sequence/notes-creole.puml
+preproc sequence/notes-merge-deprecated.puml
 preproc sequence/notes-on-messages.puml
 preproc sequence/notes-over.puml
+preproc sequence/notes-parallel-stacked.puml
 preproc sequence/notes-shapes.puml
 preproc sequence/notes-sides.puml
 preproc sequence/notes-styled.puml
 preproc sequence/participant-colors.puml
 preproc sequence/participant-display.puml
+preproc sequence/participant-minimum-width.puml
 preproc sequence/participant-multiline.puml
 preproc sequence/participant-quoted.puml
 preproc sequence/participant-shapes-stack.puml
@@ -3433,6 +3455,7 @@ preproc sequence/return-without-activation.puml
 preproc sequence/return.puml
 preproc sequence/reverse-arrows.puml
 preproc sequence/secondary-group.puml
+preproc sequence/self-message-notes-beside.puml
 preproc sequence/self-message-several-notes.puml
 preproc sequence/self-messages.puml
 preproc sequence/shadowing.puml
@@ -3447,6 +3470,7 @@ preproc sequence/stereotypes.puml
 preproc sequence/strictuml.puml
 preproc sequence/style-block.puml
 preproc sequence/style-stereotype.puml
+preproc sequence/svg-groups.puml
 preproc sequence/teoz-delays-dividers.puml
 preproc sequence/teoz-notes-actor-awesome.puml
 preproc sequence/teoz-notes-actor-hollow.puml
@@ -4189,6 +4213,7 @@ svg sequence/delays.puml
 svg sequence/destroy-activation.puml
 svg sequence/dividers.puml
 svg sequence/exo-arrows.puml
+svg sequence/group-margins.puml
 svg sequence/group-unclosed.puml
 svg sequence/groups-and-notes.puml
 svg sequence/groups-colors.puml
@@ -4216,13 +4241,16 @@ svg sequence/newpage.puml
 svg sequence/note-on-group.puml
 svg sequence/notes-across.puml
 svg sequence/notes-creole.puml
+svg sequence/notes-merge-deprecated.puml
 svg sequence/notes-on-messages.puml
 svg sequence/notes-over.puml
+svg sequence/notes-parallel-stacked.puml
 svg sequence/notes-shapes.puml
 svg sequence/notes-sides.puml
 svg sequence/notes-styled.puml
 svg sequence/participant-colors.puml
 svg sequence/participant-display.puml
+svg sequence/participant-minimum-width.puml
 svg sequence/participant-multiline.puml
 svg sequence/participant-quoted.puml
 svg sequence/participant-shapes-stack.puml
@@ -4235,6 +4263,7 @@ svg sequence/return-without-activation.puml
 svg sequence/return.puml
 svg sequence/reverse-arrows.puml
 svg sequence/secondary-group.puml
+svg sequence/self-message-notes-beside.puml
 svg sequence/self-message-several-notes.puml
 svg sequence/self-messages.puml
 svg sequence/shadowing.puml
@@ -4248,6 +4277,7 @@ svg sequence/spacing.puml
 svg sequence/strictuml.puml
 svg sequence/style-block.puml
 svg sequence/style-stereotype.puml
+svg sequence/svg-groups.puml
 svg sequence/teoz-delays-dividers.puml
 svg sequence/teoz-notes-actor-awesome.puml
 svg sequence/teoz-notes-actor-hollow.puml
@@ -5090,6 +5120,7 @@ url sequence/delays.puml
 url sequence/destroy-activation.puml
 url sequence/dividers.puml
 url sequence/exo-arrows.puml
+url sequence/group-margins.puml
 url sequence/group-unclosed.puml
 url sequence/groups-and-notes.puml
 url sequence/groups-colors.puml
@@ -5118,13 +5149,16 @@ url sequence/note-on-group.puml
 url sequence/notes-across.puml
 url sequence/notes-aligned.puml
 url sequence/notes-creole.puml
+url sequence/notes-merge-deprecated.puml
 url sequence/notes-on-messages.puml
 url sequence/notes-over.puml
+url sequence/notes-parallel-stacked.puml
 url sequence/notes-shapes.puml
 url sequence/notes-sides.puml
 url sequence/notes-styled.puml
 url sequence/participant-colors.puml
 url sequence/participant-display.puml
+url sequence/participant-minimum-width.puml
 url sequence/participant-multiline.puml
 url sequence/participant-quoted.puml
 url sequence/participant-shapes-stack.puml
@@ -5137,6 +5171,7 @@ url sequence/return-without-activation.puml
 url sequence/return.puml
 url sequence/reverse-arrows.puml
 url sequence/secondary-group.puml
+url sequence/self-message-notes-beside.puml
 url sequence/self-message-several-notes.puml
 url sequence/self-messages.puml
 url sequence/shadowing.puml
@@ -5151,6 +5186,7 @@ url sequence/stereotypes.puml
 url sequence/strictuml.puml
 url sequence/style-block.puml
 url sequence/style-stereotype.puml
+url sequence/svg-groups.puml
 url sequence/teoz-delays-dividers.puml
 url sequence/teoz-notes-actor-awesome.puml
 url sequence/teoz-notes-actor-hollow.puml

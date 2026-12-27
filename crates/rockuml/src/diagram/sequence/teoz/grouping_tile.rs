@@ -334,14 +334,14 @@ impl<'a> GroupingTile<'a> {
         let Some(next) = living_spaces.next(rightmost.participant) else {
             return;
         };
-        let next_pos_a = next.pos_a();
+        let next_pos_c = next.pos_c(self.string_bounder());
         let frame_margin = MARGINX + EXTERNAL_MARGINX2;
-        next_pos_a.ensure_bigger_than(
+        next_pos_c.ensure_bigger_than(
             &rightmost
                 .pos_c(self.string_bounder())
                 .add_fixed(frame_margin),
         );
-        self.ensure_clears_frame_of(&next_pos_a, frame_margin);
+        self.ensure_clears_frame_of(&next_pos_c, frame_margin);
     }
 
     /// Keeps the participant right before the group's out of its frame.
@@ -384,28 +384,28 @@ impl<'a> GroupingTile<'a> {
         }
     }
 
-    /// Pushes `next_pos_a` past every right edge this frame is built on. Only positions that never cache
+    /// Pushes `next_pos_c` past every right edge this frame is built on. Only positions that never cache
     /// their value can be pushed against: a max read too early would keep a stale value.
-    fn ensure_clears_frame_of(&self, next_pos_a: &Real, margin: f64) {
-        self.ensure_clears_title_of(next_pos_a, margin);
+    fn ensure_clears_frame_of(&self, next_pos_c: &Real, margin: f64) {
+        self.ensure_clears_title_of(next_pos_c, margin);
         for tile in &self.tiles {
             if let Some(nested) = tile.as_grouping() {
                 let notes = nested.notes_width(Side::Right);
                 nested.ensure_clears_frame_of(
-                    next_pos_a,
+                    next_pos_c,
                     margin + MARGINX + EXTERNAL_MARGINX2 + notes,
                 );
                 continue;
             }
             for max_x in tile.stable_max_x() {
-                next_pos_a.ensure_bigger_than(&max_x.add_fixed(margin));
+                next_pos_c.ensure_bigger_than(&max_x.add_fixed(margin));
             }
         }
     }
 
     /// A title wider than the group's content stretches the frame; its left edge is found again from the
     /// leftmost participant, less what notes there reach further left.
-    fn ensure_clears_title_of(&self, next_pos_a: &Real, margin: f64) {
+    fn ensure_clears_title_of(&self, next_pos_c: &Real, margin: f64) {
         let touched = touched_participants(&self.arguments, &self.tiles);
         let Some(leftmost) = self
             .arguments
@@ -424,7 +424,7 @@ impl<'a> GroupingTile<'a> {
             .map(NoteTile::left_overhang)
             .fold(0.0, f64::max);
         let width = self.preferred_dimension_if_empty().width;
-        next_pos_a.ensure_bigger_than(
+        next_pos_c.ensure_bigger_than(
             &leftmost
                 .pos_c(self.string_bounder())
                 .add_fixed(width + 16.0 - MARGINX - MARGINX - overhang + margin),

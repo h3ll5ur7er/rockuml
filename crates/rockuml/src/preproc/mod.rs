@@ -232,11 +232,10 @@ impl Definitions for EarlierDefinitions<'_> {
                     .first()
                     .is_some_and(|first| first.text().eq_ignore_ascii_case(&signature))
             })
-            .map(|block| {
+            .map_or_default(|block| {
                 let inner = &block.lines[1..block.lines.len().saturating_sub(1).max(1)];
                 inner.iter().map(|line| line.text().to_owned()).collect()
             })
-            .unwrap_or_default()
     }
 }
 

@@ -69,8 +69,7 @@ impl<D: TitledDiagram> Command<D> for SkinParamBlock {
         let mut context: Vec<String> = START
             .captures(first.text())
             .and_then(|captures| captures.get(1))
-            .map(|group| vec![group.as_str().to_owned()])
-            .unwrap_or_default();
+            .map_or_default(|group| vec![group.as_str().to_owned()]);
         diagram.titled().set_skin_param_used(true);
         let body = lines.sub_extract(1, 1).trimmed();
         for line in body.iter().filter(|line| !line.text().is_empty()) {

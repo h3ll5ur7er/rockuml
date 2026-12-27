@@ -60,8 +60,7 @@ fn compress_source(source: &str) -> String {
         inside
     } else {
         source_body(&all)
-            .map(|body| clean(&body))
-            .unwrap_or_default()
+            .map_or_default(|body| clean(&body))
     }
 }
 

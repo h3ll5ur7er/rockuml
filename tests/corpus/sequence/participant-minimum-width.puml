@@ -1,0 +1,30 @@
+@startuml
+<style>
+sequenceDiagram {
+  participant {
+    MinimumWidth 140
+    HorizontalAlignment center
+  }
+  collections {
+    MinimumWidth 120
+    HorizontalAlignment right
+  }
+  .left {
+    HorizontalAlignment left
+  }
+  .right {
+    HorizontalAlignment right
+    Padding 12
+  }
+}
+</style>
+participant Alice
+participant Bob <<left>>
+participant "Carol\nof two lines" as Carol <<right>>
+collections Many
+participant "Someone whose name is wider than the minimum" as Wide
+Alice -> Bob : hello
+Bob -> Carol : hello
+Carol -> Many : hello
+Many -> Wide : hello
+@enduml

@@ -16,6 +16,7 @@ use crate::diagram::sequence::model::{Note, NotePosition, NoteStyle, Participant
 use crate::pattern::{RegexResult, RegexTree, plantuml_regex};
 use crate::stereo::{self, Stereotype};
 use crate::text::LineLocation;
+use crate::warning::Warning;
 
 /// Where a kind of note goes.
 #[derive(Clone, Copy)]
@@ -159,12 +160,12 @@ impl SingleLineCommand<SequenceDiagram> for SingleLineNote {
     fn execute_arg(
         &self,
         diagram: &mut SequenceDiagram,
-        _location: &LineLocation,
+        location: &LineLocation,
         arg: &RegexResult,
     ) -> CommandResult {
         let display = Display::with_newlines(arg.get("NOTE", 0).unwrap_or_default());
         let display = diagram.manage_variable(&display);
-        execute(self.kind, diagram, arg, &display)
+        execute(self.kind, diagram, Some(location), arg, &display)
     }
 }
 
@@ -234,7 +235,7 @@ fn multi(kind: Kind, diagram: &mut SequenceDiagram, lines: &BlocLines) -> Comman
         .expect("the start pattern matched");
     let body = lines.sub_extract(1, 1).without_empty_columns();
     let display = diagram.manage_variable(&body.to_display());
-    execute(kind, diagram, &arg, &display)
+    execute(kind, diagram, body.location(), &arg, &display)
 }
 
 fn stereotype(arg: &RegexResult) -> Option<Stereotype> {
@@ -244,6 +245,7 @@ fn stereotype(arg: &RegexResult) -> Option<Stereotype> {
 fn execute(
     kind: Kind,
     diagram: &mut SequenceDiagram,
+    location: Option<&LineLocation>,
     arg: &RegexResult,
     display: &Display,
 ) -> CommandResult {
@@ -263,21 +265,21 @@ fn execute(
     match kind {
         Kind::OnParticipant => {
             let code = unquoted(arg.get("PARTICIPANT", 0).unwrap_or_default()).to_owned();
-            let participant = diagram.get_or_create_participant(&code, None);
+            let participant = diagram.get_or_create_participant(location, &code, None);
             let position = NotePosition::named(arg.get("POSITION", 0).unwrap_or_default())
                 .expect("the pattern only matches positions");
-            add(
-                diagram,
-                arg,
-                note(Some(participant), None, position, super::colors(arg)?),
-            );
+            let note = note(Some(participant), None, position, super::colors(arg)?);
+            if !note.display.lines().is_empty() && is_merged(arg) {
+                diagram.titled.add_warning(Warning::new([MERGE_WARNING]));
+            }
+            add(diagram, arg, note);
         }
         Kind::OverSeveral => {
             let participants: Vec<ParticipantId> = ["P1", "P2"]
                 .iter()
                 .map(|name| {
                     let code = unquoted(arg.get(name, 0).unwrap_or_default()).to_owned();
-                    diagram.get_or_create_participant(&code, None)
+                    diagram.get_or_create_participant(location, &code, None)
                 })
                 .collect();
             add(
@@ -315,17 +317,28 @@ fn execute(
                 parallel: false,
                 ..note(None, None, position, colors)
             };
-            if let Some(event) = diagram.last_event_with_note() {
-                event.add_note(note);
+            if let Some(event) = diagram.last_event_with_note()
+                && let Some(warning) = event.add_note(note)
+            {
+                diagram.titled.add_warning(warning);
             }
         }
     }
     Ok(())
 }
 
+/// Only `note left of`, `right of` and `over` one participant warn, as in PlantUML.
+const MERGE_WARNING: &str = "The leading '/' note-merge syntax is deprecated; use '&' to place notes on the same row \
+                             instead.";
+
+/// A leading `/` merges the note with the one before.
+fn is_merged(arg: &RegexResult) -> bool {
+    arg.get("VMERGE", 0).is_some()
+}
+
 /// Empty notes are dropped.
 fn add(diagram: &mut SequenceDiagram, arg: &RegexResult, note: Note) {
     if !note.display.lines().is_empty() {
-        diagram.add_note(note, arg.get("VMERGE", 0).is_some());
+        diagram.add_note(note, is_merged(arg));
     }
 }

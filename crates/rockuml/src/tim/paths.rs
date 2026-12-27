@@ -46,7 +46,7 @@ impl InputFile {
     pub(super) fn parent_folder(&self) -> Folder {
         match self {
             InputFile::Local(path) => {
-                Folder::Regular(path.parent().map(Path::to_path_buf).unwrap_or_default())
+                Folder::Regular(path.parent().map_or_default(Path::to_path_buf))
             }
             InputFile::Stdlib { library, path } => Folder::Stdlib {
                 library: library.clone(),

@@ -4,9 +4,7 @@ use super::Rect_t;
 
 /// `InitRect`.
 pub(crate) fn InitRect(r: &mut Rect_t) {
-    for i in 0..2 * 2 {
-        r.boundary[i] = 0;
-    }
+    r.boundary = [0; 4];
 }
 
 /// `NullRect`: an inverted rectangle that [`CombineRect`] ignores.
