@@ -1,0 +1,26 @@
+@startuml
+skinparam backgroundColor #EEF
+scale 10 as 40 pixels
+time axis unit "ms"
+analog "Voltage" between 0 and 5 as V
+digital "Level" as L
+V ticks num on multiple 1
+L is 40 pixels height
+
+@-20
+V is 1
+L is 1
+@15
+V is 4
+L is 3
+@25 as :low
+V is 2
+@4000 as :high
+V is 5
+L is 0
+@4035
+V is 0
+
+break :low+5 to :high
+break 4012 to 4030
+@enduml

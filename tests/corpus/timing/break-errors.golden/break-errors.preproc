@@ -1,0 +1,9 @@
+@startuml
+concise "A" as A
+@0
+A is one
+@100
+A is two
+break 20 to 80
+break 60 to 90
+@enduml

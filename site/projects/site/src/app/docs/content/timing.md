@@ -38,7 +38,8 @@ Each line of the diagram is a player, declared with its kind, its name and an op
 | `rectangle` | states as labelled rectangles |
 | `clock` | a regular clock signal |
 | `binary` | a signal that is `high` or `low` |
-| `analog` | a value, drawn as a line between two bounds |
+| `analog` | a number, drawn as a line from value to value |
+| `digital` | a number that holds until the next one, drawn as steps |
 
 ```rockuml
 @startuml
@@ -116,9 +117,9 @@ HD is low
 @enduml
 ```
 
-## Clocks, binary and analog signals
+## Clocks, binary, analog and digital signals
 
-A `clock` needs a period, and can also have a `pulse` width and an `offset`. A `binary` player is `high` or `low`. An `analog` player takes numbers between its bounds; `ticks num on multiple` adds a scale and `is 150 pixels height` sets its height.
+A `clock` needs a period, and can also have a `pulse` width and an `offset`. A `binary` player is `high` or `low`. An `analog` player takes numbers and joins them with straight lines; `between 0 and 100`, before or after the alias, sets its bounds. `ticks num on multiple` adds a scale and `is 150 pixels height` sets the height.
 
 ```rockuml
 @startuml
@@ -144,6 +145,35 @@ Speed is 0
 FC is low
 @enduml
 ```
+
+A `digital` player is declared the same way, but does not interpolate: it keeps each value until the next one, like a sampled sensor or a counter.
+
+```rockuml
+@startuml
+analog "Warp core (real)" as Core between 0 and 9
+digital "Warp core (display)" as Panel between 0 and 9
+Core ticks num on multiple 3
+Panel ticks num on multiple 3
+
+@0
+Core is 0
+Panel is 0
+
+@50
+Core is 3
+Panel is 3
+
+@100
+Core is 9
+Panel is 9
+
+@200
+Core is 6
+Panel is 6
+@enduml
+```
+
+A `<style>` block can address each kind of signal by its name, such as `timingDiagram { digital { LineColor Navy } }`.
 
 ## States
 
@@ -225,6 +255,8 @@ note bottom of M : poof
 - `mode compact` puts each player's name on the same row as its states; `compact` in front of one player does it for that player only.
 - `hide time-axis` removes the axis at the bottom.
 - `manual time-axis` labels only the times you name.
+- `time-axis unit "ms"` writes a unit at the end of the axis.
+- `break 200 to 850` cuts a stretch out of the axis.
 
 ```rockuml
 @startuml
@@ -242,5 +274,37 @@ C is Brewing
 @200
 M is Human
 C is Full
+@enduml
+```
+
+### Breaks in the time axis
+
+When nothing happens for a long time, `break` squeezes that stretch into a narrow gap with zigzag edges. The times can be written like any other, so dates and `:anchors` work too. A diagram can have several breaks, as long as they don't overlap.
+
+```rockuml
+@startuml
+time-axis unit "min"
+concise "Frodo" as Frodo
+binary "Ring worn" as Ring
+
+@0
+Frodo is "At the party"
+Ring is low
+
+@20
+Frodo is Vanished
+Ring is high
+
+@30
+Frodo is Packing
+Ring is low
+
+@900
+Frodo is Walking
+
+@930
+Frodo is "Still walking"
+
+break 50 to 880
 @enduml
 ```

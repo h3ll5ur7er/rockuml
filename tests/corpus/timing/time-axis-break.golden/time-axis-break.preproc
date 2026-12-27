@@ -1,0 +1,29 @@
+@startuml
+robust "Web Browser" as WB
+concise "Web User" as WU #LightYellow
+clock "Clock" as clk with period 50
+binary "Enable" as EN
+
+@0
+WU is Idle
+WB is Idle
+EN is low
+
+@100
+WU is Waiting
+WB is Processing
+EN is high
+WU -> WB@150 : request
+
+@900
+WB is Rendering
+EN is low
+
+@1000
+WB is Idle
+WU is Reading
+
+break 200 to 850
+break 950 to 980
+WB@100 <-> @900 : {long wait}
+@enduml

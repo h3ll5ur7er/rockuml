@@ -1,0 +1,50 @@
+@startuml
+<style>
+timingDiagram {
+  digital {
+    LineColor Navy
+    LineThickness 2
+    FontColor Maroon
+    FontSize 16
+  }
+  .fast {
+    LineColor Red
+  }
+  timeline {
+    LineColor Green
+    FontColor Purple
+    LineThickness 2
+  }
+  timegrid {
+    LineColor Orange
+  }
+}
+</style>
+time-axis unit "ns"
+concise "Bus" as B
+digital "DAC" between 0 and 3 as D
+digital "Fast DAC" <<fast>> as F
+D ticks num on multiple 1
+
+@0
+D is 0
+F is 1
+B is Idle
+@10
+D is 1
+B is Write
+@20
+D is 3
+F is 4
+B -> D@25 : latch
+@30
+D is 2
+B is Idle
+@50
+F is 2
+
+break 32 to 48
+highlight 5 to 15 #Gold;line:DimGrey : sampling
+note top of B : quiet
+note bottom of B : bus\nnote
+@enduml
