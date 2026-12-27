@@ -81,11 +81,11 @@ This page compares rockuml with PlantUML 1.2026.10, feature by feature: what is 
 | [The welcome screen of an empty diagram](https://h3ll5ur7er.github.io/rockuml/docs/reference-cards) | ✅ Ported | 30 of 30 match PlantUML |  | `PSystemWelcomeFactory` |
 | [The colour chart (`colors`)](https://h3ll5ur7er.github.io/rockuml/docs/reference-cards) | ✅ Ported | 30 of 30 match PlantUML |  | `PSystemColorsFactory` |
 | [Sequence diagrams](https://h3ll5ur7er.github.io/rockuml/docs/sequence) | ✅ Ported | 100 of 100 match PlantUML |  | `SequenceDiagramFactory` |
-| [Class and object diagrams](https://h3ll5ur7er.github.io/rockuml/docs/class) | ✅ Ported | 91 of 91 match PlantUML |  | `ClassDiagramFactory` |
+| [Class and object diagrams](https://h3ll5ur7er.github.io/rockuml/docs/class) | ✅ Ported | 97 of 97 match PlantUML |  | `ClassDiagramFactory` |
 | [Legacy activity diagrams (`(*) --> "Action"`)](https://h3ll5ur7er.github.io/rockuml/docs/activity) | ✅ Ported | 26 of 26 match PlantUML | Inner activities (`-->{` … `}`) are drawn as PlantUML draws them without Graphviz: as a group framed like a package and titled with its generated name (`##4`, which creole reads as a numbered list). Only Graphviz layouts draw them as one action (`GroupMakerActivity`, `InnerActivity`). | `ActivityDiagramFactory` |
-| [Use case, component, deployment and ArchiMate diagrams](https://h3ll5ur7er.github.io/rockuml/docs/component) | ✅ Ported | 84 of 84 match PlantUML |  | `DescriptionDiagramFactory` |
-| [State diagrams](https://h3ll5ur7er.github.io/rockuml/docs/state) | ✅ Ported | 36 of 36 match PlantUML |  | `StateDiagramFactory` |
-| [Activity diagrams](https://h3ll5ur7er.github.io/rockuml/docs/activity) | ✅ Ported | 110 of 111 match PlantUML |  | `ActivityDiagramFactory3` |
+| [Use case, component, deployment and ArchiMate diagrams](https://h3ll5ur7er.github.io/rockuml/docs/component) | ✅ Ported | 86 of 86 match PlantUML |  | `DescriptionDiagramFactory` |
+| [State diagrams](https://h3ll5ur7er.github.io/rockuml/docs/state) | ✅ Ported | 39 of 39 match PlantUML |  | `StateDiagramFactory` |
+| [Activity diagrams](https://h3ll5ur7er.github.io/rockuml/docs/activity) | ✅ Ported | 111 of 111 match PlantUML |  | `ActivityDiagramFactory3` |
 | [BPM diagrams](https://h3ll5ur7er.github.io/rockuml/docs/bpm) | ✅ Ported | 15 of 15 match PlantUML |  | `BpmDiagramFactory` |
 | [The license diagram (`license`)](https://h3ll5ur7er.github.io/rockuml/docs/reference-cards) | ✅ Ported |  | Tells rockuml's license (LGPL, with the EPL for its layout code and the licenses of the fonts and content it embeds) in the layout of PlantUML's. | `PSystemLicenseFactory` |
 | [The version diagram (`version`)](https://h3ll5ur7er.github.io/rockuml/docs/reference-cards) | ✅ Ported | 30 of 30 match PlantUML | `version`, `authors` and `testdot` tell rockuml's version, license and layout engine instead of PlantUML's, Java's and Graphviz's; `stdlib` lists the embedded libraries as PlantUML does. The license key lines (`keygen`, `keyimport`, `keycheck`, `keydistributor`) are recognised and not planned: PlantUML draws cards for them that request, import or check a key for its professional edition, which rockuml has no use for. | `PSystemVersionFactory` |
@@ -95,10 +95,10 @@ This page compares rockuml with PlantUML 1.2026.10, feature by feature: what is 
 | [An Open Iconic icon on its own (`openiconic`)](https://h3ll5ur7er.github.io/rockuml/docs/reference-cards) | ✅ Ported | 30 of 30 match PlantUML | An unknown icon, on which PlantUML crashes, is reported as not ported. | `PSystemOpenIconicFactory` |
 | [The Open Iconic list (`listopeniconic`)](https://h3ll5ur7er.github.io/rockuml/docs/reference-cards) | ✅ Ported | 30 of 30 match PlantUML |  | `PSystemListOpenIconicFactory` |
 | [The ArchiMate sprite list](https://h3ll5ur7er.github.io/rockuml/docs/reference-cards) | ✅ Ported | 30 of 30 match PlantUML |  | `PSystemListArchimateSpritesFactory` |
-| [Wireframes (Salt)](https://h3ll5ur7er.github.io/rockuml/docs/salt) | ✅ Ported | 14 of 15 match PlantUML | `salt` inside `@startuml` and `{{ … }}` embedded diagrams are not ported yet. | `PSystemSaltFactory` |
+| [Wireframes (Salt)](https://h3ll5ur7er.github.io/rockuml/docs/salt) | ✅ Ported | 15 of 15 match PlantUML | `salt` inside `@startuml` and `{{ … }}` embedded diagrams are not ported yet. | `PSystemSaltFactory` |
 | [Graphviz sources (`@startdot`)](https://h3ll5ur7er.github.io/rockuml/docs/dot) | ✅ Ported | 11 of 11 match PlantUML | Runs the installed Graphviz `dot`, as PlantUML does, so the command line draws it and the browser build reports it as not available. `-f debug` and `svg-deterministic` always report the crash PlantUML usually reports for them. SVG needs the `INSECURE` or `INTERNET_WITH_DOTSVG` security profile, as in PlantUML. | `PSystemDotFactory` |
 | [Network diagrams (nwdiag)](https://h3ll5ur7er.github.io/rockuml/docs/network) | ✅ Ported | 13 of 13 match PlantUML |  | `NwDiagramFactory` |
-| [Mind maps](https://h3ll5ur7er.github.io/rockuml/docs/mindmap) | ✅ Ported | 21 of 22 match PlantUML |  | `MindMapDiagramFactory` |
+| [Mind maps](https://h3ll5ur7er.github.io/rockuml/docs/mindmap) | ✅ Ported | 22 of 22 match PlantUML |  | `MindMapDiagramFactory` |
 | [Work breakdown structures](https://h3ll5ur7er.github.io/rockuml/docs/wbs) | ✅ Ported | 19 of 19 match PlantUML | The ASCII-art output is not ported (txt formats are planned later). | `WBSDiagramFactory` |
 | [Charts](https://h3ll5ur7er.github.io/rockuml/docs/chart) | ✅ Ported | 32 of 32 match PlantUML |  | `ChartDiagramFactory` |
 | [Packet diagrams](https://h3ll5ur7er.github.io/rockuml/docs/packet) | ✅ Ported | 12 of 12 match PlantUML |  | `PacketDiagramFactory` |

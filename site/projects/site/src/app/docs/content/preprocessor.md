@@ -44,9 +44,9 @@ In expressions and function arguments, `$name` and `name` are the same variable.
 ```rockuml
 @startuml
 !$captain = "Picard"
-!ship = "Enterprise"
-!if captain == "Picard" && $ship == "Enterprise"
-$captain -> ship : engage
+!$ship = "Enterprise"
+!if captain == "Picard" && ship == "Enterprise"
+$captain -> $ship : engage
 !endif
 @enduml
 ```
