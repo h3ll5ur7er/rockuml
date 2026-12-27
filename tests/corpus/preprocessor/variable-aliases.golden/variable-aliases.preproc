@@ -1,0 +1,10 @@
+@startuml
+A -> B : changed and two!, not foo
+B -> C : two! changed
+C -> D : Zoe b 3
+D -> E : a3
+E -> F : local?
+F -> G : undefined
+G -> H : a
+G -> H : b
+@enduml

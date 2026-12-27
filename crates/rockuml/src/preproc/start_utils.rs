@@ -65,7 +65,7 @@ pub(crate) fn possible_append(line: &StringLocated) -> Option<StringLocated> {
     static APPEND: LazyLock<Regex> =
         LazyLock::new(|| Regex::new(r"(?i)^[^a-zA-Z0-9_]*[@\\](append|a)(?-u:\b)").unwrap());
     let matched = APPEND.find(line.text())?;
-    Some(line.with_text(java::trim(&line.text()[matched.end()..])))
+    Some(line.with_text(crate::text::trin(&line.text()[matched.end()..])))
 }
 
 /// `@startditaa` blocks keep their trailing backslashes: they are part of the drawing.

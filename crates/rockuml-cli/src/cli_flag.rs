@@ -266,6 +266,10 @@ cli_flags! {
     // Statistics
     DisableStats: "--disable-stats" ["-disablestats"] UnaryBoolean Ignored
         doc_in_new_group("Disable statistics collection (default behavior)", 1, "", "Statistics"), None;
+    // These three are for PlantUML's own tests.
+    TSvgVega: "--svg-vega" [] UnaryBoolean Dropped None, None;
+    TPdfVega: "--pdf-vega" [] UnaryBoolean Dropped None, None;
+    Decimal: "--decimal" [] BinaryNextArgumentValue Dropped None, None;
     EnableStats: "--enable-stats" ["-enablestats"] UnaryBoolean Dropped
         doc("Enable statistics collection", 1), None;
     Dumphtmlstats: "--export-stats-html" [] UnaryImmediateAction Dropped

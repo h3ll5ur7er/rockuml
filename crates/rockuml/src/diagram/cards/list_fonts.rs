@@ -24,7 +24,7 @@ impl PSystemSingleLineFactory for PSystemListFontsFactory {
             return None;
         }
         let text = match line.find(' ') {
-            Some(index) => crate::java::trim(&line[index..]).to_owned(),
+            Some(index) => crate::text::trin(&line[index..]).to_owned(),
             None => "This is a test".to_owned(),
         };
         Some(Ok(UgDiagram::create(source, PSystemListFonts { text })))

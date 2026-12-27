@@ -100,12 +100,8 @@ impl StyleSignature {
             })
     }
 
-    pub(crate) fn has_stereotypes(&self) -> bool {
-        !self.stereotypes.is_empty()
-    }
-
-    pub(crate) fn is_empty(&self) -> bool {
-        self.names.is_empty() && self.stereotypes.is_empty()
+    pub(super) fn stereotype_count(&self) -> usize {
+        self.stereotypes.len()
     }
 
     /// The signature of `self` and `other` merged into one rule.

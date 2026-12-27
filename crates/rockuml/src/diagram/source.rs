@@ -6,6 +6,7 @@ use crate::host::Host;
 use crate::java;
 use crate::preproc::start_utils;
 use crate::text::{StringLocated, ends_with_backslash};
+use crate::warning::Warnings;
 
 /// Where a PNG's base64 data starts in the source.
 pub(crate) const BASE64_TAG_START: &str = "data:image/png;base64,";
@@ -22,6 +23,8 @@ pub struct UmlSource {
     md5_map: HashMap<String, String>,
     /// What `read_named_files` read, by the name the source gives it; `None` for what it could not read.
     files: HashMap<String, Option<Vec<u8>>>,
+    /// What the preprocessor warns about.
+    warnings: Warnings,
     /// When the diagram is drawn, in milliseconds since 1970: what `today` means.
     current_time_millis: i64,
 }
@@ -33,6 +36,7 @@ impl UmlSource {
             raw_lines,
             md5_map: HashMap::new(),
             files: HashMap::new(),
+            warnings: Warnings::default(),
             current_time_millis: 0,
         }
     }
@@ -55,6 +59,7 @@ impl UmlSource {
             raw_lines,
             md5_map: HashMap::new(),
             files: HashMap::new(),
+            warnings: Warnings::default(),
             current_time_millis: 0,
         }
     }
@@ -92,7 +97,7 @@ impl UmlSource {
                 || line
                     .trim_start_matches(java::is_regex_whitespace)
                     .starts_with('\'')
-                || java::trim(line).is_empty()
+                || crate::text::trin(line).is_empty()
         })
     }
 
@@ -149,6 +154,14 @@ impl UmlSource {
     /// Remembers what time it is, which the source itself cannot know.
     pub(crate) fn note_current_time(&mut self, host: &dyn Host) {
         self.current_time_millis = host.current_time_millis();
+    }
+
+    pub(crate) fn set_warnings(&mut self, warnings: Warnings) {
+        self.warnings = warnings;
+    }
+
+    pub(crate) fn warnings(&self) -> &Warnings {
+        &self.warnings
     }
 
     pub(crate) fn current_time_millis(&self) -> i64 {

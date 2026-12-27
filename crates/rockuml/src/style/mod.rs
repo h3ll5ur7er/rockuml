@@ -13,20 +13,17 @@ use std::collections::BTreeMap;
 
 use from_skinparam::skinparam_styles;
 pub(crate) use names::{PName, SName};
-use parser::StyleParser;
 pub(crate) use parser::StyleParsingError;
+use parser::parse_style_text;
 pub(crate) use signature::StyleSignature;
 pub(crate) use style_values::max_width;
 pub(crate) use value::{Value, ValueReading};
 
-/// The properties a line like `BackGroundColor:pink;LineColor:red` declares (`StyleParser.parseSingleLine`).
-pub(crate) fn parse_single_line(line: &str) -> Result<Style, StyleParsingError> {
-    let mut counter = 0;
-    StyleParser::new(&mut counter).parse_single_line(line)
+/// The properties a line like `BackGroundColor:pink;LineColor:red` declares, outside of any rule.
+pub(crate) fn parse_declarations(line: &str) -> Result<Option<Style>, StyleParsingError> {
+    let rule = format!("anything {{{line}}}");
+    Ok(parse_style_text(&[&rule], &mut 0)?.into_iter().next())
 }
-
-/// Raised for properties of stereotype rules, so that they beat plain rules.
-const STEREOTYPE_PRIORITY: i32 = 1000;
 
 /// The properties of one rule, or of an element once every matching rule is merged.
 #[derive(Clone, Debug, PartialEq)]
@@ -61,40 +58,22 @@ impl Style {
         Style::new(self.signature.clone(), properties)
     }
 
-    /// The style with every property's priority raised by `delta` (`deltaPriority`).
     #[must_use]
-    fn delta_priority(&self, delta: i32) -> Style {
+    fn with_ancestor_rank(&self, rank: i32) -> Style {
         let properties = self
             .properties
             .iter()
-            .map(|(&name, value)| (name, value.with_added_priority(delta)))
+            .map(|(&name, value)| (name, value.with_ancestor_rank(rank)))
             .collect();
         Style::new(self.signature.clone(), properties)
     }
 
-    /// `other` declared over this style: its properties win unless declared with a lower priority.
+    /// `other` declared over this style: its properties win unless this one's are more specific.
     #[must_use]
     pub(crate) fn merge_with(&self, other: &Style) -> Style {
-        self.merge(other, false)
-    }
-
-    /// Like [`Self::merge_with`], except that properties a stereotype rule set here are kept
-    /// (`MergeStrategy.KEEP_EXISTING_VALUE_OF_STEREOTYPE`).
-    #[must_use]
-    pub(crate) fn merge_keeping_stereotype_values(&self, other: &Style) -> Style {
-        self.merge(other, true)
-    }
-
-    fn merge(&self, other: &Style, keep_stereotype_values: bool) -> Style {
         let mut properties = self.properties.clone();
         for (&name, value) in &other.properties {
-            let previous = self.properties.get(&name);
-            if keep_stereotype_values
-                && previous.is_some_and(|previous| previous.priority() > STEREOTYPE_PRIORITY)
-            {
-                continue;
-            }
-            properties.insert(name, value.merge_with(previous));
+            properties.insert(name, value.merge_with(self.properties.get(&name)));
         }
         Style::new(self.signature.merge_with(&other.signature), properties)
     }
@@ -121,54 +100,12 @@ impl Style {
     }
 }
 
-/// Rules in declaration order, those with stereotypes ahead of the others: the order PlantUML merges them in.
-#[derive(Clone, Debug, Default)]
-struct StyleStorage {
-    with_stereotypes: Vec<Style>,
-    plain: Vec<Style>,
-}
-
-impl StyleStorage {
-    fn list(&self, signature: &StyleSignature) -> &Vec<Style> {
-        if signature.has_stereotypes() {
-            &self.with_stereotypes
-        } else {
-            &self.plain
-        }
-    }
-
-    fn get(&self, signature: &StyleSignature) -> Option<&Style> {
-        self.list(signature)
-            .iter()
-            .find(|style| style.signature() == signature)
-    }
-
-    /// Replaces a rule in place, keeping its position, or appends a new one.
-    fn put(&mut self, style: Style) {
-        let list = if style.signature().has_stereotypes() {
-            &mut self.with_stereotypes
-        } else {
-            &mut self.plain
-        };
-        match list
-            .iter_mut()
-            .find(|existing| existing.signature() == style.signature())
-        {
-            Some(existing) => *existing = style,
-            None => list.push(style),
-        }
-    }
-
-    fn styles(&self) -> impl Iterator<Item = &Style> {
-        self.with_stereotypes.iter().chain(&self.plain)
-    }
-}
-
 /// All rules in force for a diagram: the skin's, then the diagram's own.
 #[derive(Clone, Debug, Default)]
 pub(crate) struct StyleBuilder {
-    storage: StyleStorage,
-    /// Numbers declarations so that later ones get higher priorities.
+    /// In declaration order, one for each signature.
+    styles: Vec<Style>,
+    /// Numbers declarations so that later ones win.
     counter: i32,
 }
 
@@ -204,7 +141,7 @@ impl StyleBuilder {
     }
 
     pub(crate) fn is_empty(&self) -> bool {
-        self.storage.styles().next().is_none()
+        self.styles.is_empty()
     }
 
     /// The properties a style sheet must give its root to be used on its own: without them it is a fragment,
@@ -229,7 +166,7 @@ impl StyleBuilder {
 
     /// The rules of a style sheet, merged over the current ones.
     pub(crate) fn apply_style_sheet(&mut self, lines: &[&str]) -> Result<(), StyleParsingError> {
-        let styles = StyleParser::new(&mut self.counter).parse(lines)?;
+        let styles = parse_style_text(lines, &mut self.counter)?;
         self.mute(styles);
         Ok(())
     }
@@ -237,11 +174,14 @@ impl StyleBuilder {
     /// Adds rules, each merged over an existing rule of the same signature.
     fn mute(&mut self, styles: impl IntoIterator<Item = Style>) {
         for style in styles {
-            let merged = match self.storage.get(style.signature()) {
-                Some(existing) => existing.merge_with(&style),
-                None => style,
-            };
-            self.storage.put(merged);
+            match self
+                .styles
+                .iter_mut()
+                .find(|existing| existing.signature() == style.signature())
+            {
+                Some(existing) => *existing = existing.merge_with(&style),
+                None => self.styles.push(style),
+            }
         }
     }
 
@@ -259,28 +199,24 @@ impl StyleBuilder {
         own: &StyleSignature,
         ancestors: impl IntoIterator<Item = StyleSignature>,
     ) -> Option<Style> {
-        // As in PlantUML, which computes these in `int`, the first product overflows and wraps.
-        const STEP_BY_PARENT: i32 = 1000_1000;
-        let mut delta_priority = STEP_BY_PARENT.wrapping_mul(1000);
-        let mut result = self.merged_style_special(own, delta_priority)?;
-        for ancestor in ancestors {
-            delta_priority = delta_priority.wrapping_sub(STEP_BY_PARENT);
-            if let Some(style) = self.merged_style_special(&ancestor.with_star(), delta_priority) {
+        let mut result = self.merged_style_special(own, 0)?;
+        for (ancestor, rank) in ancestors.into_iter().zip((i32::MIN..0).rev()) {
+            if let Some(style) = self.merged_style_special(&ancestor.with_star(), rank) {
                 result = result.merge_with(&style);
             }
         }
         Some(result)
     }
 
-    /// Like [`Self::merged_style`], with the priority of starred rules shifted by `delta_priority`
+    /// Like [`Self::merged_style`], with starred rules weighing as passed down by the ancestor of that rank
     /// (`getMergedStyleSpecial`).
-    fn merged_style_special(&self, element: &StyleSignature, delta_priority: i32) -> Option<Style> {
-        self.storage
-            .styles()
+    fn merged_style_special(&self, element: &StyleSignature, ancestor_rank: i32) -> Option<Style> {
+        self.styles
+            .iter()
             .filter(|style| style.signature().matches(element))
             .map(|style| {
                 if style.signature().is_starred() {
-                    style.delta_priority(delta_priority)
+                    style.with_ancestor_rank(ancestor_rank)
                 } else {
                     style.clone()
                 }
@@ -288,10 +224,10 @@ impl StyleBuilder {
             .reduce(|merged, style| merged.merge_with(&style))
     }
 
-    /// The style of an element: every rule that applies to it, merged in storage order.
+    /// The style of an element: every rule that applies to it, merged in declaration order.
     pub(crate) fn merged_style(&self, element: &StyleSignature) -> Option<Style> {
-        self.storage
-            .styles()
+        self.styles
+            .iter()
             .filter(|style| style.signature().matches(element))
             .fold(None, |merged: Option<Style>, style| match merged {
                 None => Some(style.clone()),
@@ -304,14 +240,18 @@ impl StyleBuilder {
 mod tests {
     use super::*;
 
-    /// Every property of the merged style as `Name=value(priority)`, in declaration order of the names.
+    /// Every property of the merged style as `Name=value(order)`, in declaration order of the names.
     fn dump(builder: &StyleBuilder, names: &[SName]) -> String {
         let style = builder.merged_style(&StyleSignature::of(names)).unwrap();
         style
             .properties
             .iter()
             .map(|(name, value)| {
-                format!("{name:?}={}({})", Some(value).as_string(), value.priority())
+                format!(
+                    "{name:?}={}({})",
+                    Some(value).as_string(),
+                    value.specificity().order()
+                )
             })
             .collect::<Vec<_>>()
             .join(" ")
@@ -340,7 +280,7 @@ mod tests {
             ),
             (
                 &[Root, Element, MindmapDiagram, Node],
-                "Shadowing=0.0(53) FontName=SansSerif(1) FontColor=black(4) FontSize=14(5) FontStyle=plain(6) BackGroundColor=#f1f1f1(12) RoundCorner=25(155) LineThickness=1.5(156) DiagonalCorner=0(9) HyperLinkColor=blue(2) HyperlinkUnderlineThickness=1(3) LineColor=#181818(11) Padding=10(153) Margin=10(154) HorizontalAlignment=left(7)",
+                "Shadowing=0.0(53) FontName=SansSerif(1) FontColor=black(4) FontSize=14(5) FontStyle=plain(6) BackGroundColor=#f1f1f1(12) RoundCorner=25(156) LineThickness=1.5(157) DiagonalCorner=0(9) HyperLinkColor=blue(2) HyperlinkUnderlineThickness=1(3) LineColor=#181818(11) Padding=10(154) Margin=10(155) HorizontalAlignment=left(7)",
             ),
             (
                 &[Root, Element, SequenceDiagram, Participant],

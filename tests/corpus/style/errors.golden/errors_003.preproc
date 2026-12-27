@@ -1,0 +1,10 @@
+@startuml
+class Before
+<style>
+root { FontSize 9 }
+@media dark;
+root {
+}
+</style>
+class media
+@enduml

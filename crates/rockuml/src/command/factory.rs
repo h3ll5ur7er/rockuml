@@ -3,7 +3,7 @@
 use super::{BlocLines, Command, CommandControl, CommandError, ParserPass};
 use crate::diagram::UmlSource;
 use crate::preproc::start_utils;
-use crate::text::StringLocated;
+use crate::text::{LineLocation, StringLocated};
 
 /// Why the lines did not make a diagram: no command accepts a line ("Syntax Error?"), a command could
 /// not apply the lines it accepted, or the diagram they built is wrong as a whole.
@@ -115,7 +115,7 @@ pub(crate) fn execute_lines<D>(
         }
         let Some((command, block, next)) = candidate(lines, position, commands) else {
             return Err(ParseFailure {
-                error: CommandError::new("Syntax Error?"),
+                error: CommandError::new(syntax_error_message(line)),
                 trace: lines[..=position].to_vec(),
             });
         };
@@ -126,11 +126,33 @@ pub(crate) fn execute_lines<D>(
         command
             .execute(diagram, block)
             .map_err(|error| ParseFailure {
+                trace: trace_up_to(&lines[..position], error.location.as_ref()),
                 error,
-                trace: lines[..position].to_vec(),
             })?;
     }
     Ok(())
+}
+
+/// The lines up to the one the error belongs to: those after it did not lead to the error.
+fn trace_up_to(trace: &[StringLocated], location: Option<&LineLocation>) -> Vec<StringLocated> {
+    let end = location
+        .and_then(|faulty| {
+            trace.iter().rposition(|line| {
+                line.location().position() == faulty.position()
+                    && line.location().description() == faulty.description()
+            })
+        })
+        .map_or(trace.len(), |index| index + 1);
+    trace[..end].to_vec()
+}
+
+/// The only way for `<style>` alone on its line to be refused is that nothing closes the block.
+fn syntax_error_message(line: &StringLocated) -> &'static str {
+    if line.trimmed().text().eq_ignore_ascii_case("<style>") {
+        "Unclosed <style> block: '</style>' is missing"
+    } else {
+        "Syntax Error?"
+    }
 }
 
 /// The first command that accepts the line at `position`, the lines it takes and where parsing goes on.

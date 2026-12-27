@@ -1,0 +1,11 @@
+@startuml
+class Before
+<style>
+class {
+  FontSize 9
+}
+
+stray
+</style>
+class late
+@enduml

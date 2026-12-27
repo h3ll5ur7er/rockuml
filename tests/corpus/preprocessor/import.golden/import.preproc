@@ -1,0 +1,8 @@
+@startuml
+Top -> Archive : at the root
+Part -> Archive : in a folder
+Other -> Archive : beside it
+Last -> Archive : one folder up
+Last -> Archive : one folder up
+Piece -> Taken : from a sub
+@enduml

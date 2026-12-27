@@ -201,8 +201,8 @@ public class NoteGroupDump {
 				break;
 			case "group":
 				final USymbol symbol = symbol(words[1]);
-				final Style style = FtileGroup.getStyleSignature(symbol)
-						.getMergedStyle(skinParam.getCurrentStyleBuilder());
+				final Style style = skinParam.getCurrentStyleBuilder()
+						.getMergedStyle(FtileGroup.getStyleQuery(symbol));
 				final Colors back = colors(skinParam, words[2]);
 				tile = new FtileGroup(tile, Display.getWithNewlines(skinParam.getPragma(), rest),
 						back.getColor(ColorType.BACK), skinParam, symbol, style);

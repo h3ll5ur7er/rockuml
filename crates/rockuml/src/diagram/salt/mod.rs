@@ -26,6 +26,7 @@ use crate::klimt::TextBlock;
 use crate::klimt::font::StringBounder;
 use crate::klimt::geom::ClockwiseTopRightBottomLeft;
 use crate::klimt::geom::XDimension2D;
+use crate::klimt::limit_finder::LimitFinder;
 use crate::klimt::ugraphic::UGraphic;
 use crate::pattern::{RegexResult, RegexTree, java_regex};
 use crate::text::LineLocation;
@@ -153,7 +154,7 @@ impl Diagram for SaltDiagram {
         let root = top_level_element(&mut source)?;
         Ok(self
             .titled
-            .add_chrome(Box::new(Drawing(root)), string_bounder))
+            .add_chrome(Box::new(Drawing::new(root, string_bounder)), string_bounder))
     }
 
     fn export_settings(&self, _page: usize) -> ExportSettings {
@@ -163,18 +164,32 @@ impl Diagram for SaltDiagram {
 }
 
 /// The whole mock-up, drawn in its two passes.
-struct Drawing(Box<dyn Element>);
+struct Drawing {
+    root: Box<dyn Element>,
+    size: XDimension2D,
+}
+
+impl Drawing {
+    fn new(root: Box<dyn Element>, string_bounder: &Rc<dyn StringBounder>) -> Self {
+        let size = root.preferred_dimension(string_bounder.as_ref());
+        let mut drawing = Self { root, size };
+        if drawing.root.may_draw_beyond_preferred_dimension() {
+            let reached = LimitFinder::min_max_from_origin_of(&drawing, string_bounder.clone());
+            drawing.size = size.at_least(reached.max_x(), reached.max_y());
+        }
+        drawing
+    }
+}
 
 impl TextBlock for Drawing {
-    fn calculate_dimension(&self, string_bounder: &dyn StringBounder) -> XDimension2D {
-        self.0.preferred_dimension(string_bounder)
+    fn calculate_dimension(&self, _: &dyn StringBounder) -> XDimension2D {
+        self.size
     }
 
     fn draw_u(&self, ug: &UGraphic) {
-        let dimension = self.0.preferred_dimension(ug.string_bounder());
         let ug = ug.with_color(crate::color::HColor::BLACK);
-        self.0.draw_u(&ug, 0, dimension);
-        self.0.draw_u(&ug, 1, dimension);
+        self.root.draw_u(&ug, 0, self.size);
+        self.root.draw_u(&ug, 1, self.size);
     }
 }
 
@@ -449,7 +464,10 @@ fn next_element(
         Some(Box::new(RadioCheckbox::radio_off(label, font)))
     } else if is_image_or_dictionary_entry(&text) {
         return Err(NotYetPorted("salt images and dictionary entries"));
-    } else if !text.starts_with('{') && !text.starts_with('}') && !java::trim(&text).is_empty() {
+    } else if !text.starts_with('{')
+        && !text.starts_with('}')
+        && !crate::text::trin(&text).is_empty()
+    {
         Some(Box::new(Text::new(&text, font)))
     } else {
         None

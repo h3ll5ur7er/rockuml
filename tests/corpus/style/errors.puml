@@ -1,0 +1,86 @@
+@startuml
+class Before
+<style>
+FontSize 9
+root {
+}
+</style>
+class outside
+@enduml
+
+@startuml
+class Before
+<style>
+root {
+  FontSize 9;;
+}
+</style>
+class character
+@enduml
+
+@startuml
+class Before
+<style>
+root,
+  node
+  FontSize 9
+</style>
+class selector
+@enduml
+
+@startuml
+class Before
+<style>
+root { FontSize 9 }
+@media dark;
+root {
+}
+</style>
+class media
+@enduml
+
+@startuml
+class Before
+<style>
+class {
+  FontSize 9
+  LineThickness fat
+}
+</style>
+class number
+@enduml
+
+@startuml
+class Before
+<style>
+class {
+  RoundCorner
+  FontSize 9
+}
+</style>
+class missing
+@enduml
+
+@startuml
+class Before
+<style>
+class {
+  FontSize 9
+}
+
+stray
+</style>
+class late
+@enduml
+
+@startuml
+class Before
+<style>
+class { FontSize 9 }
+class Unclosed
+@enduml
+
+@startuml
+<style>class { LineThickness x }</style>
+class OneLine
+@enduml

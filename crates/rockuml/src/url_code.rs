@@ -7,7 +7,6 @@ use flate2::read::{DeflateDecoder, GzDecoder, ZlibDecoder};
 use regex::Regex;
 
 use crate::deflate::deflate;
-use crate::java;
 use crate::pattern::plantuml_regex;
 use crate::preproc::read_uncommented_lines;
 
@@ -100,9 +99,9 @@ fn source_body(text: &str) -> Option<String> {
 fn clean(text: &str) -> String {
     static START_OR_END: LazyLock<Regex> =
         LazyLock::new(|| Regex::new("@enduml[^\n\r]*|@startuml[^\n\r]*").unwrap());
-    let text = java::trim(text);
+    let text = crate::text::trin(text);
     let text = source_body(text).unwrap_or_else(|| text.to_owned());
-    java::trim(&START_OR_END.replace_all(&text, "")).to_owned()
+    crate::text::trin(&START_OR_END.replace_all(&text, "")).to_owned()
 }
 
 /// Raw deflate, without zlib header.

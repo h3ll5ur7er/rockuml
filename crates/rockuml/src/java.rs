@@ -199,32 +199,6 @@ impl TableSize {
     }
 }
 
-/// A `java.util.HashSet` reduced to what decides its iteration order, for values with a Java hash code.
-#[derive(Clone, Debug, Default)]
-pub(crate) struct JavaHashSet<T> {
-    entries: Vec<(T, i32)>,
-    table: TableSize,
-}
-
-impl<T: PartialEq> JavaHashSet<T> {
-    pub(crate) fn insert(&mut self, value: T, hash: i32) {
-        if self.entries.iter().any(|(existing, _)| *existing == value) {
-            return;
-        }
-        self.table.before_insert();
-        self.entries.push((value, hash));
-        self.table.after_insert(self.entries.len());
-    }
-
-    pub(crate) fn iter(&self) -> impl Iterator<Item = &T> {
-        let hashes: Vec<i32> = self.entries.iter().map(|&(_, hash)| hash).collect();
-        self.table
-            .iteration_order(&hashes)
-            .into_iter()
-            .map(|index| &self.entries[index].0)
-    }
-}
-
 impl<V> JavaHashMap<V> {
     pub(crate) fn get(&self, key: &str) -> Option<&V> {
         self.entries

@@ -650,6 +650,7 @@ impl Foreachs {
         eater.check_and_eat("!foreach")?;
         eater.skip_spaces();
         let variable = eater.eat_and_get_varname()?;
+        context.check_variable_starts_with_dollar(&variable);
         eater.skip_spaces();
         eater.check_and_eat("in")?;
         eater.skip_spaces();

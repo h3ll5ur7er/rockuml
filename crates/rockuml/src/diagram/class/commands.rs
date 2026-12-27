@@ -244,7 +244,7 @@ fn manage_extends(
         LeafType::Class
     };
     for code in java::split(without_quotes_or_brackets(codes), ",") {
-        let id_short = java::trim(&code);
+        let id_short = crate::text::trin(&code);
         let quark = cuca.quark_in_context(false, ClassDiagram::clean_id(id_short))?;
         let cl2 = get_or_create(cuca, location, quark, type2);
         let mut link_type = LinkType::new(LinkDecor::None, LinkDecor::Extends);
@@ -877,7 +877,7 @@ impl SingleLineCommand<ClassDiagram> for CreateElementFull2 {
         let code_char = char_encoding(Some(&code_raw));
         let code_display = char_encoding(display_raw);
         let symbol = if let Some(rest) = code_raw.strip_prefix("()") {
-            code_raw = without_quotes_or_brackets(java::trim(rest)).to_owned();
+            code_raw = without_quotes_or_brackets(crate::text::trin(rest)).to_owned();
             "interface"
         } else if code_char == Some('(') || code_display == Some('(') {
             "usecase"
@@ -1458,7 +1458,7 @@ fn execute_link_lollipop(
     } else {
         (normal_entity, lollipop)
     };
-    let queue = java::trim(
+    let queue = crate::text::trin(
         arg.get("LOL_THEN_ENT", 1)
             .or_else(|| arg.get("ENT_THEN_LOL", 0))
             .unwrap_or_default(),
@@ -1501,7 +1501,9 @@ fn lollipop_labels(arg: &RegexResult) -> (Option<String>, Option<String>, Option
     let Some(label) = arg.get("LABEL_LINK", 0) else {
         return (first_label, None, second_label);
     };
-    let middle = |text: &str| java::trim(without_quotes_or_brackets(java::trim(text))).to_owned();
+    let middle = |text: &str| {
+        crate::text::trin(without_quotes_or_brackets(crate::text::trin(text))).to_owned()
+    };
     let mut label_link = label.to_owned();
     if first_label.is_none() && second_label.is_none() {
         if let Some(m) = BOTH.captures(label) {

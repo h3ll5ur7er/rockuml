@@ -196,7 +196,7 @@ pub fn create(
     host: &dyn Host,
 ) -> Result<Box<dyn Diagram>, NotYetPorted> {
     let (diagram_type, mut source) = prepare(block);
-    if block.failed() {
+    if let Some(trace) = block.trace() {
         // PlantUML's PSystemErrorPreprocessor: its source is what was read up to the error.
         let lines = block.located_lines();
         let read = lines.iter().map(|line| line.text().to_owned()).collect();
@@ -206,7 +206,7 @@ pub fn create(
             .unwrap_or_default();
         return Ok(Box::new(ErrorDiagram::new(
             uml_source(diagram_type, lines, read),
-            lines.to_vec(),
+            trace.to_vec(),
             message,
             None,
         )));
@@ -240,6 +240,7 @@ pub fn create(
     };
     source.read_named_files(block.directory(), host);
     source.note_current_time(host);
+    source.set_warnings(block.warnings().clone());
     create(source, block.located_lines())
 }
 

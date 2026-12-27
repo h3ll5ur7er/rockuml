@@ -485,7 +485,7 @@ pub(super) fn reference_over_several() -> Box<dyn Command<SequenceDiagram>> {
             let back_color_element = optional_color(arg, "REF")?;
             let participants =
                 reference_participants(diagram, arg.get("PARTS", 0).unwrap_or_default());
-            let text = crate::java::trim(arg.get("TEXT", 0).unwrap_or_default());
+            let text = crate::text::trin(arg.get("TEXT", 0).unwrap_or_default());
             add_reference(
                 diagram,
                 participants,

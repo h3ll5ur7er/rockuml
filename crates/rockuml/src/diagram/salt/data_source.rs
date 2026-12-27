@@ -2,7 +2,6 @@ use std::sync::LazyLock;
 
 use regex::Regex;
 
-use crate::java;
 use crate::pattern::plantuml_regex;
 
 /// How an item ends: the next item goes in the next column, or starts the next row.
@@ -35,7 +34,7 @@ impl DataSource {
             LazyLock::new(|| plantuml_regex(r"\{(?:[-+^#!*/]|S-|SI|S)?"));
         let mut items = Vec::new();
         let mut add = |text: &str, terminator| {
-            let text = java::trim(text)
+            let text = crate::text::trin(text)
                 .replace(ESCAPED_PIPE, "|")
                 .replace(ESCAPED_OPEN, "{")
                 .replace(ESCAPED_CLOSE, "}");
@@ -53,7 +52,7 @@ impl DataSource {
                 .replace("\\}", &ESCAPED_CLOSE.to_string());
             let tokens = tokens_with_delimiters(&line, &['|', '}']);
             for (index, token) in tokens.iter().enumerate() {
-                let token = java::trim(token);
+                let token = crate::text::trin(token);
                 if token == "|" {
                     continue;
                 }

@@ -29,7 +29,6 @@ use regex::Regex;
 
 use crate::color::{ColorMapper, HColor};
 use crate::diagram::UmlSource;
-use crate::java;
 use crate::klimt::HorizontalAlignment;
 use crate::klimt::geom::ClockwiseTopRightBottomLeft;
 use crate::klimt::png::SplitParam;
@@ -155,7 +154,7 @@ impl SkinParam {
     pub(crate) fn set_param(&mut self, key: &str, value: &str) {
         for normalised in clean_for_key(key) {
             self.params
-                .insert(normalised.clone(), java::trim(value).to_owned());
+                .insert(normalised.clone(), crate::text::trin(value).to_owned());
             self.style_builder_mut().apply_skinparam(&normalised, value);
         }
         if key.eq_ignore_ascii_case("style") && value.eq_ignore_ascii_case("strictuml") {
@@ -471,7 +470,7 @@ fn clean_for_key(key: &str) -> Vec<String> {
     // same for a pattern without letters.
     static STEREOTYPE: LazyLock<Regex> = LazyLock::new(|| java_regex(r"\<\<(.*?)\>\>", false));
 
-    let key = java::trim(&key.to_lowercase()).replace(['_', '.'], "");
+    let key = crate::text::trin(&key.to_lowercase()).replace(['_', '.'], "");
     let key = SEQUENCE.replace_all(&key, "$1");
     let key = ARROW.replace_all(&key, "arrow");
     let key = ALIGN.replace_all(&key, "alignment");

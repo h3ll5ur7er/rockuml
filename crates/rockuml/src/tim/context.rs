@@ -1,6 +1,7 @@
 //! Executes preprocessor lines: expands variables and function calls in plain lines and runs directives.
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
+use std::path::PathBuf;
 use std::rc::Rc;
 use std::sync::LazyLock;
 
@@ -12,7 +13,7 @@ use super::error::{TimError, TimResult, fail};
 use super::function::{FunctionSignature, FunctionType, FunctionsSet, TFunction};
 use super::iterator::{code_iterator, parse_startsub};
 use super::line_type::{LineType, is_letter_or_emoji_or_underscore_or_digit, line_type};
-use super::memory::{Memory, VariableScope};
+use super::memory::{Memory, VariableScope, alias};
 use super::paths::{Folder, InputFile, PathSystem};
 use super::value::TValue;
 use super::{Definitions, PreprocessorEnvironment};
@@ -23,6 +24,15 @@ use crate::json::{self, JsonObject, JsonValue};
 use crate::preproc::{read_lines_of_diagram, read_plain_lines};
 use crate::stdlib;
 use crate::text::{LineLocation, StringLocated};
+use crate::warning::{Warning, Warnings};
+
+/// What executing a diagram's lines leaves.
+pub(super) struct TContextOutput {
+    pub(super) result: Vec<StringLocated>,
+    /// Every line executed.
+    pub(super) debug: Vec<StringLocated>,
+    pub(super) warnings: Warnings,
+}
 
 pub(super) struct TContext<'a> {
     pub functions: FunctionsSet,
@@ -38,6 +48,9 @@ pub(super) struct TContext<'a> {
     definitions: &'a dyn Definitions,
     pub(super) options: Vec<(String, String)>,
     pub(super) random: java::Random,
+    warnings: Warnings,
+    /// The files on disk included so far, each with the selector of the block taken from it.
+    included: HashSet<(PathBuf, Option<String>)>,
 }
 
 impl<'a> TContext<'a> {
@@ -45,7 +58,7 @@ impl<'a> TContext<'a> {
         host: &'a dyn Host,
         environment: &'a PreprocessorEnvironment,
         definitions: &'a dyn Definitions,
-        current_folder: Folder,
+        paths: PathSystem,
     ) -> Self {
         let mut functions = FunctionsSet::default();
         builtins::register(&mut functions);
@@ -56,17 +69,23 @@ impl<'a> TContext<'a> {
             debug: Vec::new(),
             pending_add: None,
             theme_metadata: JsonObject::new(),
-            paths: PathSystem::new(current_folder),
+            paths,
             host,
             environment,
             definitions,
             options: Vec::new(),
             random: java::Random::new(host.current_time_millis()),
+            warnings: Warnings::default(),
+            included: HashSet::new(),
         }
     }
 
-    pub(super) fn into_result(self) -> Vec<StringLocated> {
-        self.result
+    pub(super) fn into_output(self) -> TContextOutput {
+        TContextOutput {
+            result: self.result,
+            debug: self.debug,
+            warnings: self.warnings,
+        }
     }
 
     pub(super) fn result_mut(&mut self) -> &mut Vec<StringLocated> {
@@ -433,7 +452,10 @@ impl<'a> TContext<'a> {
         let expanded = self
             .apply_functions_and_variables(
                 memory,
-                &StringLocated::new(name, location.location().clone()),
+                &StringLocated::new(
+                    with_stored_spelling(memory, name),
+                    location.location().clone(),
+                ),
             )?
             .ok_or(TimError::Fatal)?;
         Ok(Some(match json::parse(&expanded) {
@@ -461,6 +483,7 @@ impl<'a> TContext<'a> {
                 name = eater.eat_and_get_varname()?;
             }
         }
+        self.check_variable_starts_with_dollar(&name);
         eater.skip_spaces();
         let conditional = eater.peek_char() == '?';
         if conditional {
@@ -473,6 +496,18 @@ impl<'a> TContext<'a> {
         eater.skip_spaces();
         let value = eater.eat_expression(self, memory)?;
         memory.put_variable(&name, value, scope, eater.line())
+    }
+
+    /// Declaring a variable without its dollar still works, but is deprecated.
+    pub(super) fn check_variable_starts_with_dollar(&mut self, name: &str) {
+        if !name.starts_with('$') {
+            self.warnings.add(Warning::new([
+                format!(
+                    "This diagram is using the variable '{name}' declared without '$', which is deprecated and will be removed in the future."
+                ),
+                format!("You should use '${name}' instead in your diagram."),
+            ]));
+        }
     }
 
     fn execute_affectation_define(
@@ -640,13 +675,21 @@ impl<'a> TContext<'a> {
             .iter()
             .find(|(name, _)| simplify(name) == simplify(&key))
         else {
+            let known = OPTIONS.map(|(name, _)| name.to_lowercase()).join(", ");
+            self.warnings.add(Warning::new([
+                format!("Unknown '!option {key}': this line is ignored"),
+                format!("Known options are: {known}"),
+            ]));
             return Ok(());
         };
-        if let Some(value) = value
+        match value
             .map(|value| value.to_string())
             .or(default.map(str::to_owned))
         {
-            self.options.push(((*name).to_owned(), value));
+            Some(value) => self.options.push(((*name).to_owned(), value)),
+            None => self.warnings.add(Warning::new([format!(
+                "'!option {key}' needs a value: write '!option {key} <value>'"
+            )])),
         }
         Ok(())
     }
@@ -668,7 +711,7 @@ impl<'a> TContext<'a> {
 
     fn execute_import(&mut self, memory: &mut Memory, line: &StringLocated) -> TimResult<()> {
         let what = self.eat_directive_argument(memory, line, "!import")?;
-        if self.host.file_exists(std::path::Path::new(&what)) {
+        if self.paths.import(&what, self.host) {
             return Ok(());
         }
         fail("Cannot import", line)
@@ -678,14 +721,17 @@ impl<'a> TContext<'a> {
         let mut eater = Eater::new(line.trimmed());
         eater.skip_spaces();
         eater.check_and_eat("!include")?;
+        let mut strategy = IncludeStrategy::Default;
         match eater.peek_char() {
             'u' => eater.check_and_eat("url")?,
             '_' => {
                 eater.check_and_eat("_")?;
                 if eater.peek_char() == 'm' {
                     eater.check_and_eat("many")?;
+                    strategy = IncludeStrategy::Many;
                 } else {
                     eater.check_and_eat("once")?;
+                    strategy = IncludeStrategy::Once;
                 }
             }
             _ => {}
@@ -695,18 +741,29 @@ impl<'a> TContext<'a> {
         let target = self
             .apply_functions_and_variables(memory, &argument)?
             .ok_or(TimError::Fatal)?;
-        // `name!N` or `name!id` picks a block of a URL; for local files PlantUML ignores the selector.
+        // `name!N` or `name!id` picks a block of a file or URL.
         let (what, selector) = match target.rsplit_once('!') {
             Some((what, selector)) => (what.to_owned(), Some(selector.to_owned())),
             None => (target, None),
         };
 
+        if let Some(identity) = self.input_file_identity(&what)
+            && !self.included.insert((identity, selector.clone()))
+        {
+            match strategy {
+                IncludeStrategy::Default => return Ok(()),
+                IncludeStrategy::Once => {
+                    return fail("This file has already been included", line);
+                }
+                IncludeStrategy::Many => {}
+            }
+        }
         let Some((folder, lines)) = self.resolve_include(&what, selector.as_deref(), line)? else {
             return fail(format!("cannot include {what}"), line);
         };
-        let saved = self.enter_folder(folder);
+        let saved = self.paths.enter(folder);
         let outcome = self.execute_lines(memory, &skip_yaml_header(lines).0, None, false);
-        self.paths = saved;
+        self.paths.enter(saved);
         outcome.map(|_| ())
     }
 
@@ -726,7 +783,7 @@ impl<'a> TContext<'a> {
             return Ok(stdlib::puml_resource(stdlib_path).map(|content| {
                 (
                     file.parent_folder(),
-                    lines_of(&content, &description, &description, None, None),
+                    lines_of(&content, &description, &description, None, None).unwrap_or_default(),
                 )
             }));
         }
@@ -740,7 +797,8 @@ impl<'a> TContext<'a> {
                 what,
                 Some(line.location().clone()),
                 selector,
-            );
+            )
+            .unwrap_or_default();
             return Ok(Some((self.paths.current_folder().clone(), lines)));
         }
         if what.starts_with('[') && what.ends_with(']') {
@@ -750,11 +808,31 @@ impl<'a> TContext<'a> {
             return Ok(None);
         };
         let Some(content) = file.read(self.host) else {
-            return fail("Cannot include file", line);
+            return match &file {
+                InputFile::Zip { archive, entry } => fail(
+                    format!(
+                        "cannot include java.io.IOException: Entry not found in ZIP: {entry} ({})",
+                        archive.display()
+                    ),
+                    line,
+                ),
+                InputFile::Local(_) | InputFile::Stdlib { .. } => fail("Cannot include file", line),
+            };
         };
         // PlantUML labels lines read from a diagram block inside an included file "desc2".
-        let lines = lines_of(&content, "desc2", what, Some(line.location().clone()), None);
-        Ok(Some((file.parent_folder(), lines)))
+        let location = Some(line.location().clone());
+        match lines_of(&content, "desc2", what, location, selector) {
+            Some(lines) => Ok(Some((file.parent_folder(), lines))),
+            None => fail(
+                format!("cannot include {what}!{}", selector.unwrap_or("null")),
+                line,
+            ),
+        }
+    }
+
+    /// `None` for what PlantUML does not remember including: anything but a file on disk.
+    fn input_file_identity(&self, name: &str) -> Option<PathBuf> {
+        self.input_file(name).ok()??.identity()
     }
 
     /// URLs the security policy forbids behave like unreachable ones.
@@ -777,9 +855,9 @@ impl<'a> TContext<'a> {
         if let Some((file_name, block_name)) = what.split_once('!')
             && let Some(file) = self.input_file(file_name)?
         {
-            let saved = self.enter_folder(file.parent_folder());
+            let saved = self.paths.enter(file.parent_folder());
             let outcome = self.execute_sub_of_file(memory, line, &what, &file, block_name);
-            self.paths = saved;
+            self.paths.enter(saved);
             return outcome;
         }
         self.execute_sub(memory, line, &what, None)
@@ -817,12 +895,6 @@ impl<'a> TContext<'a> {
             return fail(format!("cannot include {what}"), line);
         };
         self.execute_lines(memory, &lines, None, false).map(|_| ())
-    }
-
-    /// Makes `folder` the base for relative includes and returns the previous paths to restore later.
-    fn enter_folder(&mut self, folder: Folder) -> PathSystem {
-        let entered = PathSystem::new(folder);
-        std::mem::replace(&mut self.paths, entered)
     }
 
     fn execute_includedef(&mut self, memory: &mut Memory, line: &StringLocated) -> TimResult<()> {
@@ -936,6 +1008,31 @@ impl<'a> TContext<'a> {
     }
 }
 
+/// How often one file may be included (PlantUML's `PreprocessorIncludeStrategy`).
+#[derive(Clone, Copy)]
+enum IncludeStrategy {
+    /// The first `!include` counts, the next ones are skipped.
+    Default,
+    /// `!include_many`.
+    Many,
+    /// `!include_once`, where a second time is an error.
+    Once,
+}
+
+/// Text replacement only knows a variable by the spelling it was created under, so `foo.field` becomes
+/// `$foo.field` where that is it, and the other way round.
+fn with_stored_spelling(memory: &Memory, name: &str) -> String {
+    let (root, accessors) = name.split_at(name.find(['.', '[']).unwrap_or(name.len()));
+    let is_stored = |spelling: &str| {
+        let chars: Vec<char> = spelling.chars().collect();
+        memory.variable_name_at(&chars, 0) == spelling
+    };
+    match alias(root) {
+        Some(alias) if !is_stored(root) && is_stored(&alias) => format!("{alias}{accessors}"),
+        _ => name.to_owned(),
+    }
+}
+
 fn java_enum_name(debug_name: &str) -> String {
     let mut name = String::new();
     for (index, c) in debug_name.chars().enumerate() {
@@ -980,7 +1077,7 @@ fn lines_of(
     plain_description: &str,
     parent: Option<LineLocation>,
     selector: Option<&str>,
-) -> Vec<StringLocated> {
+) -> Option<Vec<StringLocated>> {
     let text = String::from_utf8_lossy(content);
     read_lines_of_diagram(
         &text,

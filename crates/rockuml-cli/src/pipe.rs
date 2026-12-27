@@ -24,10 +24,11 @@ pub(crate) fn manage_pipe(settings: &Settings, status: &ExitStatus, console: &mu
     let no_error_image = no_stderr || options.is_true(CliFlag::NoErrorImage);
     let mut reader = DiagramReader {
         lines: lines_of_stdin(settings.charset),
+        lines_read: 0,
         format: Ok(settings.format),
     };
     let mut source = reader.read_single_diagram(true);
-    while let Some(text) = source {
+    while let Some(SingleDiagram { text, line_offset }) = source {
         let blocks = match crash::catch(|| preprocess(&text, settings)) {
             Ok(blocks) => blocks,
             Err(message) => {
@@ -63,6 +64,7 @@ pub(crate) fn manage_pipe(settings: &Settings, status: &ExitStatus, console: &mu
                 format,
                 &blocks,
                 &diagrams,
+                line_offset,
                 no_stderr,
                 no_error_image,
                 status,
@@ -85,6 +87,7 @@ fn generate_diagram(
     format: Result<FileFormat, String>,
     blocks: &[PreprocessedBlock],
     diagrams: &[Created],
+    line_offset: i32,
     no_stderr: bool,
     no_error_image: bool,
     status: &ExitStatus,
@@ -110,6 +113,11 @@ fn generate_diagram(
             for line in report.lines() {
                 console.error(line);
             }
+            // The report above counts from the diagram's start line, this from the first line of the input.
+            console.error(&format!(
+                "Error line {} in standard input",
+                line_offset + error.line + 1
+            ));
         }
     }
     if let Some(image) = image
@@ -246,8 +254,17 @@ fn lines_of_stdin(charset: Charset) -> Box<dyn Iterator<Item = String>> {
     }))
 }
 
+/// The source of one diagram of the input.
+#[derive(Debug, PartialEq, Eq)]
+struct SingleDiagram {
+    text: String,
+    /// The line of the input, from 0, that line 0 of the text is.
+    line_offset: i32,
+}
+
 struct DiagramReader {
     lines: Box<dyn Iterator<Item = String>>,
+    lines_read: i32,
     /// The format `@@@format` lines switch to; `Err` names one that is not ported.
     format: Result<FileFormat, String>,
 }
@@ -263,25 +280,30 @@ enum State {
 impl DiagramReader {
     /// The next diagram from its `@start` line to its `@end` line, which is added if missing. Text before
     /// the first `@start` line makes a `@startuml` diagram when `unmarked_allowed`.
-    fn read_single_diagram(&mut self, unmarked_allowed: bool) -> Option<String> {
+    fn read_single_diagram(&mut self, unmarked_allowed: bool) -> Option<SingleDiagram> {
         static START: LazyLock<Regex> =
             LazyLock::new(|| Regex::new("^@start([A-Za-z]*)$").unwrap());
         let mut state = State::NoContent;
         let mut expected_end = String::new();
         let mut text = String::new();
+        let mut first_line = 0;
         while state != State::Complete {
             let Some(line) = self.lines.next() else {
                 break;
             };
+            let position = self.lines_read;
+            self.lines_read += 1;
             if line.starts_with("@@@format ") {
                 self.manage_format(&line);
                 continue;
             }
             if state == State::NoContent && !line.trim_matches(|c| c <= ' ').is_empty() {
                 state = State::StartMarkNotFound;
+                first_line = position;
             }
             if state == State::StartMarkNotFound && line.starts_with("@start") {
                 text.clear();
+                first_line = position;
                 state = State::StartMarkFound;
                 expected_end = START.captures(&line).map_or_else(
                     || "@end".to_owned(),
@@ -297,11 +319,19 @@ impl DiagramReader {
         }
         match state {
             State::NoContent => None,
-            State::StartMarkNotFound => {
-                unmarked_allowed.then(|| format!("@startuml\n{text}@enduml\n"))
-            }
-            State::StartMarkFound => Some(text + &expected_end),
-            State::Complete => Some(text),
+            State::StartMarkNotFound => unmarked_allowed.then(|| SingleDiagram {
+                text: format!("@startuml\n{text}@enduml\n"),
+                // The start line added here is line 0.
+                line_offset: first_line - 1,
+            }),
+            State::StartMarkFound => Some(SingleDiagram {
+                text: text + &expected_end,
+                line_offset: first_line,
+            }),
+            State::Complete => Some(SingleDiagram {
+                text,
+                line_offset: first_line,
+            }),
         }
     }
 
@@ -321,16 +351,17 @@ impl DiagramReader {
 mod tests {
     use super::*;
 
-    fn diagrams(input: &str) -> Vec<String> {
+    fn diagrams(input: &str) -> Vec<(i32, String)> {
         let lines: Vec<String> = input.lines().map(str::to_owned).collect();
         let mut reader = DiagramReader {
             lines: Box::new(lines.into_iter()),
+            lines_read: 0,
             format: Ok(FileFormat::Png),
         };
         let mut result = Vec::new();
         let mut unmarked_allowed = true;
         while let Some(diagram) = reader.read_single_diagram(unmarked_allowed) {
-            result.push(diagram);
+            result.push((diagram.line_offset, diagram.text));
             unmarked_allowed = false;
         }
         result
@@ -341,18 +372,21 @@ mod tests {
         assert_eq!(
             diagrams("\n@startuml\nA -> B\n@enduml\n@startmindmap\n* x\n@endmindmap\n"),
             [
-                "@startuml\nA -> B\n@enduml\n",
-                "@startmindmap\n* x\n@endmindmap\n"
+                (1, "@startuml\nA -> B\n@enduml\n".to_owned()),
+                (4, "@startmindmap\n* x\n@endmindmap\n".to_owned())
             ]
         );
     }
 
     #[test]
     fn missing_marks_are_added() {
-        assert_eq!(diagrams("A -> B"), ["@startuml\nA -> B\n@enduml\n"]);
+        assert_eq!(
+            diagrams("A -> B"),
+            [(-1, "@startuml\nA -> B\n@enduml\n".to_owned())]
+        );
         assert_eq!(
             diagrams("@startuml\nA -> B"),
-            ["@startuml\nA -> B\n@enduml"]
+            [(0, "@startuml\nA -> B\n@enduml".to_owned())]
         );
     }
 
@@ -361,6 +395,7 @@ mod tests {
         let lines = vec!["@@@format svg".to_owned()];
         let mut reader = DiagramReader {
             lines: Box::new(lines.into_iter()),
+            lines_read: 0,
             format: Ok(FileFormat::Png),
         };
         assert_eq!(reader.read_single_diagram(true), None);

@@ -18,7 +18,6 @@ use crate::diagram::cuca_commands::{
     is_bare_name, unknown_symbol,
 };
 use crate::direction::Direction;
-use crate::java;
 use crate::klimt::url::Url;
 use crate::pattern::{RegexResult, RegexTree, plantuml_regex};
 use crate::skin::SkinParam;
@@ -155,7 +154,7 @@ fn execute_link_element(
 fn link_type(arg: &RegexResult, queue: &str) -> LinkType {
     let head = |key| {
         arg.get(key, 0)
-            .map(|head| java::trim(head).to_lowercase().replace('_', ""))
+            .map(|head| crate::text::trin(head).to_lowercase().replace('_', ""))
     };
     let decor1 = LinkDecor::lookup_decors1(head("HEAD1").as_deref());
     let decor2 = LinkDecor::lookup_decors2(head("HEAD2").as_deref());
@@ -352,7 +351,7 @@ impl SingleLineCommand<DescriptionDiagram> for CreateElementFull {
         let symbol_arg = arg.get("SYMBOL", 0);
         let business = symbol_arg.is_some_and(|symbol| symbol.ends_with('/'));
         let symbol = if let Some(interface) = code_raw.strip_prefix("()") {
-            code_raw = without_quotes_or_brackets(java::trim(interface));
+            code_raw = without_quotes_or_brackets(crate::text::trin(interface));
             Some("interface")
         } else if code_char == Some('(') || code_display == Some('(') {
             Some(business_variant(

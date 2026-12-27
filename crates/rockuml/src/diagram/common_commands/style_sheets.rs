@@ -18,7 +18,7 @@ pub(super) fn single_line_css<D: TitledDiagram + 'static>() -> Box<dyn Command<D
             .titled()
             .skin
             .apply_style_sheet(&[line])
-            .map_err(style_error)
+            .map_err(|error| style_error(&error))
     })
 }
 
@@ -42,7 +42,7 @@ pub(super) fn import<D: TitledDiagram + 'static>() -> Box<dyn Command<D>> {
             .titled()
             .skin
             .apply_style_sheet(&lines)
-            .map_err(style_error)
+            .map_err(|error| style_error(&error))
     })
 }
 
@@ -62,7 +62,7 @@ pub(super) fn skin<D: TitledDiagram + 'static>() -> Box<dyn Command<D>> {
         let cannot_parse =
             |message: &str| CommandError::new(format!("Cannot parse style {name}: {message}"));
         let builder = StyleBuilder::from_style_sheet(&lines)
-            .map_err(|error| cannot_parse(&style_error(error).message))?;
+            .map_err(|error| cannot_parse(&style_error(&error).message))?;
         if builder.is_empty() {
             return Err(cannot_parse(&format!("No style found in {file_name}")));
         }

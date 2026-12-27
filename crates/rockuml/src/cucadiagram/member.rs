@@ -6,7 +6,6 @@ use std::sync::LazyLock;
 use regex::Regex;
 
 use crate::creole::manage_guillemet;
-use crate::java;
 use crate::klimt::url::Url;
 use crate::pattern::{java_regex, plantuml_regex};
 use crate::skin::visibility_modifier::VisibilityModifier;
@@ -46,7 +45,7 @@ impl Member {
         let url = captures.get(2).and_then(|url| Url::parse(url.as_str()));
         let lower = text.to_lowercase();
         let mut display_clean =
-            java::trim(&REMOVE_STATIC_CLASSIFIER_ABSTRACT.replace_all(text, "")).to_owned();
+            crate::text::trin(&REMOVE_STATIC_CLASSIFIER_ABSTRACT.replace_all(text, "")).to_owned();
         if display_clean.is_empty() {
             " ".clone_into(&mut display_clean);
         }
@@ -55,7 +54,7 @@ impl Member {
             .flatten();
         let display = if visibility_modifier.is_some() {
             let rest: String = display_clean.chars().skip(1).collect();
-            java::trim(&manage_guillemet(&rest)).to_owned()
+            crate::text::trin(&manage_guillemet(&rest)).to_owned()
         } else {
             manage_guillemet(&display_clean)
         };

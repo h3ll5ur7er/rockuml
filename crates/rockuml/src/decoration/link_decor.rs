@@ -1,8 +1,6 @@
 //! The decoration drawn at one end of a link, like an arrow head or a diamond (PlantUML's `LinkDecor`,
 //! without the extremity factories).
 
-use crate::java;
-
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum LinkDecor {
     None,
@@ -140,7 +138,7 @@ impl LinkDecor {
         let Some(s) = s else {
             return Self::None;
         };
-        let s = java::trim(s);
+        let s = crate::text::trin(s);
         Self::ALL
             .into_iter()
             .find(|decor| decors(*decor).contains(&s))

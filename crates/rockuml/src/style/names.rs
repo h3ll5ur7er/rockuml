@@ -143,10 +143,6 @@ impl SNames {
             .zip(other.0)
             .all(|(mine, theirs)| mine & theirs == theirs)
     }
-
-    pub(super) fn is_empty(self) -> bool {
-        self.0 == [0; 3]
-    }
 }
 
 #[cfg(test)]
@@ -174,6 +170,5 @@ mod tests {
         let set = SNames::of(&[SName::Root, last]);
         assert!(set.contains_all(SNames::of(&[last])));
         assert!(!SNames::of(&[SName::Root]).contains_all(set));
-        assert!(SNames::default().is_empty());
     }
 }

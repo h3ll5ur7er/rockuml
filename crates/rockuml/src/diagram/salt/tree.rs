@@ -4,7 +4,6 @@ use std::cell::OnceCell;
 
 use super::elements::{Element, TableStrategy, Text, color, widget_font};
 use crate::color::HColor;
-use crate::java;
 use crate::klimt::font::StringBounder;
 use crate::klimt::geom::XDimension2D;
 use crate::klimt::shape::{URectangle, UShape};
@@ -39,7 +38,7 @@ impl Tree {
     /// A row whose label's leading `+`s give its level.
     pub(super) fn add_entry(&mut self, text: &str) {
         let level = text.chars().take_while(|&c| c == '+').count();
-        let label = Text::new(java::trim(&text[level..]), widget_font());
+        let label = Text::new(crate::text::trin(&text[level..]), widget_font());
         self.entries.push(TreeEntry {
             level,
             first: label,

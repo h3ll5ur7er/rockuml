@@ -891,7 +891,9 @@ fn trim_zeros(number: &str) -> String {
     match number.split_once('.') {
         Some((integer, fraction)) => {
             let fraction = fraction.trim_end_matches('0');
-            if fraction.is_empty() {
+            if fraction.is_empty() && integer == "-0" {
+                "0".to_owned()
+            } else if fraction.is_empty() {
                 integer.to_owned()
             } else {
                 format!("{integer}.{fraction}")

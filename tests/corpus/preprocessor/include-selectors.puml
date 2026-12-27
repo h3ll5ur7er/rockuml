@@ -1,0 +1,24 @@
+@startuml
+!include fragments/with-diagram.iuml!1
+!include fragments/with-diagram.iuml!0
+!include fragments/with-diagram.iuml!0
+!include_many fragments/with-diagram.iuml!0
+!include_once fragments/nested/sibling.iuml
+!include fragments/nested/../nested/sibling.iuml
+!include fragments/plain.iuml!3
+!include fragments/with-ids.iuml!SECOND
+@enduml
+
+@startuml
+!include fragments/with-diagram.iuml!7
+@enduml
+
+@startuml
+A -> B
+!include fragments/with-ids.iuml!none
+@enduml
+
+@startuml
+A -> B
+!include fragments/with-ids.iuml!(
+@enduml

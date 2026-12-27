@@ -365,7 +365,7 @@ fn line_with_title(captures: &regex::Captures, drawn_with: char) -> (String, Str
 fn item(captures: &regex::Captures, kind: StripeStyleType) -> (String, StripeStyle) {
     let order = captures[1].chars().count() - 1;
     (
-        java::trim(&captures[2]).to_owned(),
+        crate::text::trin(&captures[2]).to_owned(),
         StripeStyle::of(kind, order),
     )
 }

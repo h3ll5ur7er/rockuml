@@ -14,8 +14,9 @@ mod memory;
 mod paths;
 mod trie;
 mod value;
+mod zip;
 
-pub(crate) use paths::Folder;
+pub(crate) use paths::{Folder, PathSystem};
 
 /// `Date.toString()` in the host's time zone, as `%filedate()` reports a file's modification time.
 pub fn java_date_string(millis: i64, host: &dyn Host) -> String {
@@ -26,7 +27,7 @@ pub fn java_date_string(millis: i64, host: &dyn Host) -> String {
     date::java_date_to_string(millis, &zone)
 }
 
-use context::TContext;
+use context::{TContext, TContextOutput};
 use error::TimError;
 use memory::{Memory, VariableScope};
 use value::TValue;
@@ -34,6 +35,7 @@ use value::TValue;
 use crate::host::Host;
 use crate::jaws;
 use crate::text::StringLocated;
+use crate::warning::Warnings;
 
 /// What the preprocessor knows about the diagram file and the command line.
 #[derive(Default)]
@@ -55,8 +57,10 @@ pub(crate) trait Definitions {
 
 pub(crate) struct Preprocessed {
     pub lines: Vec<StringLocated>,
-    /// The last line then carries the error message.
-    pub failed: bool,
+    /// The lines executed before an error stopped it. The last line, here and in `lines`, then carries the
+    /// error message.
+    pub trace: Option<Vec<StringLocated>>,
+    pub warnings: Warnings,
 }
 
 pub(crate) fn preprocess_block(
@@ -64,9 +68,9 @@ pub(crate) fn preprocess_block(
     host: &dyn Host,
     environment: &PreprocessorEnvironment,
     definitions: &dyn Definitions,
-    current_folder: Folder,
+    paths: PathSystem,
 ) -> Preprocessed {
-    let mut context = TContext::new(host, environment, definitions, current_folder);
+    let mut context = TContext::new(host, environment, definitions, paths);
     let mut memory = Memory::new_global();
     if let Some(first) = lines.first() {
         for (name, value) in &environment.defines {
@@ -79,22 +83,28 @@ pub(crate) fn preprocess_block(
         }
     }
     let outcome = context.execute_lines(&mut memory, lines, None, false);
-    let mut result = context.into_result();
-    let failed = match outcome {
-        Ok(_) => false,
-        Err(TimError::Eater(error)) => {
-            result.push(error.location.with_preprocessor_error(error.message));
-            true
-        }
-        Err(TimError::Fatal | TimError::JsonParse(_)) => {
-            if let Some(last) = lines.last() {
-                result.push(last.with_preprocessor_error("Fatal parsing error"));
-            }
-            true
-        }
+    let TContextOutput {
+        mut result,
+        mut debug,
+        warnings,
+    } = context.into_output();
+    let error = match outcome {
+        Ok(_) => None,
+        Err(TimError::Eater(error)) => Some((error.location, error.message)),
+        Err(TimError::Fatal | TimError::JsonParse(_)) => lines
+            .last()
+            .map(|last| (last.clone(), "Fatal parsing error".to_owned())),
     };
+    let trace = error.map(|(location, message)| {
+        if let Some(last) = debug.last_mut() {
+            *last = last.with_preprocessor_error(&message);
+        }
+        result.push(location.with_preprocessor_error(message));
+        debug
+    });
     Preprocessed {
         lines: jaws::expand_breaklines(result),
-        failed,
+        trace,
+        warnings,
     }
 }

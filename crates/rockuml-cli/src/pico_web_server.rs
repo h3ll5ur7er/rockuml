@@ -13,6 +13,7 @@ use rockuml::diagram::{DiagramError, ExportedImage};
 use rockuml::fonts::FontRegistry;
 use rockuml::json::{JsonObject, JsonValue};
 
+use crate::cli_flag::{CliFlag, Support};
 use crate::cli_options::CliOptions;
 use crate::cli_parsed::CliParsed;
 use crate::crash;
@@ -173,6 +174,7 @@ fn handle_render_request(
     } else {
         format!("@startuml\n{source}\n@enduml")
     };
+    check_options(&options)?;
     let settings = request_settings(&options, FileFormat::Png, fonts)?;
     let format = settings.format;
     let rendered = render(&source, &settings)?.ok_or_else(|| {
@@ -206,6 +208,41 @@ fn render_request_from_json(json: &str) -> Result<(Vec<String>, String), String>
         .ok_or("no source")?
         .to_owned();
     Ok((options, source))
+}
+
+/// Refuses the options that act on the server's machine, like `--config`, `-I` or `--dot-path`, rather than on
+/// the image. What is not known to be harmless is refused.
+fn check_options(options: &[String]) -> Result<(), HttpError> {
+    const ALLOWED_RENDER_FLAGS: [CliFlag; 12] = [
+        CliFlag::Format,
+        CliFlag::DarkMode,
+        CliFlag::Define,
+        CliFlag::DefineLong,
+        CliFlag::Skinparam,
+        CliFlag::SkinparamLong,
+        CliFlag::Pragma,
+        CliFlag::PragmaLong,
+        CliFlag::Theme,
+        CliFlag::Charset,
+        CliFlag::NoMetadata,
+        // The security profile still judges the relative includes this is the directory of.
+        CliFlag::FileDir,
+    ];
+    let parsed =
+        CliParsed::parse(options.to_vec()).map_err(|error| HttpError::BadRequest(error.0))?;
+    let is_refused = |flag: &CliFlag| {
+        // Flags rockuml does not offer are refused with their own message later.
+        matches!(flag.support(), Support::Ported | Support::Ignored)
+            && !ALLOWED_RENDER_FLAGS.contains(flag)
+            && FileFormat::of_flag(*flag).is_none()
+    };
+    match parsed.flags().find(is_refused) {
+        Some(flag) => Err(HttpError::BadRequest(format!(
+            "Option not allowed here: {}",
+            flag.flag()
+        ))),
+        None => Ok(()),
+    }
 }
 
 /// The settings of a request: its options, or `format` alone; the server's fonts.
@@ -278,12 +315,32 @@ fn diagram_response(return_code: &str, format: FileFormat, rendered: &Rendered) 
         format!("X-PlantUML-Diagram-Height: {}", rendered.image.height),
     ];
     if let Some(error) = &rendered.error {
-        head.push(format!("X-PlantUML-Diagram-Error: {}", error.message));
+        head.push(format!(
+            "X-PlantUML-Diagram-Error: {}",
+            one_line(&error.message)
+        ));
         head.push(format!("X-PlantUML-Diagram-Error-Line: {}", error.line + 1));
     }
     let mut response = lines(&head);
     response.extend_from_slice(&rendered.image.data);
     response
+}
+
+/// `text` as a header value. A diagram chooses what its error message says: line breaks in it would let the
+/// diagram write headers of its own.
+fn one_line(text: &str) -> String {
+    let mut line = String::new();
+    let mut after_control = false;
+    for c in text.chars() {
+        let is_control = c.is_ascii_control();
+        if !is_control {
+            line.push(c);
+        } else if !after_control {
+            line.push(' ');
+        }
+        after_control = is_control;
+    }
+    line
 }
 
 fn handle_info() -> Vec<u8> {

@@ -4,7 +4,6 @@
 use super::methods_or_fields_area::{BodyLine, MethodsOrFieldsArea};
 use crate::color::Colors;
 use crate::creole::{CreoleMode, Display};
-use crate::java;
 use crate::klimt::blocks::{
     TextBlockLineBefore, TextBlockMarged, TextBlockVertical, TitledSeparator,
 };
@@ -70,7 +69,7 @@ fn get_title(
         return None;
     }
     let inner: String = s.chars().skip(2).take(length - 4).collect();
-    let display = Display::with_newlines(java::trim(&inner));
+    let display = Display::with_newlines(crate::text::trin(&inner));
     Some(Box::new(display.create0(
         title_config,
         HorizontalAlignment::Left,

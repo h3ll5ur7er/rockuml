@@ -11,14 +11,35 @@ use crate::color::{ColorType, HColor};
 use crate::command::{
     BlocLines, Command, CommandError, CommandResult, Multiline, PatternCommand, SingleLine,
 };
-use crate::diagram::chrome::Warning;
 use crate::diagram::cuca_commands::colors;
 use crate::diagram::mindmap::IdeaShape;
+use crate::java;
 use crate::pattern::{RegexResult, RegexTree, plantuml_regex};
 use crate::stereo::Stereotype;
 use crate::text::LineLocation;
+use crate::warning::Warning;
 
-const OLD_ORDER_WARNING: &str = "Please define Direction/Shape before Color/Id.";
+/// Shows the start of the line in the expected order, like `**_>[#red](id)` for `**[#red](id)_>`
+/// (`CommandWBSItemOld.orderWarning`). `with_code` is false where the code comes after the label.
+fn order_warning(arg: &RegexResult, with_code: bool) -> Warning {
+    let mut start = java::trim(arg.get("TYPE", 0).unwrap_or_default()).to_owned();
+    for (name, before, after) in [
+        ("SHAPE", "", ""),
+        ("DIRECTION", "", ""),
+        ("BACKCOLOR", "[", "]"),
+        ("CODE", "(", ")"),
+    ] {
+        if name == "CODE" && !with_code {
+            continue;
+        }
+        if let Some(value) = arg.get_lazzy(name, 0).filter(|value| !value.is_empty()) {
+            start.extend([before, value, after]);
+        }
+    }
+    Warning::new([format!(
+        "Shape (_) and direction (< >) must come before color and id: start the line with '{start}'"
+    )])
+}
 
 fn type_pattern() -> RegexTree {
     RegexTree::named(1, "TYPE", r"([ \t]*[*+-]+)")
@@ -91,11 +112,11 @@ fn wbs_direction(arg: &RegexResult) -> Direction {
     }
 }
 
-/// An element written on one line; `old_order` warns that its colour or code comes first.
+/// An element written on one line.
 fn add_single_line_item(
     diagram: &mut WbsDiagram,
     arg: &RegexResult,
-    old_order: bool,
+    warning: Option<Warning>,
 ) -> CommandResult {
     let label = arg.get("LABEL", 0);
     let code = arg.get_lazzy("CODE", 0).map(str::to_owned);
@@ -107,10 +128,8 @@ fn add_single_line_item(
     } else if label.is_none() {
         return Err(CommandError::new("Missing label for WBS node."));
     }
-    if old_order {
-        diagram
-            .titled
-            .add_warning(Warning(OLD_ORDER_WARNING.to_owned()));
+    if let Some(warning) = warning {
+        diagram.titled.add_warning(warning);
     }
     let level = smart_level(diagram, arg.get("TYPE", 0).unwrap_or_default())?;
     diagram.add_idea_labelled(
@@ -142,7 +161,7 @@ pub(super) fn item_new(quoted: bool) -> Box<dyn Command<WbsDiagram>> {
     } else {
         parts.extend([color_and_code(), optional_label(), RegexTree::end()]);
     }
-    item(parts, false)
+    item(parts, |_| None)
 }
 
 /// PlantUML's `CommandWBSItemOld`: the colour and code before the shape and direction.
@@ -162,15 +181,18 @@ pub(super) fn item_old(quoted: bool) -> Box<dyn Command<WbsDiagram>> {
             RegexTree::end(),
         ]);
     }
-    item(parts, true)
+    item(parts, move |arg| Some(order_warning(arg, !quoted)))
 }
 
-fn item(parts: Vec<RegexTree>, old_order: bool) -> Box<dyn Command<WbsDiagram>> {
+fn item(
+    parts: Vec<RegexTree>,
+    warning: impl Fn(&RegexResult) -> Option<Warning> + 'static,
+) -> Box<dyn Command<WbsDiagram>> {
     Box::new(SingleLine(
         PatternCommand::new(
             RegexTree::concat(parts),
             move |diagram: &mut WbsDiagram, _: &LineLocation, arg: &RegexResult| {
-                add_single_line_item(diagram, arg, old_order)
+                add_single_line_item(diagram, arg, warning(arg))
             },
         )
         .untrimmed(),
@@ -247,7 +269,7 @@ fn multiline(start: fn() -> Vec<RegexTree>, old_order: bool) -> Box<dyn Command<
                 if old_order {
                     diagram
                         .titled
-                        .add_warning(Warning(OLD_ORDER_WARNING.to_owned()));
+                        .add_warning(order_warning(&first_match, true));
                 }
                 let level = smart_level(diagram, first_match.get("TYPE", 0).unwrap_or_default())?;
                 diagram.add_idea(NewElement {

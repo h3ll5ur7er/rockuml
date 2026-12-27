@@ -1,0 +1,32 @@
+@startuml
+start
+#pink:one line;
+<<note>>:stereotype first;
+if (test) is (yes) then <<#lightblue>>
+  :a;
+elseif (other) is (maybe) then <<#yellow>>
+  :b;
+endif
+#lightgreen:if (old way?) then (yes)
+  #palegreen:several
+  lines;
+else (no)
+endif
+#red:while (more?)
+  :work;
+endwhile
+#orange:switch (which?)
+case (x)
+  :x;
+endswitch
+#cyan:repeat :again;
+  :loop;
+repeat while (more?)
+partition Old
+  :inside;
+end group
+group #eee "Older" <<big>>
+  :inside;
+endgroup
+stop
+@enduml
