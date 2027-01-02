@@ -152,14 +152,14 @@ mod tests {
         svg.set_attribute("b", "1");
         svg.set_attribute("a", "x\"<&>");
         svg.set_attribute("b", "2");
-        svg.append_processing_instruction("plantuml", "1.2026.8");
+        svg.append_processing_instruction("plantuml", "1.2026.10");
         svg.append_child(XmlNode::new("defs"));
         let mut text = XmlNode::new("text");
         text.set_text_content("a < b & \"c\" > d");
         svg.append_child(text);
         assert_eq!(
             svg.to_xml(),
-            r#"<svg b="2" a="x&quot;&lt;&amp;>"><?plantuml 1.2026.8?><defs/><text>a &lt; b &amp; "c" > d</text></svg>"#
+            r#"<svg b="2" a="x&quot;&lt;&amp;>"><?plantuml 1.2026.10?><defs/><text>a &lt; b &amp; "c" > d</text></svg>"#
         );
     }
 }

@@ -1,0 +1,158 @@
+DPI: 96
+dimension: [ 196.3955 ; 76.8333 ]
+scaleFactor: 1.0000
+seed: 3559445379249077550
+svgLinkTarget: _top
+hoverPathColorRGB: null
+preserveAspectRatio: none
+
+TEXT:
+  text: Name
+  position: [ 6.0000 ; 15.3333 ]
+  orientation: 0
+  font: SansSerif.plain/12 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+TEXT:
+  text: Zoe
+  position: [ 68.2605 ; 15.3333 ]
+  orientation: 0
+  font: SansSerif.plain/12 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+LINE:
+  pt1: [ 66.2605 ; 18.0000 ]
+  pt2: [ 133.2605 ; 18.0000 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff000000
+
+LINE:
+  pt1: [ 66.2605 ; 15.0000 ]
+  pt2: [ 66.2605 ; 17.0000 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff000000
+
+LINE:
+  pt1: [ 133.2605 ; 15.0000 ]
+  pt2: [ 133.2605 ; 17.0000 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff000000
+
+TEXT:
+  text: Size
+  position: [ 6.0000 ; 31.3333 ]
+  orientation: 0
+  font: SansSerif.plain/12 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+RECTANGLE:
+  pt1: [ 65.2605 ; 22.0000 ]
+  pt2: [ 145.7162 ; 37.0000 ]
+  xCorner: 0
+  yCorner: 0
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff000000
+  backcolor: ffeeeeee
+
+TEXT:
+  text: small
+  position: [ 67.2605 ; 33.3333 ]
+  orientation: 0
+  font: SansSerif.plain/12 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+LINE:
+  pt1: [ 134.7162 ; 22.0000 ]
+  pt2: [ 134.7162 ; 37.0000 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff000000
+
+POLYGON:
+  points:
+   - [ 137.7162 ; 28.0000 ]
+   - [ 143.7162 ; 28.0000 ]
+   - [ 140.7162 ; 32.0000 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff000000
+  backcolor: ff000000
+
+RECTANGLE:
+  pt1: [ 8.5000 ; 42.5000 ]
+  pt2: [ 34.3070 ; 58.5000 ]
+  xCorner: 10
+  yCorner: 10
+  stroke: 0.0-0.0-2.5
+  shadow: 0
+  color: ff000000
+  backcolor: ffeeeeee
+
+TEXT:
+  text: OK
+  position: [ 10.5000 ; 53.8333 ]
+  orientation: 0
+  font: SansSerif.plain/12 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+RECTANGLE:
+  pt1: [ 67.7605 ; 42.5000 ]
+  pt2: [ 135.8914 ; 58.5000 ]
+  xCorner: 10
+  yCorner: 10
+  stroke: 0.0-0.0-2.5
+  shadow: 0
+  color: ff000000
+  backcolor: ffeeeeee
+
+TEXT:
+  text: Cancel
+  position: [ 69.7605 ; 53.8333 ]
+  orientation: 0
+  font: SansSerif.plain/12 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+RECTANGLE:
+  pt1: [ 65.2605 ; 37.0000 ]
+  pt2: [ 190.3955 ; 72.0000 ]
+  xCorner: 0
+  yCorner: 0
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff000000
+  backcolor: ffeeeeee
+
+TEXT:
+  text: medium
+  position: [ 65.2605 ; 46.3333 ]
+  orientation: 0
+  font: SansSerif.plain/12 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+TEXT:
+  text: large
+  position: [ 65.2605 ; 58.3333 ]
+  orientation: 0
+  font: SansSerif.plain/12 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+TEXT:
+  text: extra large
+  position: [ 65.2605 ; 70.3333 ]
+  orientation: 0
+  font: SansSerif.plain/12 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+

@@ -210,6 +210,44 @@ root lane=null out=null
   simple "A list:\n* first item\n* second item\n** nested item" lane=null box=null in=(null [])
   simple "Title\n----\nBody below a line" lane=null box=null in=(null [])
   stop lane=null in=(null [])
+=== activity/deprecated-colors.puml
+next=(null []) current=InstructionList
+root lane=null out=null
+  start lane=null in=(null [])
+  simple "one line" lane=null box=null in=(null [])
+  simple "stereotype first" lane=null box=null in=(null [])
+  if lane=null in=(null []) out=(null []) stereo="<<#lightblue>>" endif
+    then test="test" positive=("yes" []) inlabel=(null []) inlink=(null []) special=(null []) color=#ADD8E6 specialColors=[ ]
+      list lane=null out=null
+        simple "a" lane=null box=null in=(null [])
+    then test="other" positive=("maybe" []) inlabel=(null []) inlink=(null []) special=null color=#FFFF00 specialColors=[ ]
+      list lane=null out=null
+        simple "b" lane=null box=null in=(null [])
+    else test=null positive=(null []) inlabel=(null []) inlink=(null []) special=(null []) specialColors=[ ]
+      list lane=null out=null
+  if lane=null in=(null []) out=(null []) endif
+    then test="old way?" positive=("yes" []) inlabel=(null []) inlink=(null []) special=(null []) specialColors=[ ]
+      list lane=null out=null
+        simple "several\nlines" lane=null box=null in=(null [])
+    else test=null positive=("no" []) inlabel=(null []) inlink=(null []) special=(null []) specialColors=[ ]
+      list lane=null out=null
+  while lane=null test="more?" yes=null in=(null []) out=(null []) backward=null box=null incoming1=(null []) incoming2=(null []) testCalled
+    list lane=null out=null
+      simple "work" lane=null box=null in=(null [])
+  switch lane=null test="which?" in=(null []) colors=[ ] endColors=[ ]
+    case test="x" positive=("x" []) inlabel=("x" []) inlink=(null []) special=(null []) specialColors=[ ]
+      list lane=null out=null
+        simple "x" lane=null box=null in=(null [])
+  repeat lane=null laneOut=null laneBackward=null in=(null []) start="again" boxIn=null stereoLoop=null backward=null box=null stereoBack=null test="more?" yes=null out=null incoming1=(null []) incoming2=(null []) end=(null []) stereo2=null testCalled
+    list lane=null out=null
+      simple "loop" lane=null box=null in=(null [])
+  group PARTITION title="Old" in=(null []) back=transparent
+    list lane=null out=null
+      simple "inside" lane=null box=null in=(null [])
+  group GROUP title="Older" in=(null []) back=#EEEEEE
+    list lane=null out=null
+      simple "inside" lane=null box=null in=(null [])
+  stop lane=null in=(null [])
 === activity/detach.puml
 next=(null []) current=InstructionList
 root lane=null out=null
@@ -864,6 +902,23 @@ root lane=null out=null
           simple "Charge the card" lane=null box=null in=(null [])
       simple "Ship the order" lane=null box=null in=(null [])
   stop lane=null in=(null [])
+=== activity/partition-short-title.puml
+next=(null []) current=InstructionList
+root lane=null out=null
+  group PARTITION title="G" in=(null []) back=transparent
+    list lane=null out=null
+      fork laneIn=null laneOut=null in=(null []) style=FORK label=null finished
+        list lane=null out=(null [])
+          simple "a" lane=null box=null in=(null [])
+  group PARTITION title="W" in=(null []) back=transparent
+    list lane=null out=null
+      if lane=null in=(null []) out=(null []) endif
+        then test="x?" positive=("yes" []) inlabel=(null []) inlink=(null []) special=(null []) specialColors=[ ]
+          list lane=null out=null
+            simple "b" lane=null box=null in=(null [])
+        else test=null positive=("no" []) inlabel=(null []) inlink=(null []) special=(null []) specialColors=[ ]
+          list lane=null out=null
+            simple "c" lane=null box=null in=(null [])
 === activity/repeat-arrow-label.puml
 next=(null []) current=InstructionList
 root lane=null out=null
@@ -925,6 +980,96 @@ root lane=null out=null
   repeat lane=null laneOut=null laneBackward=null in=(null []) start=null boxIn=null stereoLoop=null backward=null box=null stereoBack=null test=null yes=null out=null incoming1=(null []) incoming2=(null []) end=(null []) stereo2=null
     list lane=null out=null
       simple "a" lane=null box=null in=(null [])
+=== activity/shadowing-condition-diamond.puml
+next=(null []) current=InstructionList
+root lane=null out=null
+  start lane=null in=(null [])
+  if lane=null in=(null []) out=(null []) endif
+    then test="ready?" positive=("yes" []) inlabel=(null []) inlink=(null []) special=(null []) specialColors=[ ]
+      list lane=null out=null
+        simple "go" lane=null box=null in=(null [])
+    else test=null positive=("no" []) inlabel=(null []) inlink=(null []) special=(null []) specialColors=[ ]
+      list lane=null out=null
+        simple "wait" lane=null box=null in=(null [])
+  stop lane=null in=(null [])
+=== activity/shadowing-condition-inside.puml
+next=(null []) current=InstructionList
+root lane=null out=null
+  start lane=null in=(null [])
+  if lane=null in=(null []) out=(null []) endif
+    then test="ready?" positive=("yes" []) inlabel=(null []) inlink=(null []) special=(null []) specialColors=[ ]
+      list lane=null out=null
+        simple "go" lane=null box=null in=(null [])
+    else test=null positive=("no" []) inlabel=(null []) inlink=(null []) special=(null []) specialColors=[ ]
+      list lane=null out=null
+        simple "wait" lane=null box=null in=(null [])
+  stop lane=null in=(null [])
+=== activity/shadowing-style.puml
+next=(null []) current=InstructionList
+root lane=null out=null
+  start lane=null in=(null [])
+    note LEFT NOTE "alone" lane=null
+  simple "Read the sensor" lane=null box=input in=(null []) stereo="<<input>>"
+  simple "Send the alarm" lane=null box=output in=(null []) stereo="<<output>>"
+  simple "Compute" lane=null box=procedure in=(null []) stereo="<<procedure>>"
+  simple "Load" lane=null box=load in=(null []) stereo="<<load>>"
+  simple "Save" lane=null box=save in=(null []) stereo="<<save>>"
+  simple "Poll" lane=null box=continuous in=(null []) stereo="<<continuous>>"
+  simple "Task" lane=null box=task in=(null []) stereo="<<task>>"
+  simple "Order placed" lane=null box=objectSignal in=(null []) stereo="<<objectSignal>>"
+  simple "Payment" lane=null box=acceptEvent in=(null []) stereo="<<acceptEvent>>"
+  simple "Every hour" lane=null box=timeEvent in=(null []) stereo="<<timeEvent>>"
+  if lane=null in=(null []) out=(null []) endif
+    note LEFT NOTE "left note" lane=null
+    note RIGHT NOTE "right note" lane=null
+    then test="ready?" positive=("yes" []) inlabel=(null []) inlink=(null []) special=(null []) specialColors=[ ]
+      list lane=null out=null
+        simple "go" lane=null box=null in=(null [])
+    else test=null positive=("no" []) inlabel=(null []) inlink=(null []) special=(null []) specialColors=[ ]
+      list lane=null out=null
+        simple "wait" lane=null box=null in=(null [])
+  while lane=null test="more?" yes="yes" in=(null []) out=("no" []) backward=null box=null incoming1=(null []) incoming2=(null []) testCalled
+    list lane=null out=null
+      simple "work" lane=null box=null in=(null [])
+        note RIGHT FLOATING_NOTE "floating" lane=null
+  spot "A" lane=null in=(null []) killed
+  spot "A" lane=null in=(null [])
+  simple "resume" lane=null box=null in=(null [])
+  end lane=null in=(null [])
+=== activity/shadowing.puml
+next=(null []) current=InstructionList
+root lane=null out=null
+  start lane=null in=(null [])
+  simple "read input" lane=null box=null in=(null [])
+    note RIGHT NOTE "from stdin" lane=null
+  if lane=null in=(null []) out=(null []) endif
+    then test="valid?" positive=("yes" []) inlabel=(null []) inlink=(null []) special=(null []) specialColors=[ ]
+      list lane=null out=null
+        simple "process" lane=null box=null in=(null [])
+    else test=null positive=("no" []) inlabel=(null []) inlink=(null []) special=(null []) specialColors=[ ]
+      list lane=null out=null
+        simple "reject" lane=null box=null in=(null [])
+        stop lane=null in=(null [])
+  simple "prepare" lane=null box=null in=(null [])
+  fork laneIn=null laneOut=null in=(null []) style=FORK label=null finished
+    list lane=null out=(null [])
+      simple "a" lane=null box=null in=(null [])
+    list lane=null out=(null [])
+      simple "b" lane=null box=null in=(null [])
+  group PARTITION title="Output" in=(null []) back=transparent
+    list lane=null out=null
+      repeat lane=null laneOut=null laneBackward=null in=(null []) start=null boxIn=null stereoLoop=null backward=null box=null stereoBack=null test="more?" yes=null out=null incoming1=(null []) incoming2=(null []) end=(null []) stereo2=null testCalled
+        list lane=null out=null
+          simple "write" lane=null box=null in=(null [])
+  switch lane=null test="kind" in=(null []) colors=[ ] endColors=[ ]
+    case test="x" positive=("x" []) inlabel=("x" []) inlink=(null []) special=(null []) specialColors=[ ]
+      list lane=null out=null
+        simple "x" lane=null box=null in=(null [])
+    case test="y" positive=("y" []) inlabel=("y" []) inlink=(null []) special=(null []) specialColors=[ ]
+      list lane=null out=null
+        simple "y" lane=null box=null in=(null [])
+  simple "done" lane=null box=null in=(null [])
+  end lane=null in=(null [])
 === activity/skinparam-activity.puml
 next=(null []) current=InstructionList
 root lane=null out=null
@@ -959,11 +1104,12 @@ root lane=null out=null
   simple "Read" lane=null box=null in=(null [])
   if lane=null in=(null []) out=(null []) endif
     note RIGHT NOTE "Reversed note" lane=null
-    then test="Valid?" positive=("yes" []) inlabel=(null []) inlink=(null []) special=null specialColors=[ ]
+    then test="Valid?" positive=("yes" []) inlabel=(null []) inlink=(null []) special=(null []) specialColors=[ ]
       list lane=null out=null
-        simple "Write;\nelse (no)\n  #lightblue:Discard" lane=null box=null in=(null [])
-    else test=null positive=(null []) inlabel=(null []) inlink=(null []) special=(null []) specialColors=[ ]
+        simple "Write" lane=null box=null in=(null [])
+    else test=null positive=("no" []) inlabel=(null []) inlink=(null []) special=(null []) specialColors=[ ]
       list lane=null out=null
+        simple "Discard" lane=null box=null in=(null [])
   stop lane=null in=(null [])
 === activity/skinparam-reversecolor-order.puml
 next=(null []) current=InstructionList
@@ -972,11 +1118,12 @@ root lane=null out=null
   simple "Read" lane=null box=null in=(null [])
   if lane=null in=(null []) out=(null []) endif
     note RIGHT NOTE "Reversed note" lane=null
-    then test="Valid?" positive=("yes" []) inlabel=(null []) inlink=(null []) special=null specialColors=[ ]
+    then test="Valid?" positive=("yes" []) inlabel=(null []) inlink=(null []) special=(null []) specialColors=[ ]
       list lane=null out=null
-        simple "Write;\nelse (no)\n  #lightblue:Discard" lane=null box=null in=(null [])
-    else test=null positive=(null []) inlabel=(null []) inlink=(null []) special=(null []) specialColors=[ ]
+        simple "Write" lane=null box=null in=(null [])
+    else test=null positive=("no" []) inlabel=(null []) inlink=(null []) special=(null []) specialColors=[ ]
       list lane=null out=null
+        simple "Discard" lane=null box=null in=(null [])
   stop lane=null in=(null [])
 === activity/split-basic.puml
 next=(null []) current=InstructionList

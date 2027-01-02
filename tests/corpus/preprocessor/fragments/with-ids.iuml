@@ -1,0 +1,6 @@
+@startuml(id=FIRST)
+First -> Id : no
+@enduml
+@startuml(id=SECOND)
+Second -> Id : picked by name
+@enduml

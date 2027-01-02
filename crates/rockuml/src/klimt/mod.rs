@@ -14,6 +14,7 @@ pub(crate) mod graphic_strings;
 pub(crate) mod group;
 pub(crate) mod image;
 pub(crate) mod limit_finder;
+pub(crate) mod natural_spline;
 pub(crate) mod png;
 pub(crate) mod shape;
 pub(crate) mod sprite;

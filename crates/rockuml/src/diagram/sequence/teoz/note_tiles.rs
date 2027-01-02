@@ -8,7 +8,6 @@ use std::rc::Rc;
 use super::communication::LIVE_DELTA_SIZE;
 use super::components;
 use super::living_space::{EventsHistoryMode, LivingSpace};
-use super::self_tile::CommunicationTileSelf;
 use super::tile::{Tile, TileArguments};
 use super::y_gauge::YGauge;
 use crate::diagram::sequence::model::{EventId, Note, NotePosition, ParticipantId};
@@ -60,10 +59,17 @@ impl<'a> NoteTile<'a> {
         };
         let contact_relative = tile.contact_point_relative();
         let height = tile.preferred_height();
-        tile.y_gauge = if note.parallel {
+        let footprint = (participant1, note.position);
+        let anchors_in_run = current_y.note_anchors_in_run();
+        tile.y_gauge = if note.parallel && anchors_in_run.contains(&footprint) {
+            // On the arrow line it would be drawn over the other note, so it goes below instead.
+            YGauge::create_propagating(current_y, height).with_note_anchors_in_run(anchors_in_run)
+        } else if note.parallel {
             YGauge::create_parallel(current_y, contact_relative, height)
+                .with_note_anchors_in_run(&[anchors_in_run, &[footprint]].concat())
         } else {
             YGauge::create_with_contact(current_y, contact_relative, height)
+                .with_note_anchors_in_run(&[footprint])
         };
         tile
     }
@@ -391,16 +397,6 @@ impl<'a> Tile<'a> for NotesTile<'a> {
     }
 }
 
-/// The gauge of a tile wrapped with a note: its top and arrow line stay, its bottom may go down.
-fn wrapped_gauge(inner: &YGauge, height: f64) -> YGauge {
-    YGauge {
-        min: inner.min.clone(),
-        max: inner.min.add_at_least(height),
-        contact: inner.contact.clone(),
-        origin: inner.origin.clone(),
-    }
-}
-
 /// Which side of a message a note goes on.
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub(super) enum Side {
@@ -505,7 +501,7 @@ impl<'a> CommunicationTileNoteSide<'a> {
             participant,
             create,
         };
-        wrapper.y_gauge = wrapped_gauge(wrapper.tile.y_gauge(), wrapper.preferred_height());
+        wrapper.y_gauge = YGauge::wrapping(wrapper.tile.y_gauge(), wrapper.preferred_height());
         wrapper
     }
 
@@ -621,7 +617,7 @@ impl<'a> CommunicationTileNoteLevel<'a> {
             level,
             component,
         };
-        wrapper.y_gauge = wrapped_gauge(wrapper.tile.y_gauge(), wrapper.preferred_height());
+        wrapper.y_gauge = YGauge::wrapping(wrapper.tile.y_gauge(), wrapper.preferred_height());
         wrapper
     }
 
@@ -735,7 +731,8 @@ impl<'a> Tile<'a> for CommunicationTileNoteLevel<'a> {
 /// A note beside a message to self; the participant's box clears it.
 pub(super) struct CommunicationTileSelfNote<'a> {
     arguments: Rc<TileArguments<'a>>,
-    tile: CommunicationTileSelf<'a>,
+    tile: Box<dyn Tile<'a> + 'a>,
+    participant: ParticipantId,
     note: NoteBeside,
     y_gauge: YGauge,
 }
@@ -743,7 +740,8 @@ pub(super) struct CommunicationTileSelfNote<'a> {
 impl<'a> CommunicationTileSelfNote<'a> {
     pub(super) fn new(
         arguments: Rc<TileArguments<'a>>,
-        tile: CommunicationTileSelf<'a>,
+        tile: Box<dyn Tile<'a> + 'a>,
+        participant: ParticipantId,
         note: &'a Note,
         side: Side,
     ) -> Self {
@@ -752,8 +750,9 @@ impl<'a> CommunicationTileSelfNote<'a> {
             note: NoteBeside::new(&arguments, note, side, true),
             arguments,
             tile,
+            participant,
         };
-        wrapper.y_gauge = wrapped_gauge(wrapper.tile.y_gauge(), wrapper.preferred_height());
+        wrapper.y_gauge = YGauge::wrapping(wrapper.tile.y_gauge(), wrapper.preferred_height());
         wrapper
     }
 
@@ -784,7 +783,7 @@ impl<'a> Tile<'a> for CommunicationTileSelfNote<'a> {
 
     fn preferred_height(&self) -> f64 {
         self.note
-            .height_beside(&self.tile, self.arguments.string_bounder())
+            .height_beside(self.tile.as_ref(), self.arguments.string_bounder())
     }
 
     fn on_gauge_resolved(&self) {
@@ -794,7 +793,7 @@ impl<'a> Tile<'a> for CommunicationTileSelfNote<'a> {
     fn add_constraints(&self) {
         self.tile.add_constraints();
         let string_bounder = self.arguments.string_bounder();
-        let living_space = self.tile.living_space1();
+        let living_space = self.arguments.living_space(self.participant);
         match self.note.side {
             Side::Left => {
                 let overflow = living_space.pos_b().current_value() - self.min_x().current_value();
@@ -813,12 +812,12 @@ impl<'a> Tile<'a> for CommunicationTileSelfNote<'a> {
     }
 
     fn min_x(&self) -> Real {
-        self.note.min_x(&self.tile, self.note_position())
+        self.note.min_x(self.tile.as_ref(), self.note_position())
     }
 
     fn max_x(&self) -> Real {
         self.note.max_x(
-            &self.tile,
+            self.tile.as_ref(),
             &self.note_position(),
             self.arguments.string_bounder(),
         )

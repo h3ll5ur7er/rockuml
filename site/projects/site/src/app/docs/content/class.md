@@ -225,6 +225,18 @@ Padawan "1" --> "1" Lightsaber : borrows <
 @enduml
 ```
 
+A role goes after the multiplicity and a slash, in quotes of its own. Like a member, it can start with a visibility:
+
+```rockuml
+@startuml
+class Batman
+class Robin
+class Batmobile
+Batman "1"/"+mentor" --> "*"/"-sidekicks" Robin
+Batman "1"/"#driver" --> "1"/"car" Batmobile
+@enduml
+```
+
 ### Association classes and qualifiers
 
 An association class hangs off the relation between two classes with `(A, B) .. C`. A qualifier is written in brackets at the end of the relation:
@@ -320,6 +332,10 @@ shinobi.leaf.Naruto -- shinobi.sand.Gaara : friends
 @enduml
 ```
 
+`set separator ::` changes what splits a name into packages, and `set separator none` keeps names whole.
+
+`package leaf as "Hidden Leaf Village" { … }` and `package "Hidden Leaf Village" as leaf { … }` both give a package a short name for links next to the title it shows.
+
 `together { … }` keeps classes close to each other without drawing a frame.
 
 ## Notes
@@ -344,7 +360,7 @@ Inscription .. Ring
 
 ## Showing and hiding
 
-`hide` and `show` choose what is drawn: `hide empty members`, `hide fields`, `hide methods`, `hide circle`, `hide stereotype`, or the same for a single class (`show Hero fields`).
+`hide` and `show` choose what is drawn: `hide empty members`, `hide fields`, `hide methods`, `hide circle`, `hide stereotype`, or the same for a single class (`show Hero fields`). `hide Hero` makes a class invisible but keeps its place; `remove Hero` lays the diagram out without it.
 
 ```rockuml
 @startuml

@@ -2,8 +2,9 @@
 //! (PlantUML's `Panels` and its subclasses, with the shapes of `timingdiagram.graphic`).
 
 use super::player::{
-    AbstractStatePlayer, ChangeState, HIGH_STRING, LOW_STRING, NotePosition, Player, PlayerAnalog,
-    PlayerBinary, PlayerClock, PlayerKind, TimeConstraint, TimingNote, TimingStyle, is_flat,
+    AbstractNumericPlayer, AbstractStatePlayer, ChangeState, HIGH_STRING, LOW_STRING, NotePosition,
+    NumericStyle, Player, PlayerBinary, PlayerClock, PlayerKind, TimeConstraint, TimingNote,
+    TimingStyle, is_flat,
 };
 use super::ruler::{TimingRuler, apply_for_vlines};
 use super::time::TimeTick;
@@ -88,9 +89,9 @@ pub(super) fn panels<'a>(
             base: base(&player.notes, &binary.constraints),
             binary,
         }),
-        PlayerKind::Analog(analog) => Box::new(PanelsAnalog {
-            base: base(&[], &analog.constraints),
-            analog,
+        PlayerKind::Numeric(numeric) => Box::new(PanelsNumeric {
+            base: base(&[], &numeric.constraints),
+            numeric,
         }),
     }
 }
@@ -184,14 +185,14 @@ impl PanelsBase<'_> {
     }
 }
 
-fn hline(length: f64) -> UShape {
+pub(super) fn hline(length: f64) -> UShape {
     UShape::Line {
         dx: length,
         dy: 0.0,
     }
 }
 
-fn vline(length: f64) -> UShape {
+pub(super) fn vline(length: f64) -> UShape {
     UShape::Line {
         dx: 0.0,
         dy: length,
@@ -203,7 +204,7 @@ fn polygon(points: &[(f64, f64)]) -> UShape {
 }
 
 /// An open path through the points.
-fn path(points: &[(f64, f64)]) -> UShape {
+pub(super) fn path(points: &[(f64, f64)]) -> UShape {
     let segments = points
         .iter()
         .enumerate()
@@ -1080,15 +1081,16 @@ impl Panels for PanelsBinary<'_> {
     }
 }
 
-/// Analog players: a line through their values, the scale on the left (`PanelsAnalog`).
-struct PanelsAnalog<'a> {
+/// Numeric players: their values joined by lines or steps, the scale on the left (`PanelsNumeric`,
+/// `PanelsAnalog`, `PanelsDigital`).
+struct PanelsNumeric<'a> {
     base: PanelsBase<'a>,
-    analog: &'a PlayerAnalog,
+    numeric: &'a AbstractNumericPlayer,
 }
 
-impl PanelsAnalog<'_> {
+impl PanelsNumeric<'_> {
     fn get_ypos(&self, string_bounder: &dyn StringBounder, value: f64) -> f64 {
-        let series = &self.analog.time_series;
+        let series = &self.numeric.time_series;
         let suggested_height = self.base.suggested_height();
         let y = (value - series.get_min()) * (suggested_height - 2.0 * MARGIN_Y)
             / (series.get_max() - series.get_min());
@@ -1101,7 +1103,7 @@ impl PanelsAnalog<'_> {
 
     /// The integers of the scale that get a label and a line.
     fn ticks(&self, every: i32) -> impl Iterator<Item = i32> {
-        let series = &self.analog.time_series;
+        let series = &self.numeric.time_series;
         let first = series.get_min().ceil() as i32;
         let last = series.get_max().floor() as i32;
         (first..=last).filter(move |i| i % every == 0)
@@ -1109,16 +1111,30 @@ impl PanelsAnalog<'_> {
 
     /// The values the scale is labelled with.
     fn scale_values(&self) -> Vec<f64> {
-        let series = &self.analog.time_series;
-        match self.analog.ticks_every {
+        let series = &self.numeric.time_series;
+        match self.numeric.ticks_every {
             None => vec![series.get_min(), series.get_max()],
             Some(every) => self.ticks(every).map(f64::from).collect(),
         }
     }
 
+    /// Joins a value to the next one. A digital signal holds the value until the next one's time.
+    fn draw_segment(&self, ug: &UGraphic, (x1, y1): (f64, f64), (x2, y2): (f64, f64)) {
+        match self.numeric.style {
+            NumericStyle::Analog => ug.translated(x1, y1).draw(&UShape::Line {
+                dx: x2 - x1,
+                dy: y2 - y1,
+            }),
+            NumericStyle::Digital => {
+                ug.translated(x1, y1).draw(&hline(x2 - x1));
+                ug.translated(x2, y1).draw(&vline(y2 - y1));
+            }
+        }
+    }
+
     fn get_text_block(&self, value: f64) -> SheetBlock2 {
         self.base
-            .create_text_block(&self.analog.time_series.get_display_value(value))
+            .create_text_block(&self.numeric.time_series.get_display_value(value))
     }
 
     fn draw_scale_label(&self, ug: &UGraphic, value: f64, full_available_width: f64) {
@@ -1132,7 +1148,7 @@ impl PanelsAnalog<'_> {
     }
 }
 
-impl Panels for PanelsAnalog<'_> {
+impl Panels for PanelsNumeric<'_> {
     fn draw_left_panel(&self, ug: &UGraphic, full_available_width: f64) {
         for value in self.scale_values() {
             self.draw_scale_label(ug, value, full_available_width);
@@ -1142,7 +1158,7 @@ impl Panels for PanelsAnalog<'_> {
     fn draw_right_panel(&self, ug: &UGraphic) {
         let base = &self.base;
         let string_bounder = ug.string_bounder();
-        if let Some(every) = self.analog.ticks_every {
+        if let Some(every) = self.numeric.ticks_every {
             let ug = apply_for_vlines(ug, &base.style);
             for i in self.ticks(every) {
                 ug.translated(0.0, self.get_ypos(string_bounder, f64::from(i)))
@@ -1151,15 +1167,12 @@ impl Panels for PanelsAnalog<'_> {
         }
         let ug = base.get_context().apply(ug);
         let mut lastx = 0.0;
-        let mut last_value = self.analog.initial_state.unwrap_or(0.0);
-        for (tick, &value) in &self.analog.time_series.values {
+        let mut last_value = self.numeric.initial_state.unwrap_or(0.0);
+        for (tick, &value) in &self.numeric.time_series.values {
             let y1 = self.get_ypos(string_bounder, last_value);
             let y2 = self.get_ypos(string_bounder, value);
             let x = base.ruler.get_pos_in_pixel(tick);
-            ug.translated(lastx, y1).draw(&UShape::Line {
-                dx: x - lastx,
-                dy: y2 - y1,
-            });
+            self.draw_segment(&ug, (lastx, y1), (x, y2));
             lastx = x;
             last_value = value;
         }
@@ -1199,7 +1212,7 @@ impl Panels for PanelsAnalog<'_> {
         tick: &TimeTick,
     ) -> Option<IntricatedPoint> {
         let x = self.base.ruler.get_pos_in_pixel(tick);
-        let value = self.analog.time_series.get_value_at(tick);
+        let value = self.numeric.time_series.get_value_at(tick);
         Some(IntricatedPoint::single(XPoint2D::new(
             x,
             self.get_ypos(string_bounder, value),

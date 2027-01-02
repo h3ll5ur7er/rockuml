@@ -1,6 +1,6 @@
 {
   "_comment": "What tools/features/status.py cannot find out by itself. For every PlantUML diagram factory: the Rust modules that port it (relative to crates/rockuml/src), or else a status (soon, later, never) and the reason. Commands, built-in functions, flags and formats are ported when rockuml names them; the entries here only explain the ones that are not.",
-  "inventory": "plantuml-1.2026.8.json",
+  "inventory": "plantuml-1.2026.10.json",
   "diagrams": {
     "SequenceDiagramFactory": {
       "title": "Sequence diagrams",
@@ -224,7 +224,7 @@
         "dot"
       ],
       "docs": "dot",
-      "notes": "Runs the installed Graphviz `dot`, as PlantUML does, so the command line draws it and the browser build reports it as not available. `-f debug` and `svg-deterministic` always report the crash PlantUML usually reports for them."
+      "notes": "Runs the installed Graphviz `dot`, as PlantUML does, so the command line draws it and the browser build reports it as not available. `-f debug` and `svg-deterministic` always report the crash PlantUML usually reports for them. SVG needs the `INSECURE` or `INTERNET_WITH_DOTSVG` security profile, as in PlantUML."
     },
     "ChartDiagramFactory": {
       "title": "Charts",
@@ -340,12 +340,12 @@
     "PSystemMathFactory": {
       "title": "Math (`@startmath`)",
       "status": "later",
-      "reason": "On hold: needs a TeX math layout engine, which PlantUML borrows from JLaTeXMath (not in its sources); the approach is still to be chosen."
+      "reason": "On hold: needs a TeX math layout engine. PlantUML's, JLaTeXMath, is under the GPL and left out of the LGPL edition rockuml ports."
     },
     "PSystemLatexFactory": {
       "title": "LaTeX math (`@startlatex`)",
       "status": "later",
-      "reason": "On hold: needs a TeX math layout engine, which PlantUML borrows from JLaTeXMath (not in its sources); the approach is still to be chosen."
+      "reason": "On hold: needs a TeX math layout engine. PlantUML's, JLaTeXMath, is under the GPL and left out of the LGPL edition rockuml ports."
     },
     "PSystemDefinitionFactory": {
       "title": "Definitions drawn on their own (`@startdef`)",
@@ -495,31 +495,7 @@
       "status": "never",
       "reason": "About PlantUML itself, not about diagrams."
     },
-    "PSystemEggFactory": {
-      "title": "Easter egg",
-      "status": "never",
-      "reason": "Easter eggs are PlantUML's own.",
-      "group": "Easter eggs"
-    },
-    "PSystemAppleTwoFactory": {
-      "title": "Easter egg",
-      "status": "never",
-      "reason": "Easter eggs are PlantUML's own.",
-      "group": "Easter eggs"
-    },
-    "PSystemRIPFactory": {
-      "title": "Easter egg",
-      "status": "never",
-      "reason": "Easter eggs are PlantUML's own.",
-      "group": "Easter eggs"
-    },
     "PSystemPathFactory": {
-      "title": "Easter egg",
-      "status": "never",
-      "reason": "Easter eggs are PlantUML's own.",
-      "group": "Easter eggs"
-    },
-    "PSystemCharlieFactory": {
       "title": "Easter egg",
       "status": "never",
       "reason": "Easter eggs are PlantUML's own.",

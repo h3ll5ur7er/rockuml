@@ -1,0 +1,7 @@
+@startchart
+orientation horizontal
+h-axis "Count" 0 --> 10
+bar "First" [0, 4, , 0] #4472C4 labels
+bar "Second" [3, 0, 0] #ED7D31 labels
+legend top
+@endchart

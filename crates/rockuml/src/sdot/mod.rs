@@ -26,7 +26,7 @@ use crate::diagram::NotYetPorted;
 use crate::diagram::cuca::CucaDiagram;
 use crate::java;
 use crate::klimt::blocks::{TextBlockHorizontal, TextBlockMarged, TextBlockVertical};
-use crate::klimt::font::{FontConfiguration, StringBounder};
+use crate::klimt::font::StringBounder;
 use crate::klimt::geom::{ClockwiseTopRightBottomLeft, MinMax, XDimension2D, XPoint2D};
 use crate::klimt::limit_finder::LimitFinder;
 use crate::klimt::ugraphic::UGraphic;
@@ -37,7 +37,7 @@ use crate::style::{SName, Style, StyleSignature};
 use crate::svek::image::EntityImageNoteLink;
 use crate::svek::{
     Bibliotekon, ClusterHeader, ClusterManager, IEntityImage, LayoutContext,
-    create_entity_image_block,
+    create_entity_image_block, role_labels,
 };
 
 /// A graph to lay out; tests that record graphs get traced ones.
@@ -47,39 +47,6 @@ pub(crate) fn new_graph() -> Graph {
         return Graph::traced();
     }
     Graph::new()
-}
-
-/// The graphs layouts made on this thread, in the order they were laid out, while tests record them.
-#[cfg(test)]
-pub(crate) mod recorded_graphs {
-    use std::cell::RefCell;
-
-    use smetana::Graph;
-
-    thread_local! {
-        static RECORDED: RefCell<Option<Vec<Vec<String>>>> = const { RefCell::new(None) };
-    }
-
-    pub(crate) fn start() {
-        RECORDED.with(|recorded| *recorded.borrow_mut() = Some(Vec::new()));
-    }
-
-    /// The cgraph calls of each graph since [`start`], as Smetana traces write them.
-    pub(crate) fn take() -> Vec<Vec<String>> {
-        RECORDED.with(|recorded| recorded.borrow_mut().take().unwrap_or_default())
-    }
-
-    pub(super) fn is_recording() -> bool {
-        RECORDED.with(|recorded| recorded.borrow().is_some())
-    }
-
-    pub(crate) fn record(graph: &Graph) {
-        RECORDED.with(|recorded| {
-            if let (Some(graphs), Some(calls)) = (recorded.borrow_mut().as_mut(), graph.trace()) {
-                graphs.push(calls.to_vec());
-            }
-        });
-    }
 }
 
 /// Lays a diagram out with Smetana and draws the result (PlantUML's `CucaDiagramFileMakerSmetana` and its
@@ -374,6 +341,15 @@ impl CucaDiagramFileMakerSmetana {
         let g = graph.root();
         // The gap between top-level clusters comes from the margin of the graph holding them.
         graph.set(g, "margin", "16");
+        let skin = self.diagram.skin();
+        for (attribute, pixels) in [
+            ("nodesep", skin.get_nodesep()),
+            ("ranksep", skin.get_ranksep()),
+        ] {
+            if pixels != 0 {
+                graph.set(g, attribute, &pixel_to_inches(pixels));
+            }
+        }
         let mut smetana = SmetanaGraph::default();
         self.export_entities(graph, &mut smetana, g, &self.get_unpackaged_entities());
         self.export_groups(graph, &mut smetana, g, self.root);
@@ -422,6 +398,14 @@ impl CucaDiagramFileMakerSmetana {
             .expect("every leaf exported was printed");
         let agnode = graph.node(cluster, node.get_uid());
         graph.set(agnode, "shape", "box");
+        // Smetana grows a node to fit its default label, its name, which would move these small circles off
+        // the ends of their edges.
+        if matches!(
+            self.diagram.entity(leaf).get_leaf_type(),
+            Some(LeafType::PointForAssociation | LeafType::Junction)
+        ) {
+            graph.set(agnode, "label", "");
+        }
         graph.set(
             agnode,
             "width",
@@ -556,10 +540,28 @@ impl CucaDiagramFileMakerSmetana {
 /// The label, and at each end the quantifier, or the role when there is none; the roles of ends with a
 /// quantifier are drawn beside it.
 fn edge_texts(diagram: &CucaDiagram, string_bounder: &dyn StringBounder, link: &Link) -> EdgeTexts {
-    let quantifier1 = end_text(diagram, string_bounder, link.get_quantifier1());
-    let quantifier2 = end_text(diagram, string_bounder, link.get_quantifier2());
-    let role1 = end_text(diagram, string_bounder, link.get_role1());
-    let role2 = end_text(diagram, string_bounder, link.get_role2());
+    let skin = diagram.skin();
+    let font = arrow_signature(diagram.get_style_name())
+        .get_merged_style(&skin.current_style_builder())
+        .font_configuration();
+    let quantifier = |text: Option<&str>| {
+        let block = Display::with_newlines(text?).create0(
+            &font,
+            skin.get_default_text_alignment(HorizontalAlignment::Center),
+            skin,
+            0.0,
+            CreoleMode::Full,
+        );
+        Some(end_label(Box::new(block), string_bounder))
+    };
+    let role = |text: Option<&str>| {
+        Some(end_label(
+            role_labels::create(text?, &font, skin),
+            string_bounder,
+        ))
+    };
+    let (quantifier1, role1) = (quantifier(link.get_quantifier1()), role(link.get_role1()));
+    let (quantifier2, role2) = (quantifier(link.get_quantifier2()), role(link.get_role2()));
     let (tail_label, tail_role) = match quantifier1 {
         Some(quantifier) => (Some(quantifier), role1),
         None => (role1, None),
@@ -673,28 +675,17 @@ fn get_message_text_alignment(diagram: &CucaDiagram) -> HorizontalAlignment {
     skin.get_default_text_alignment(HorizontalAlignment::Center)
 }
 
-/// A quantifier or role at an end of a link.
-fn end_text(
-    diagram: &CucaDiagram,
-    string_bounder: &dyn StringBounder,
-    text: Option<&str>,
-) -> Option<Box<dyn TextBlock>> {
-    let text = text?;
-    let skin = diagram.skin();
-    let label_font: FontConfiguration = arrow_signature(diagram.get_style_name())
-        .get_merged_style(&skin.current_style_builder())
-        .font_configuration();
-    let label = Display::with_newlines(text).create0(
-        &label_font,
-        skin.get_default_text_alignment(HorizontalAlignment::Center),
-        skin,
-        0.0,
-        CreoleMode::Full,
-    );
-    if is_empty(&label, string_bounder) {
-        return Some(Box::new(label));
+/// A quantifier or role at an end of a link, with the margin around it.
+fn end_label(label: Box<dyn TextBlock>, string_bounder: &dyn StringBounder) -> Box<dyn TextBlock> {
+    if is_empty(label.as_ref(), string_bounder) {
+        return label;
     }
-    Some(Box::new(with_margin(label, 1.0)))
+    Box::new(with_margin(label, 1.0))
+}
+
+/// `SvekUtils.pixelToInches`.
+fn pixel_to_inches(pixels: i32) -> String {
+    format!("{:.6}", f64::from(pixels) / 72.0)
 }
 
 fn arrow_signature(style_name: SName) -> StyleSignature {
@@ -795,8 +786,13 @@ impl Drawing {
             let node = context.get_node(*leaf);
             node.reset_move();
             node.move_delta(corner.x, corner.y);
-            node.get_image()
-                .draw_u_in_layout(&ug.translated(corner.x, corner.y), &context);
+            let ug = ug.translated(corner.x, corner.y);
+            // `hide`, as opposed to `remove`, keeps the room of what it hides. PlantUML still draws hidden groups
+            // laid out on their own, but not what is in them.
+            let hidden = self.diagram.get_svek_image(*leaf).is_none()
+                && self.diagram.entity(*leaf).is_hidden(&self.diagram);
+            let ug = if hidden { ug.hidden() } else { ug };
+            node.get_image().draw_u_in_layout(&ug, &context);
         }
         for (link, edge) in &self.smetana_pathes {
             if !self.diagram.link(*link).opale {
@@ -867,4 +863,37 @@ fn get_smetana_min_max(smetana: &SmetanaGraph, layout: &smetana::Drawing) -> Min
             .add_point(upper_right.x, upper_right.y)
             .add_point(lower_left.x, lower_left.y)
     })
+}
+
+/// The graphs layouts made on this thread, in the order they were laid out, while tests record them.
+#[cfg(test)]
+pub(crate) mod recorded_graphs {
+    use std::cell::RefCell;
+
+    use smetana::Graph;
+
+    thread_local! {
+        static RECORDED: RefCell<Option<Vec<Vec<String>>>> = const { RefCell::new(None) };
+    }
+
+    pub(crate) fn start() {
+        RECORDED.with(|recorded| *recorded.borrow_mut() = Some(Vec::new()));
+    }
+
+    /// The cgraph calls of each graph since [`start`], as Smetana traces write them.
+    pub(crate) fn take() -> Vec<Vec<String>> {
+        RECORDED.with(|recorded| recorded.borrow_mut().take().unwrap_or_default())
+    }
+
+    pub(super) fn is_recording() -> bool {
+        RECORDED.with(|recorded| recorded.borrow().is_some())
+    }
+
+    pub(crate) fn record(graph: &Graph) {
+        RECORDED.with(|recorded| {
+            if let (Some(graphs), Some(calls)) = (recorded.borrow_mut().as_mut(), graph.trace()) {
+                graphs.push(calls.to_vec());
+            }
+        });
+    }
 }

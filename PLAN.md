@@ -1,9 +1,9 @@
 # rockuml — porting plan
 
 Goal: a single self-contained executable (Windows, Linux, macOS) plus a WebAssembly build that reads the
-same `.puml` input as PlantUML 1.2026.8 and produces the same output. No JRE and no Graphviz install.
+same `.puml` input as PlantUML 1.2026.10 and produces the same output. No JRE and no Graphviz install.
 
-Reference: `reference/plantuml-lgpl-1.2026.8-sources` (abbreviated `REF`; `P` = `REF/net/sourceforge/plantuml`).
+Reference: `reference/plantuml-lgpl-1.2026.10-sources` (abbreviated `REF`; `P` = `REF/net/sourceforge/plantuml`).
 
 ---
 
@@ -58,7 +58,7 @@ source text
 4. **The resources are plain data.** `stdlib/*.spm` is Brotli-compressed records (8.8 MB, the C4/AWS/Azure/... libraries).
    `themes/*.puml` holds 44 themes, `skin/*.skin` holds CSS-like defaults, and there are also sprites, OpenIconic SVGs,
    1,174 Twemoji SVGs and SVG js/css. All of it can be embedded with `include_bytes!`.
-5. **External jars that are not in the tree:** ELK, OpenPDF, JLaTeXMath, Batik, viz.js/J2V8, zxing, TeaVM, Ant.
+5. **External jars that are not in the tree:** ELK, Batik, viz.js/J2V8, zxing, TeaVM, Ant.
    Each needs a replacement or a deliberate drop (§5).
 6. **There is very little reflection** and none on the parse path: factories and commands are created with explicit `new`.
 7. **Prior art inside the tree:** a GraalVM `native-image` config (`REF/META-INF/native-image`) and a TeaVM browser build
@@ -192,7 +192,7 @@ rockuml/
 | **1 – core UML** | sequence (teoz), class/object, usecase/component/deployment, state, activity v3, Smetana layout, PNG output, wasm build | ~90% of real-world use |
 | **2 – popular extras** | mindmap, wbs, gantt, timing, json, yaml, nwdiag, salt, chen ER, PDF (svg2pdf), `-pipe` / `-o` / dir globbing parity, http server mode | the http server makes the VS Code/JetBrains PlantUML plugins work against rockuml (server URL `http://localhost:port`) |
 | **3 – long tail** | ebnf, regex, chart, packetdiag, hcl, git, files, board, wire, bpm, flow, legacy activity v1, txt/utxt ASCII art, EPS, LaTeX/TikZ, ditaa (port the vendored `org/stathissideris`, 10k lines), xmi/scxml/graphml, external `dot` engine, `splines=ortho` (port `lib/ortho` from Graphviz C) | on demand |
-| **Math** | `<math>`/`<latex>`/`@startmath` | Java needs JLaTeXMath (not in tree). Options: port the ASCIIMath→TeX converter (pure Java, 1.1k lines) plus a Rust TeX-math layout crate (evaluate ReX-style crates), or render to MathML inside SVG `foreignObject` (browser only). Decide when we get there. |
+| **Math** | `<math>`/`<latex>`/`@startmath` | Java uses JLaTeXMath (GPL with a linking exception, so not in the LGPL tree). Options: port the ASCIIMath→TeX converter (pure Java, 1.1k lines) plus a Rust TeX-math layout crate (evaluate ReX-style crates), or render to MathML inside SVG `foreignObject` (browser only). Decide when we get there. |
 | **Drop** | easter eggs (eggs, dedication, donors, fun, charlie...), swing GUI, ftp, telnet, stats, licensing, argon2, ELK, viz.js, TeaVM, Ant task, HTML5 canvas, VDX, braille | `@startuml` + `version`/`license` should still print something sensible |
 
 ---
@@ -201,7 +201,7 @@ rockuml/
 
 Java is needed **only on the development machine and only to produce golden files**. Use a portable JDK zip
 (unzipped into `tools/`, no installer) or the `plantuml/plantuml` Docker image, plus the official
-`plantuml-lgpl-1.2026.8.jar` from the GitHub release or Maven Central (same version as `REF`). **Don't install
+`plantuml-lgpl-1.2026.10.jar` from the GitHub release or Maven Central (same version as `REF`). **Don't install
 Graphviz.** Java then uses Smetana, which is the engine we port, so layouts are comparable 1:1.
 
 **Corpus**, collected into `tests/corpus/`:
@@ -392,7 +392,7 @@ Phases 3–6 can run in parallel once Phase 2 has fixed the core traits.
   - skinparam deprecation warnings drawn above the diagram.
 
   Learned along the way / deliberate deviations:
-  - Teoz is the only sequence engine in 1.2026.8 (`!pragma teoz` changes nothing); the older Puma engine is not ported.
+  - Teoz is the only sequence engine since 1.2026.8 (`!pragma teoz` changes nothing); the older Puma engine is not ported.
   - Teoz draws links only on participants; links on messages, notes and references are parsed and dropped, as in
     PlantUML.
   - Shadows (`skinparam shadowing`) are not drawn yet.
@@ -719,9 +719,8 @@ charts (6.3k).
   by category or as coordinate pairs, grouped and stacked bars, horizontal bars, a second value axis, custom
   ticks, spacing, grids, legends on four sides, annotations with arrows, the `chartDiagram` styles with
   stereotypes, and the common commands. Rotated axis titles (`UText` orientation) are drawn in every output.
-  16 cases match every output.
-  - Faithful to PlantUML's quirks: series without a colour take their style's grey, scatter markers are black
-    unless `MarkerColor` says otherwise, and grid lines fall at tenths of the axes' ranges, not at their ticks.
+  Every case matches every output.
+  - Faithful to PlantUML's quirks: series without a colour take their style's grey, and grid lines fall at tenths of the axes' ranges, not at their ticks.
     Numbers print as `String.format` does (`%.2f`, `%.2e`).
 
 ### Phase 26 — Reference cards
@@ -757,8 +756,8 @@ The welcome screen, `colors`, `license`, `version`, `skinparameters`, `listfonts
 ### Phases 27+ — The rest
 - The undocumented flow, wire and BPM diagrams, ported faithfully like the others.
 - On hold, not dropped: ditaa (the vendored `org/stathissideris`, 10k lines, a bitmap drawn by Java2D, comparable
-  by pixels only) and `@startmath`/`@startlatex` (JLaTeXMath is not in the sources; port it or use a Rust math
-  layout crate).
+  by pixels only) and `@startmath`/`@startlatex` (drawn by JLaTeXMath, which is GPL with an
+  exception for linking: the LGPL sources hold only its fonts. Porting it would take a crate under its own license).
 
 ### Phase 27 — Graphviz sources
 - **Status: done.** `@startdot` (`PSystemDotFactory`, `PSystemDot`): the lines from a graph's header on go to an
@@ -819,6 +818,27 @@ The welcome screen, `colors`, `license`, `version`, `skinparameters`, `listfonts
     moves one onto another still to move (`moveAllToEast` finds each again by its position): `a "A"`, `e b "B"`,
     `e c "C"`, `w d "D"` puts B east of C on one machine and C east of B on another. rockuml takes the tiles in
     the order they were declared, for drawing and for moving; moving each tile once instead would follow neither.
+
+### Phase 31 — PlantUML 1.2026.10
+- **Status: done.** rockuml moved from PlantUML 1.2026.8 to 1.2026.10 (1.2026.9 included). The corpus was drawn by both
+  releases on the same machine, so that every golden that changed was a change of PlantUML's to port; the others only
+  got the new version. `tools/features/compare.py` listed the new commands, flags and styles.
+  - Style sheets go through a new parser (`RawStyleParser`), which reports the faulty line and refuses values that are
+    no numbers; declarations weigh by `Specificity`: the ancestor that passes them down, how many stereotypes the rule
+    names, then their order.
+  - Preprocessor: `$foo` and `foo` are one variable (`VariableAlias`), and setting it without `$` warns; `!include`
+    skips a file already included, takes a block by number or id, and looks into ZIP archives given to `!import`;
+    errors show the lines executed.
+  - Warnings have several lines and also come from the preprocessor. Timing: `digital` players, breaks in the time axis,
+    its unit. Charts: missing values, `interpolate`, `connect`, axes without labels or range. Sequence: SVG groups
+    around participants and messages, notes side by side and stacked. Salt: open drop-lists reach out of the drawing.
+  - `@startdot` writes SVG only under a security profile that allows it. The HTTP server refuses options that reach the
+    server's machine and keeps line breaks out of its headers.
+  - Not ported: `--svg-vega`, `--pdf-vega` and `--decimal`, which are for PlantUML's own tests; the JavaScript and C
+    builds. The easter eggs are gone from PlantUML.
+  - Left out for their license, in rockuml and in the golden model: the GPL theme `sunlust` and the GPL library
+    `adaml`. Check the licenses of new themes and libraries when copying the assets of a release.
+
 ---
 
 ## 8. Known risks and mitigations
@@ -830,7 +850,7 @@ The welcome screen, `colors`, `license`, `version`, `skinparameters`, `listfonts
 | `HashMap`/`HashSet` iteration order leaking into output | audit during the port; reproduce Java's String hashCode + bucket order only where a test proves it matters |
 | Regex semantics drift (ASCII `\w`, case folding, `find` vs `matches`) | central `Pattern2` wrapper that rewrites to `(?-u:\w)` etc.; property tests comparing against Java on all 1,600 leaf patterns, extracted mechanically |
 | Sheer volume (~110k Java code lines for Tier 0+1) | strict transliteration and per-package agents working in parallel against the oracle; no redesign until parity |
-| Upstream PlantUML keeps moving | pin to 1.2026.8; re-diff later only if needed (it's for personal use) |
+| Upstream PlantUML keeps moving | pinned to one release (1.2026.10 now); Phase 31 shows how to move to the next |
 | Font metrics differ from Java on Linux/macOS | by design: we match Java-on-Windows everywhere; `--bounder table` gives a fully deterministic mode |
 
 ---

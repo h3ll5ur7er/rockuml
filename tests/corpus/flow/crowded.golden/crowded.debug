@@ -7,8 +7,8 @@ hoverPathColorRGB: null
 preserveAspectRatio: none
 
 RECTANGLE:
-  pt1: [ 66.8415 ; 88.0000 ]
-  pt2: [ 133.1585 ; 122.0000 ]
+  pt1: [ 861.6884 ; 88.0000 ]
+  pt2: [ 938.3116 ; 122.0000 ]
   xCorner: 25
   yCorner: 25
   stroke: 0.0-0.0-1.5
@@ -17,8 +17,8 @@ RECTANGLE:
   backcolor: fffefece
 
 TEXT:
-  text: Six
-  position: [ 76.8415 ; 108.8889 ]
+  text: Five
+  position: [ 871.6884 ; 108.8889 ]
   orientation: 0
   font: Serif.plain/14 []
   color: ff000000
@@ -43,8 +43,8 @@ TEXT:
   extendedColor: NULL_COLOR
 
 RECTANGLE:
-  pt1: [ 854.5077 ; 88.0000 ]
-  pt2: [ 945.4923 ; 122.0000 ]
+  pt1: [ 272.1836 ; 18.0000 ]
+  pt2: [ 327.8164 ; 52.0000 ]
   xCorner: 25
   yCorner: 25
   stroke: 0.0-0.0-1.5
@@ -53,26 +53,8 @@ RECTANGLE:
   backcolor: fffefece
 
 TEXT:
-  text: Four
-  position: [ 864.5077 ; 108.8889 ]
-  orientation: 0
-  font: Serif.plain/14 []
-  color: ff000000
-  extendedColor: NULL_COLOR
-
-RECTANGLE:
-  pt1: [ 448.3829 ; 88.0000 ]
-  pt2: [ 551.6171 ; 122.0000 ]
-  xCorner: 25
-  yCorner: 25
-  stroke: 0.0-0.0-1.5
-  shadow: 0
-  color: ffa80036
-  backcolor: fffefece
-
-TEXT:
-  text: Eight
-  position: [ 458.3829 ; 108.8889 ]
+  text: Two
+  position: [ 282.1836 ; 38.8889 ]
   orientation: 0
   font: Serif.plain/14 []
   color: ff000000
@@ -97,8 +79,8 @@ TEXT:
   extendedColor: NULL_COLOR
 
 RECTANGLE:
-  pt1: [ 661.6884 ; 88.0000 ]
-  pt2: [ 738.3116 ; 122.0000 ]
+  pt1: [ 654.5077 ; 88.0000 ]
+  pt2: [ 745.4923 ; 122.0000 ]
   xCorner: 25
   yCorner: 25
   stroke: 0.0-0.0-1.5
@@ -107,8 +89,26 @@ RECTANGLE:
   backcolor: fffefece
 
 TEXT:
-  text: Five
-  position: [ 671.6884 ; 108.8889 ]
+  text: Four
+  position: [ 664.5077 ; 108.8889 ]
+  orientation: 0
+  font: Serif.plain/14 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+RECTANGLE:
+  pt1: [ 66.8415 ; 88.0000 ]
+  pt2: [ 133.1585 ; 122.0000 ]
+  xCorner: 25
+  yCorner: 25
+  stroke: 0.0-0.0-1.5
+  shadow: 0
+  color: ffa80036
+  backcolor: fffefece
+
+TEXT:
+  text: Six
+  position: [ 76.8415 ; 108.8889 ]
   orientation: 0
   font: Serif.plain/14 []
   color: ff000000
@@ -133,8 +133,8 @@ TEXT:
   extendedColor: NULL_COLOR
 
 RECTANGLE:
-  pt1: [ 272.1836 ; 18.0000 ]
-  pt2: [ 327.8164 ; 52.0000 ]
+  pt1: [ 448.3829 ; 88.0000 ]
+  pt2: [ 551.6171 ; 122.0000 ]
   xCorner: 25
   yCorner: 25
   stroke: 0.0-0.0-1.5
@@ -143,8 +143,8 @@ RECTANGLE:
   backcolor: fffefece
 
 TEXT:
-  text: Two
-  position: [ 282.1836 ; 38.8889 ]
+  text: Eight
+  position: [ 458.3829 ; 108.8889 ]
   orientation: 0
   font: Serif.plain/14 []
   color: ff000000
@@ -186,14 +186,14 @@ ELLIPSE:
 
 LINE:
   pt1: [ 500.0000 ; 52.0000 ]
-  pt2: [ 900.0000 ; 88.0000 ]
+  pt2: [ 700.0000 ; 88.0000 ]
   stroke: 0.0-0.0-1.0
   shadow: 0
   color: ffa80036
 
 ELLIPSE:
-  pt1: [ 897.0000 ; 85.0000 ]
-  pt2: [ 904.0000 ; 92.0000 ]
+  pt1: [ 697.0000 ; 85.0000 ]
+  pt2: [ 704.0000 ; 92.0000 ]
   start: 0.0
   extend: 0.0
   stroke: 0.0-0.0-1.0
@@ -202,15 +202,15 @@ ELLIPSE:
   backcolor: ffa80036
 
 LINE:
-  pt1: [ 854.5077 ; 105.0000 ]
-  pt2: [ 738.3116 ; 105.0000 ]
+  pt1: [ 654.5077 ; 105.0000 ]
+  pt2: [ 938.3116 ; 105.0000 ]
   stroke: 0.0-0.0-1.0
   shadow: 0
   color: ffa80036
 
 ELLIPSE:
-  pt1: [ 735.3116 ; 102.0000 ]
-  pt2: [ 742.3116 ; 109.0000 ]
+  pt1: [ 935.3116 ; 102.0000 ]
+  pt2: [ 942.3116 ; 109.0000 ]
   start: 0.0
   extend: 0.0
   stroke: 0.0-0.0-1.0
@@ -219,7 +219,7 @@ ELLIPSE:
   backcolor: ffa80036
 
 LINE:
-  pt1: [ 661.6884 ; 105.0000 ]
+  pt1: [ 861.6884 ; 105.0000 ]
   pt2: [ 133.1585 ; 105.0000 ]
   stroke: 0.0-0.0-1.0
   shadow: 0

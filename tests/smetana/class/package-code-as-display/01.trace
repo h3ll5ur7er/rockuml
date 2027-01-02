@@ -1,0 +1,108 @@
+smetana-trace 1
+agopen "g"
+agsafeset graph "g" "margin" "16" ""
+agsubg graph "g" "cluster6"
+agsafeset graph "cluster6" "label" dim(90,17) ""
+agsafeset graph "cluster6" "margin" "16" ""
+agnode graph "cluster6" "sh0010"
+agsafeset node "sh0010" "shape" "box" ""
+agsafeset node "sh0010" "width" "1.539378365502478" ""
+agsafeset node "sh0010" "height" "0.6666666666666666" ""
+agnode graph "cluster6" "sh0011"
+agsafeset node "sh0011" "shape" "box" ""
+agsafeset node "sh0011" "width" "1.805183601767771" ""
+agsafeset node "sh0011" "height" "0.6666666666666666" ""
+agsubg graph "g" "cluster12"
+agsafeset graph "cluster12" "label" dim(182,17) ""
+agsafeset graph "cluster12" "margin" "16" ""
+agnode graph "cluster12" "sh0016"
+agsafeset node "sh0016" "shape" "box" ""
+agsafeset node "sh0016" "width" "1.1106636831512597" ""
+agsafeset node "sh0016" "height" "0.6666666666666666" ""
+agsubg graph "g" "cluster17"
+agsafeset graph "cluster17" "label" dim(119,17) ""
+agsafeset graph "cluster17" "margin" "16" ""
+agnode graph "cluster17" "sh0021"
+agsafeset node "sh0021" "shape" "box" ""
+agsafeset node "sh0021" "width" "1.6266803219054882" ""
+agsafeset node "sh0021" "height" "0.6666666666666666" ""
+agsubg graph "g" "cluster22"
+agsafeset graph "cluster22" "label" dim(118,18) ""
+agsafeset graph "cluster22" "margin" "16" ""
+agnode graph "cluster22" "sh0026"
+agsafeset node "sh0026" "shape" "box" ""
+agsafeset node "sh0026" "width" "1.9434715747789697" ""
+agsafeset node "sh0026" "height" "0.6666666666666666" ""
+agnode graph "cluster6" "zent0001"
+agsafeset node "zent0001" "shape" "box" ""
+agsafeset node "zent0001" "width" "0.1" ""
+agsafeset node "zent0001" "height" "0.1" ""
+agedge graph "g" node "sh0016" node "zent0001"
+agsafeset edge e1 "arrowtail" "none" ""
+agsafeset edge e1 "arrowhead" "none" ""
+agsafeset edge e1 "minlen" "1" ""
+agnode graph "cluster12" "zent0003"
+agsafeset node "zent0003" "shape" "box" ""
+agsafeset node "zent0003" "width" "0.1" ""
+agsafeset node "zent0003" "height" "0.1" ""
+agedge graph "g" node "zent0003" node "sh0021"
+agsafeset edge e2 "arrowtail" "none" ""
+agsafeset edge e2 "arrowhead" "none" ""
+agsafeset edge e2 "minlen" "1" ""
+gvContext
+gvLayoutJobs graph "g"
+phase rank
+graph "g" minrank 0 maxrank 1
+graph "cluster6" minrank 1 maxrank 1
+graph "cluster12" minrank 0 maxrank 0
+graph "cluster17" minrank 1 maxrank 1
+graph "cluster22" minrank 0 maxrank 0
+node "sh0010" rank 1
+node "sh0011" rank 1
+node "sh0016" rank 0
+node "sh0021" rank 1
+node "sh0026" rank 0
+node "zent0001" rank 1
+node "zent0003" rank 0
+phase mincross
+rank 0 "sh0016" "zent0003" "sh0026"
+rank 1 "zent0001" "sh0011" "sh0010" "sh0021"
+phase position
+node "sh0016" rank 0 coord -20.0 153.0 lw 40.0 rw 40.0 ht 48.0
+node "zent0003" rank 0 coord 98.0 153.0 lw 8.0 rw 8.0 ht 24.0
+node "sh0026" rank 0 coord 254.0 153.0 lw 70.0 rw 70.0 ht 48.0
+node "zent0001" rank 1 coord -97.0 40.0 lw 8.0 rw 8.0 ht 24.0
+node "sh0011" rank 1 coord -6.0 40.0 lw 65.0 rw 65.0 ht 48.0
+node "sh0010" rank 1 coord 133.0 40.0 lw 55.5 rw 55.5 ht 48.0
+node "sh0021" rank 1 coord 296.0 40.0 lw 58.5 rw 58.5 ht 48.0
+graph "g" bb -129.0 -8.0 379.0 227.0
+graph "cluster6" bb -121.0 0.0 205.0 105.0
+graph "cluster6" label pos 0.0 0.0 dimen 90.0 17.0 set 0
+graph "cluster12" bb -76.0 113.0 122.0 218.0
+graph "cluster12" label pos 0.0 0.0 dimen 182.0 17.0 set 0
+graph "cluster17" bb 221.0 0.0 371.0 105.0
+graph "cluster17" label pos 0.0 0.0 dimen 119.0 17.0 set 0
+graph "cluster22" bb 168.0 113.0 340.0 219.0
+graph "cluster22" label pos 0.0 0.0 dimen 118.0 18.0 set 0
+phase splines
+edge e1 bezier 0 sflag 0 eflag 0 sp 0.0 0.0 ep 0.0 0.0 points 7 -57.197382931745054 128.93138449905504 -65.72429134211632 122.13570213579189 -74.02688529764879 114.05820509127219 -80.0 105.0 -90.75895359245614 88.68408894448565 -94.72531501133771 65.81509100957629 -96.17602309889857 52.29129891205212
+edge e2 bezier 0 sflag 0 eflag 0 sp 0.0 0.0 ep 0.0 0.0 points 10 106.05721150305513 145.92978742456916 118.0323520786808 137.22289349152152 141.53557323777818 121.32317916993097 164.0 113.0 183.04821023671195 105.94254563694078 190.33045730056833 113.00563243615017 209.0 105.0 232.0925378906445 95.09775582901673 254.84692820436427 78.02676727453158 271.29011824635404 64.00489796870812
+phase final
+graph "g" bb 0.0 0.0 508.0 235.0
+graph "cluster6" bb 8.0 8.0 334.0 113.0
+graph "cluster6" label pos 171.0 100.5 dimen 90.0 17.0 set 1
+graph "cluster12" bb 53.0 121.0 251.0 226.0
+graph "cluster12" label pos 152.0 213.5 dimen 182.0 17.0 set 1
+graph "cluster17" bb 350.0 8.0 500.0 113.0
+graph "cluster17" label pos 425.0 100.5 dimen 119.0 17.0 set 1
+graph "cluster22" bb 297.0 121.0 469.0 227.0
+graph "cluster22" label pos 383.0 214.0 dimen 118.0 18.0 set 1
+node "sh0010" coord 262.0 48.0 width 1.5416666666666667 height 0.6666666666666666 lw 55.5 rw 55.5 ht 48.0
+node "sh0011" coord 123.0 48.0 width 1.8055555555555556 height 0.6666666666666666 lw 65.0 rw 65.0 ht 48.0
+node "sh0016" coord 109.0 161.0 width 1.1111111111111112 height 0.6666666666666666 lw 40.0 rw 40.0 ht 48.0
+node "sh0021" coord 425.0 48.0 width 1.625 height 0.6666666666666666 lw 58.5 rw 58.5 ht 48.0
+node "sh0026" coord 383.0 161.0 width 1.9444444444444444 height 0.6666666666666666 lw 70.0 rw 70.0 ht 48.0
+node "zent0001" coord 32.0 48.0 width 0.2222222222222222 height 0.3333333333333333 lw 8.0 rw 8.0 ht 24.0
+node "zent0003" coord 227.0 161.0 width 0.2222222222222222 height 0.3333333333333333 lw 8.0 rw 8.0 ht 24.0
+edge e1 bezier 0 sflag 0 eflag 0 sp 0.0 0.0 ep 0.0 0.0 points 7 71.80261706825495 136.93138449905504 63.27570865788368 130.1357021357919 54.97311470235121 122.05820509127219 49.0 113.0 38.24104640754386 96.68408894448565 34.27468498866229 73.81509100957629 32.82397690110143 60.29129891205212
+edge e2 bezier 0 sflag 0 eflag 0 sp 0.0 0.0 ep 0.0 0.0 points 10 235.05721150305513 153.92978742456916 247.0323520786808 145.22289349152152 270.5355732377782 129.32317916993097 293.0 121.0 312.04821023671195 113.94254563694078 319.33045730056836 121.00563243615017 338.0 113.0 361.0925378906445 103.09775582901673 383.8469282043643 86.02676727453158 400.29011824635404 72.00489796870812

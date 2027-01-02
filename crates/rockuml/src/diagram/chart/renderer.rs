@@ -1,6 +1,8 @@
 //! The chart drawn: axes with their ticks and titles, grids, series, annotations and the legend (PlantUML's
 //! `ChartRenderer`).
 
+use std::borrow::Cow;
+
 use super::bar::BarRenderer;
 use super::plots::{Plot, draw_marker};
 use super::text::{font_configuration, format_value, text_block};
@@ -35,13 +37,13 @@ const NUM_TICKS: i32 = 5;
 /// the y axis, whichever way the bars go.
 pub(super) struct ChartRenderer<'a> {
     pub skin: &'a SkinParam,
-    pub x_axis_labels: &'a [String],
+    pub x_axis_labels: Cow<'a, [String]>,
     pub x_axis_title: Option<&'a str>,
     pub x_axis_tick_spacing: Option<i32>,
     pub x_axis_label_position: LabelPosition,
-    pub series: &'a [ChartSeries],
-    pub x_axis: &'a ChartAxis,
-    pub y_axis: &'a ChartAxis,
+    pub series: Cow<'a, [ChartSeries]>,
+    pub x_axis: Cow<'a, ChartAxis>,
+    pub y_axis: Cow<'a, ChartAxis>,
     pub y2_axis: Option<&'a ChartAxis>,
     pub legend_position: LegendPosition,
     pub x_grid_mode: GridMode,
@@ -267,7 +269,7 @@ impl ChartRenderer<'_> {
         if self.x_axis_labels.is_empty() {
             let interval = self.x_tick_interval();
             let start = (self.x_axis.min / interval).floor() * interval;
-            for value in ticks(self.x_axis, start, interval) {
+            for value in ticks(&self.x_axis, start, interval) {
                 let x = self.x_axis.value_to_pixel(value, 0.0, width);
                 label_below(x, &format_value(value, 1));
             }
@@ -362,7 +364,7 @@ impl ChartRenderer<'_> {
     fn draw_y_axis_horizontally(&self, ug: &UGraphic, width: f64, font_color: &HColor) {
         ug.draw(&UShape::Line { dx: width, dy: 0.0 });
         let font = Self::small_font(font_color);
-        let axis = self.y_axis;
+        let axis = &self.y_axis;
         let range = axis.max - axis.min;
         for i in 0..=NUM_TICKS {
             let value = axis.min + f64::from(i) * range / f64::from(NUM_TICKS);
@@ -389,7 +391,7 @@ impl ChartRenderer<'_> {
         if self.x_grid_mode != GridMode::Off {
             let interval = self.x_tick_interval();
             let start = (self.x_axis.min / interval).floor() * interval;
-            for value in ticks(self.x_axis, start, interval) {
+            for value in ticks(&self.x_axis, start, interval) {
                 let x = self.x_axis.value_to_pixel(value, 0.0, plot_width);
                 grid.translated(x, 0.0).draw(&UShape::Line {
                     dx: 0.0,
@@ -398,7 +400,7 @@ impl ChartRenderer<'_> {
             }
         }
         if self.y_grid_mode != GridMode::Off {
-            let axis = self.y_axis;
+            let axis = &self.y_axis;
             let interval = match axis.tick_spacing.filter(|_| axis.has_tick_spacing()) {
                 Some(spacing) => spacing,
                 None => (axis.max - axis.min) / 10.0,
@@ -417,7 +419,7 @@ impl ChartRenderer<'_> {
     fn axis_of(&self, series: &ChartSeries) -> &ChartAxis {
         match self.y2_axis {
             Some(y2_axis) if series.use_secondary_axis => y2_axis,
-            _ => self.y_axis,
+            _ => &self.y_axis,
         }
     }
 
@@ -428,7 +430,7 @@ impl ChartRenderer<'_> {
             height: PLOT_HEIGHT,
             category_count: self.x_axis_labels.len(),
             axis,
-            x_axis: self.x_axis,
+            x_axis: &self.x_axis,
         }
     }
 
@@ -468,18 +470,28 @@ impl ChartRenderer<'_> {
             }
         }
         let mut areas = Vec::new();
-        for series in self.series {
+        for series in self.series.iter() {
             match series.series_type {
                 SeriesType::Bar => {}
                 SeriesType::Area => areas.push((series, self.fill_color(SName::Area, series))),
                 SeriesType::Line => {
                     let color = self.line_color(SName::Line, series);
-                    self.plot(plot_width, self.axis_of(series))
-                        .draw_line(ug, series, &color);
+                    let line_thickness = self
+                        .series_style(SName::Line, series)
+                        .value(PName::LineThickness)
+                        .as_double();
+                    self.plot(plot_width, self.axis_of(series)).draw_line(
+                        ug,
+                        series,
+                        &color,
+                        line_thickness,
+                    );
                 }
-                SeriesType::Scatter => self
-                    .plot(plot_width, self.axis_of(series))
-                    .draw_scatter(ug, series),
+                SeriesType::Scatter => self.plot(plot_width, self.axis_of(series)).draw_scatter(
+                    ug,
+                    series,
+                    &self.line_color(SName::Scatter, series),
+                ),
             }
         }
         if let Some((first, _)) = areas.first() {
@@ -488,13 +500,13 @@ impl ChartRenderer<'_> {
             for (series, color) in &areas {
                 plot.draw_area(ug, series, color, cumulative.as_deref());
                 match &mut cumulative {
-                    None => cumulative = Some(series.values.clone()),
+                    None => cumulative = Some(series.present_values().collect()),
                     Some(cumulative) => {
-                        for (sum, value) in cumulative.iter_mut().zip(&series.values) {
+                        for (sum, value) in cumulative.iter_mut().zip(series.present_values()) {
                             *sum += value;
                         }
                         let known = cumulative.len();
-                        cumulative.extend(series.values.iter().skip(known));
+                        cumulative.extend(series.present_values().skip(known));
                     }
                 }
             }
@@ -533,7 +545,7 @@ impl ChartRenderer<'_> {
         let font = self.chart_style(SName::Legend).font_configuration();
         let mut max_width: f64 = 0.0;
         let mut total_height: f64 = 0.0;
-        for series in self.series {
+        for series in self.series.iter() {
             let dimension = self
                 .block(&series.name, &font, HorizontalAlignment::Left)
                 .calculate_dimension(string_bounder);
@@ -584,7 +596,7 @@ impl ChartRenderer<'_> {
         };
         let font = self.chart_style(SName::Legend).font_configuration();
         let square = UShape::Rectangle(URectangle::new(LEGEND_SYMBOL_SIZE, LEGEND_SYMBOL_SIZE));
-        for series in self.series {
+        for series in self.series.iter() {
             match series.series_type {
                 SeriesType::Bar | SeriesType::Area => {
                     let name = if series.series_type == SeriesType::Bar {
@@ -611,9 +623,16 @@ impl ChartRenderer<'_> {
                     let style = self.series_style(SName::Scatter, series);
                     let shape = MarkerShape::named(&style.value(PName::MarkerShape).as_string())
                         .unwrap_or(series.marker_shape);
+                    let color = match &series.color {
+                        Some(color) => color.clone(),
+                        None if style.has_value(PName::MarkerColor) => {
+                            style.value(PName::MarkerColor).as_color()
+                        }
+                        None => style.value(PName::LineColor).as_color(),
+                    };
                     draw_marker(
                         ug,
-                        &style.value(PName::MarkerColor).as_color(),
+                        &color,
                         x + LEGEND_SYMBOL_SIZE / 2.0,
                         y + LEGEND_SYMBOL_SIZE / 2.0,
                         LEGEND_SYMBOL_SIZE * 0.7,
@@ -641,7 +660,7 @@ impl ChartRenderer<'_> {
         annotation: &ChartAnnotation,
         plot_width: f64,
     ) -> Option<(f64, f64)> {
-        let axis = self.y_axis;
+        let axis = &self.y_axis;
         let ratio = |value: f64| (value - axis.min) / (axis.max - axis.min);
         let (mut x, mut y) = (0.0, 0.0);
         match &annotation.x_position {
@@ -799,7 +818,7 @@ impl TextBlock for ChartRenderer<'_> {
             self.draw_y_axis(
                 &ug.translated(y_axis_x, top_margin),
                 PLOT_HEIGHT,
-                self.y_axis,
+                &self.y_axis,
                 true,
             );
             if let Some(y2_axis) = self.y2_axis {

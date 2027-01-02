@@ -1,0 +1,37 @@
+@startuml
+<style>
+/* a comment */ // another
+--main: #red;
+--two : var(--main);
+:class {
+  BackGroundColor: var(two)
+  LineColor: blue; LineThickness: 2px
+  FontName "Serif"
+  header { FontColor : white }
+}
+.with space, .Other_One {
+  BackGroundColor yellow
+}
+.other_one, unknownname * { LineStyle 4 }
+classDiagram {
+  .two { BackGroundColor pink }
+  .three { BackGroundColor lightblue }
+  .two { .three { BackGroundColor orange } }
+}
+note { FontSize 20
+}
+}
+@media (prefers-color-scheme: dark) {
+  class { BackGroundColor black }
+}
+arrow { LineColor green
+</style>
+class Plain
+class Spaced <<with space>>
+class Other <<Other_One>>
+class Unknown <<unknownname>>
+class Both <<two>> <<three>>
+class Reversed <<three>> <<two>>
+Plain -> Spaced : arrow
+note bottom of Both : after a surplus bracket
+@enduml

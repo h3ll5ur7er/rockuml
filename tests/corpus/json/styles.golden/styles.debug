@@ -1,5 +1,5 @@
 DPI: 96
-dimension: [ 775.2325 ; 66.0000 ]
+dimension: [ 373.2325 ; 136.0000 ]
 scaleFactor: 1.0000
 seed: -8196270226946284803
 svgLinkTarget: _top
@@ -7,113 +7,113 @@ hoverPathColorRGB: null
 preserveAspectRatio: none
 
 RECTANGLE:
-  pt1: [ 10.0000 ; 19.0000 ]
-  pt2: [ 94.1438 ; 55.0000 ]
-  xCorner: 10
-  yCorner: 10
-  stroke: 0.0-0.0-1.5
+  pt1: [ 10.0000 ; 54.0000 ]
+  pt2: [ 94.1438 ; 90.0000 ]
+  xCorner: 0
+  yCorner: 0
+  stroke: 0.0-0.0-2.0
   shadow: 0
-  color: fff1f1f1
-  backcolor: fff1f1f1
+  color: fff0e68c
+  backcolor: fff0e68c
 
 EMPTY:
-  pt1: [ 10.0000 ; 19.0000 ]
-  pt2: [ 33.3830 ; 37.0000 ]
+  pt1: [ 10.0000 ; 54.0000 ]
+  pt2: [ 33.3830 ; 72.0000 ]
 
 TEXT:
   text: a
-  position: [ 15.0000 ; 31.8889 ]
+  position: [ 15.0000 ; 66.8889 ]
   orientation: 0
-  font: SansSerif.bold/14 [BOLD]
-  color: ff000000
+  font: Monospaced.bold/14 [BOLD]
+  color: ffff0000
   extendedColor: NULL_COLOR
 
 EMPTY:
-  pt1: [ 33.3836 ; 19.0000 ]
-  pt2: [ 94.1438 ; 37.0000 ]
+  pt1: [ 33.3836 ; 54.0000 ]
+  pt2: [ 94.1438 ; 72.0000 ]
 
 TEXT:
   text:    
-  position: [ 38.3836 ; 31.8889 ]
+  position: [ 38.3836 ; 66.8889 ]
   orientation: 0
-  font: SansSerif.plain/14 []
-  color: ff000000
+  font: Monospaced.bold/14 [BOLD]
+  color: ffff0000
   extendedColor: NULL_COLOR
 
 LINE:
-  pt1: [ 33.3836 ; 19.0000 ]
-  pt2: [ 33.3836 ; 37.0000 ]
-  stroke: 0.0-0.0-1.0
+  pt1: [ 33.3836 ; 54.0000 ]
+  pt2: [ 33.3836 ; 72.0000 ]
+  stroke: 0.0-0.0-2.0
   shadow: 0
-  color: ff000000
+  color: ff0000ff
 
 LINE:
-  pt1: [ 10.0000 ; 37.0000 ]
-  pt2: [ 94.1438 ; 37.0000 ]
-  stroke: 0.0-0.0-1.0
+  pt1: [ 10.0000 ; 72.0000 ]
+  pt2: [ 94.1438 ; 72.0000 ]
+  stroke: 0.0-0.0-2.0
   shadow: 0
-  color: ff000000
+  color: ff0000ff
 
 EMPTY:
-  pt1: [ 10.0000 ; 37.0000 ]
-  pt2: [ 33.3836 ; 55.0000 ]
+  pt1: [ 10.0000 ; 72.0000 ]
+  pt2: [ 33.3836 ; 90.0000 ]
 
 TEXT:
   text: d
-  position: [ 15.0000 ; 49.8889 ]
+  position: [ 15.0000 ; 84.8889 ]
   orientation: 0
-  font: SansSerif.bold/14 [BOLD]
-  color: ff000000
+  font: Monospaced.bold/14 [BOLD]
+  color: ffff0000
   extendedColor: NULL_COLOR
 
 EMPTY:
-  pt1: [ 33.3836 ; 37.0000 ]
-  pt2: [ 56.7546 ; 55.0000 ]
+  pt1: [ 33.3836 ; 72.0000 ]
+  pt2: [ 56.7546 ; 90.0000 ]
 
 TEXT:
   text: x
-  position: [ 38.3836 ; 49.8889 ]
+  position: [ 38.3836 ; 84.8889 ]
   orientation: 0
-  font: SansSerif.plain/14 []
-  color: ff000000
+  font: Monospaced.bold/14 [BOLD]
+  color: ffff0000
   extendedColor: NULL_COLOR
 
 LINE:
-  pt1: [ 33.3836 ; 37.0000 ]
-  pt2: [ 33.3836 ; 55.0000 ]
-  stroke: 0.0-0.0-1.0
+  pt1: [ 33.3836 ; 72.0000 ]
+  pt2: [ 33.3836 ; 90.0000 ]
+  stroke: 0.0-0.0-2.0
   shadow: 0
-  color: ff000000
+  color: ff0000ff
 
 RECTANGLE:
-  pt1: [ 10.0000 ; 19.0000 ]
-  pt2: [ 94.1438 ; 55.0000 ]
-  xCorner: 10
-  yCorner: 10
-  stroke: 0.0-0.0-1.5
+  pt1: [ 10.0000 ; 54.0000 ]
+  pt2: [ 94.1438 ; 90.0000 ]
+  xCorner: 0
+  yCorner: 0
+  stroke: 0.0-0.0-2.0
   shadow: 0
-  color: ff000000
+  color: ff0000ff
   backcolor: NULL_COLOR
 
 RECTANGLE:
   pt1: [ 131.0000 ; 10.0000 ]
-  pt2: [ 703.7214 ; 46.0000 ]
-  xCorner: 10
-  yCorner: 10
-  stroke: 0.0-0.0-1.5
+  pt2: [ 302.2887 ; 116.0000 ]
+  xCorner: 0
+  yCorner: 0
+  stroke: 0.0-0.0-2.0
   shadow: 0
-  color: fff1f1f1
-  backcolor: fff1f1f1
+  color: fff0e68c
+  backcolor: fff0e68c
 
 RECTANGLE:
   pt1: [ 132.5000 ; 10.0000 ]
-  pt2: [ 703.2214 ; 28.0000 ]
+  pt2: [ 301.7887 ; 98.0000 ]
   xCorner: 4
   yCorner: 4
-  stroke: 0.0-0.0-1.0
+  stroke: 0.0-0.0-2.0
   shadow: 0
-  color: ffccff02
-  backcolor: ffccff02
+  color: ffff0000
+  backcolor: ffff0000
 
 EMPTY:
   pt1: [ 131.0000 ; 10.0000 ]
@@ -123,205 +123,293 @@ TEXT:
   text: b
   position: [ 136.0000 ; 22.8889 ]
   orientation: 0
-  font: SansSerif.bold/14 [BOLD]
-  color: ff000000
+  font: Monospaced.italic/14 [ITALIC]
+  color: ffffffff
   extendedColor: NULL_COLOR
 
 EMPTY:
   pt1: [ 154.3842 ; 10.0000 ]
-  pt2: [ 703.7214 ; 28.0000 ]
+  pt2: [ 302.2887 ; 98.0000 ]
 
 TEXT:
-  text: a value that is certainly long enough to wrap
+  text: a
   position: [ 159.3842 ; 22.8889 ]
   orientation: 0
-  font: SansSerif.plain/14 []
-  color: ff000000
+  font: Monospaced.italic/14 [ITALIC]
+  color: ffffffff
+  extendedColor: NULL_COLOR
+
+TEXT:
+  text:  
+  position: [ 172.7672 ; 22.8889 ]
+  orientation: 0
+  font: Monospaced.italic/14 [ITALIC]
+  color: ffffffff
+  extendedColor: NULL_COLOR
+
+TEXT:
+  text: value
+  position: [ 186.0329 ; 22.8889 ]
+  orientation: 0
+  font: Monospaced.italic/14 [ITALIC]
+  color: ffffffff
+  extendedColor: NULL_COLOR
+
+TEXT:
+  text: that
+  position: [ 159.3842 ; 36.8889 ]
+  orientation: 0
+  font: Monospaced.italic/14 [ITALIC]
+  color: ffffffff
+  extendedColor: NULL_COLOR
+
+TEXT:
+  text:  
+  position: [ 216.9028 ; 36.8889 ]
+  orientation: 0
+  font: Monospaced.italic/14 [ITALIC]
+  color: ffffffff
+  extendedColor: NULL_COLOR
+
+TEXT:
+  text: is
+  position: [ 230.1685 ; 36.8889 ]
+  orientation: 0
+  font: Monospaced.italic/14 [ITALIC]
+  color: ffffffff
+  extendedColor: NULL_COLOR
+
+TEXT:
+  text: certainly
+  position: [ 159.3842 ; 50.8889 ]
+  orientation: 0
+  font: Monospaced.italic/14 [ITALIC]
+  color: ffffffff
+  extendedColor: NULL_COLOR
+
+TEXT:
+  text: long
+  position: [ 159.3842 ; 64.8889 ]
+  orientation: 0
+  font: Monospaced.italic/14 [ITALIC]
+  color: ffffffff
+  extendedColor: NULL_COLOR
+
+TEXT:
+  text: enough
+  position: [ 159.3842 ; 78.8889 ]
+  orientation: 0
+  font: Monospaced.italic/14 [ITALIC]
+  color: ffffffff
+  extendedColor: NULL_COLOR
+
+TEXT:
+  text: to
+  position: [ 159.3842 ; 92.8889 ]
+  orientation: 0
+  font: Monospaced.italic/14 [ITALIC]
+  color: ffffffff
+  extendedColor: NULL_COLOR
+
+TEXT:
+  text:  
+  position: [ 188.8001 ; 92.8889 ]
+  orientation: 0
+  font: Monospaced.italic/14 [ITALIC]
+  color: ffffffff
+  extendedColor: NULL_COLOR
+
+TEXT:
+  text: wrap
+  position: [ 202.0658 ; 92.8889 ]
+  orientation: 0
+  font: Monospaced.italic/14 [ITALIC]
+  color: ffffffff
   extendedColor: NULL_COLOR
 
 LINE:
   pt1: [ 154.3842 ; 10.0000 ]
-  pt2: [ 154.3842 ; 28.0000 ]
-  stroke: 0.0-0.0-1.0
+  pt2: [ 154.3842 ; 98.0000 ]
+  stroke: 0.0-0.0-2.0
   shadow: 0
-  color: ff000000
+  color: ff0000ff
 
 LINE:
-  pt1: [ 131.0000 ; 28.0000 ]
-  pt2: [ 703.7214 ; 28.0000 ]
-  stroke: 0.0-0.0-1.0
+  pt1: [ 131.0000 ; 98.0000 ]
+  pt2: [ 302.2887 ; 98.0000 ]
+  stroke: 0.0-0.0-2.0
   shadow: 0
-  color: ff000000
+  color: ff0000ff
 
 EMPTY:
-  pt1: [ 131.0000 ; 28.0000 ]
-  pt2: [ 154.3842 ; 46.0000 ]
+  pt1: [ 131.0000 ; 98.0000 ]
+  pt2: [ 154.3842 ; 116.0000 ]
 
 TEXT:
   text: c
-  position: [ 136.0000 ; 40.8889 ]
+  position: [ 136.0000 ; 110.8889 ]
   orientation: 0
-  font: SansSerif.bold/14 [BOLD]
-  color: ff000000
+  font: Monospaced.bold/14 [BOLD]
+  color: ffff0000
   extendedColor: NULL_COLOR
 
 EMPTY:
-  pt1: [ 154.3842 ; 28.0000 ]
-  pt2: [ 215.1444 ; 46.0000 ]
+  pt1: [ 154.3842 ; 98.0000 ]
+  pt2: [ 215.1444 ; 116.0000 ]
 
 TEXT:
   text:    
-  position: [ 159.3842 ; 40.8889 ]
+  position: [ 159.3842 ; 110.8889 ]
   orientation: 0
-  font: SansSerif.plain/14 []
-  color: ff000000
+  font: Monospaced.bold/14 [BOLD]
+  color: ffff0000
   extendedColor: NULL_COLOR
 
 LINE:
-  pt1: [ 154.3842 ; 28.0000 ]
-  pt2: [ 154.3842 ; 46.0000 ]
-  stroke: 0.0-0.0-1.0
+  pt1: [ 154.3842 ; 98.0000 ]
+  pt2: [ 154.3842 ; 116.0000 ]
+  stroke: 0.0-0.0-2.0
   shadow: 0
-  color: ff000000
+  color: ff0000ff
 
 RECTANGLE:
   pt1: [ 131.0000 ; 10.0000 ]
-  pt2: [ 703.7214 ; 46.0000 ]
-  xCorner: 10
-  yCorner: 10
-  stroke: 0.0-0.0-1.5
+  pt2: [ 302.2887 ; 116.0000 ]
+  xCorner: 0
+  yCorner: 0
+  stroke: 0.0-0.0-2.0
   shadow: 0
-  color: ff000000
+  color: ff0000ff
   backcolor: NULL_COLOR
 
 RECTANGLE:
-  pt1: [ 741.0000 ; 19.0000 ]
-  pt2: [ 764.2325 ; 55.0000 ]
-  xCorner: 10
-  yCorner: 10
-  stroke: 0.0-0.0-1.5
+  pt1: [ 339.0000 ; 89.0000 ]
+  pt2: [ 362.2325 ; 125.0000 ]
+  xCorner: 0
+  yCorner: 0
+  stroke: 0.0-0.0-2.0
   shadow: 0
-  color: fff1f1f1
-  backcolor: fff1f1f1
+  color: fff0e68c
+  backcolor: fff0e68c
 
 EMPTY:
-  pt1: [ 741.0000 ; 19.0000 ]
-  pt2: [ 764.2325 ; 37.0000 ]
+  pt1: [ 339.0000 ; 89.0000 ]
+  pt2: [ 362.2325 ; 107.0000 ]
 
 TEXT:
   text: 1
-  position: [ 746.0000 ; 31.8889 ]
+  position: [ 344.0000 ; 101.8889 ]
   orientation: 0
-  font: SansSerif.plain/14 []
-  color: ff000000
+  font: Monospaced.bold/14 [BOLD]
+  color: ffff0000
   extendedColor: NULL_COLOR
 
 LINE:
-  pt1: [ 741.0000 ; 37.0000 ]
-  pt2: [ 764.2325 ; 37.0000 ]
-  stroke: 0.0-0.0-1.0
+  pt1: [ 339.0000 ; 107.0000 ]
+  pt2: [ 362.2325 ; 107.0000 ]
+  stroke: 0.0-0.0-2.0
   shadow: 0
-  color: ff000000
+  color: ff0000ff
 
 EMPTY:
-  pt1: [ 741.0000 ; 37.0000 ]
-  pt2: [ 764.2318 ; 55.0000 ]
+  pt1: [ 339.0000 ; 107.0000 ]
+  pt2: [ 362.2318 ; 125.0000 ]
 
 TEXT:
   text: 2
-  position: [ 746.0000 ; 49.8889 ]
+  position: [ 344.0000 ; 119.8889 ]
   orientation: 0
-  font: SansSerif.plain/14 []
-  color: ff000000
+  font: Monospaced.bold/14 [BOLD]
+  color: ffff0000
   extendedColor: NULL_COLOR
 
 RECTANGLE:
-  pt1: [ 741.0000 ; 19.0000 ]
-  pt2: [ 764.2325 ; 55.0000 ]
-  xCorner: 10
-  yCorner: 10
-  stroke: 0.0-0.0-1.5
+  pt1: [ 339.0000 ; 89.0000 ]
+  pt2: [ 362.2325 ; 125.0000 ]
+  xCorner: 0
+  yCorner: 0
+  stroke: 0.0-0.0-2.0
   shadow: 0
-  color: ff000000
+  color: ff0000ff
   backcolor: NULL_COLOR
 
 PATH:
    - type: SEG_MOVETO
-     pt1: [ 682.0000 ; 27.0000 ]
+     pt1: [ 280.0000 ; 97.0000 ]
    - type: SEG_LINETO
-     pt1: [ 695.0000 ; 27.0000 ]
+     pt1: [ 293.0000 ; 97.0000 ]
    - type: SEG_CUBICTO
-     pt1: [ 704.3990 ; 27.0000 ]
-     pt2: [ 714.8552 ; 27.0000 ]
-     pt3: [ 723.5144 ; 27.0000 ]
-  stroke: 3.0-3.0-1.0
+     pt1: [ 302.3990 ; 97.0000 ]
+     pt2: [ 312.8552 ; 97.0000 ]
+     pt3: [ 321.5144 ; 97.0000 ]
+  stroke: 2.0-2.0-2.0
   shadow: 0
-  color: ff000000
+  color: ff008000
   backcolor: NULL_COLOR
 
 PATH:
    - type: SEG_MOVETO
-     pt1: [ 723.5144 ; 30.0633 ]
+     pt1: [ 321.5144 ; 100.0633 ]
    - type: SEG_LINETO
-     pt1: [ 725.8119 ; 27.0000 ]
+     pt1: [ 323.8119 ; 97.0000 ]
    - type: SEG_LINETO
-     pt1: [ 723.5144 ; 23.9367 ]
+     pt1: [ 321.5144 ; 93.9367 ]
    - type: SEG_LINETO
-     pt1: [ 731.1727 ; 27.0000 ]
+     pt1: [ 329.1727 ; 97.0000 ]
    - type: SEG_LINETO
-     pt1: [ 723.5144 ; 30.0633 ]
+     pt1: [ 321.5144 ; 100.0633 ]
   stroke: 0.0-0.0-1.0
   shadow: 0
-  color: ff000000
-  backcolor: ff000000
+  color: ff008000
+  backcolor: ff008000
 
 ELLIPSE:
-  pt1: [ 689.0000 ; 34.0000 ]
-  pt2: [ 695.0000 ; 40.0000 ]
+  pt1: [ 287.0000 ; 104.0000 ]
+  pt2: [ 293.0000 ; 110.0000 ]
   start: 0.0
   extend: 0.0
   stroke: 0.0-0.0-1.0
   shadow: 0
-  color: ff000000
-  backcolor: ff000000
+  color: ff008000
+  backcolor: ff008000
 
 PATH:
    - type: SEG_MOVETO
-     pt1: [ 71.5000 ; 18.0000 ]
+     pt1: [ 71.5000 ; 53.0000 ]
    - type: SEG_LINETO
-     pt1: [ 84.5000 ; 18.0000 ]
+     pt1: [ 84.5000 ; 53.0000 ]
    - type: SEG_CUBICTO
-     pt1: [ 94.0926 ; 18.0000 ]
-     pt2: [ 103.8457 ; 18.0000 ]
-     pt3: [ 113.6948 ; 18.0000 ]
-  stroke: 3.0-3.0-1.0
+     pt1: [ 93.9971 ; 53.0000 ]
+     pt2: [ 103.9118 ; 53.0000 ]
+     pt3: [ 113.8035 ; 53.0000 ]
+  stroke: 2.0-2.0-2.0
   shadow: 0
-  color: ff000000
+  color: ff008000
   backcolor: NULL_COLOR
 
 PATH:
    - type: SEG_MOVETO
-     pt1: [ 113.6948 ; 21.0197 ]
+     pt1: [ 113.8035 ; 56.0210 ]
    - type: SEG_LINETO
-     pt1: [ 115.9596 ; 18.0000 ]
+     pt1: [ 116.0692 ; 53.0000 ]
    - type: SEG_LINETO
-     pt1: [ 113.6948 ; 14.9803 ]
+     pt1: [ 113.8035 ; 49.9790 ]
    - type: SEG_LINETO
-     pt1: [ 121.2442 ; 18.0000 ]
+     pt1: [ 121.3559 ; 53.0000 ]
    - type: SEG_LINETO
-     pt1: [ 113.6948 ; 21.0197 ]
+     pt1: [ 113.8035 ; 56.0210 ]
   stroke: 0.0-0.0-1.0
   shadow: 0
-  color: ff000000
-  backcolor: ff000000
+  color: ff008000
+  backcolor: ff008000
 
 ELLIPSE:
-  pt1: [ 78.5000 ; 25.0000 ]
-  pt2: [ 84.5000 ; 31.0000 ]
+  pt1: [ 78.5000 ; 60.0000 ]
+  pt2: [ 84.5000 ; 66.0000 ]
   start: 0.0
   extend: 0.0
   stroke: 0.0-0.0-1.0
   shadow: 0
-  color: ff000000
-  backcolor: ff000000
+  color: ff008000
+  backcolor: ff008000
 

@@ -11,7 +11,6 @@ use std::sync::LazyLock;
 
 use regex::Regex;
 
-use super::chrome::Warning;
 use super::scale::Scale;
 use super::titled::{SplitPages, TitledDiagram};
 use crate::abel::DisplayPositioned;
@@ -25,6 +24,7 @@ use crate::klimt::VerticalAlignment;
 use crate::pattern::{RegexResult, RegexTree, plantuml_regex};
 use crate::style::{SName, StyleParsingError};
 use crate::text::LineLocation;
+use crate::warning::Warning;
 
 /// Titles, captions, legends, headers and footers (`CommonCommands.addTitleCommands`).
 pub(super) fn add_title_commands<D: TitledDiagram + 'static>() -> Vec<Box<dyn Command<D>>> {
@@ -217,7 +217,7 @@ fn namespace_separator<D: TitledDiagram + 'static>() -> Box<dyn Command<D>> {
             RegexTree::named(
                 1,
                 "SEPARATOR",
-                r"((?:none|null)|[\\]{2}|::|[^%pLN%s_$#\\{}<>%g])",
+                r"((?:none|null)|[\\]{2}|::|[^%pLN%s_$#{}<>%g])",
             ),
             RegexTree::end(),
         ]),
@@ -446,32 +446,31 @@ fn define_pragma<D: TitledDiagram>(diagram: &mut D, arg: &RegexResult, _: &LineL
 fn set_skinparam<D: TitledDiagram>(diagram: &mut D, arg: &RegexResult, _: &LineLocation) {
     let name = arg.get("NAME", 0).unwrap_or_default();
     let value = arg.get("VALUE", 0).unwrap_or_default();
-    if let Some(warning) = deprecation_warning(name) {
-        diagram.titled().add_warning(Warning(warning.to_owned()));
+    if let Some(warning) = deprecation_warning(name, value) {
+        diagram.titled().add_warning(warning);
     }
     diagram.titled().skin.set_param(name, value);
     diagram.titled().set_skin_param_used(true);
 }
 
 /// The warning for a deprecated skin parameter. As in PlantUML, `skinparam` blocks do not warn.
-fn deprecation_warning(name: &str) -> Option<&'static str> {
-    [
-        (
-            "handwritten",
-            "Please use '!option handwritten true' to enable handwritten ",
-        ),
-        (
-            "ParticipantPadding",
-            "Please use CSS style instead of skinparam ParticipantPadding",
-        ),
-        (
-            "padding",
-            "Please use CSS style instead of skinparam padding",
-        ),
-    ]
-    .into_iter()
-    .find(|(deprecated, _)| deprecated.eq_ignore_ascii_case(name))
-    .map(|(_, warning)| warning)
+fn deprecation_warning(name: &str, value: &str) -> Option<Warning> {
+    if name.eq_ignore_ascii_case("handwritten") {
+        Some(Warning::new([format!(
+            "'skinparam handwritten' is deprecated: write '!option handwritten {value}' instead"
+        )]))
+    } else if name.eq_ignore_ascii_case("ParticipantPadding") {
+        Some(Warning::new([
+            "'skinparam ParticipantPadding' is ignored: use a style instead".to_owned(),
+            "<style>".to_owned(),
+            "participant {".to_owned(),
+            format!("  Padding {value}"),
+            "}".to_owned(),
+            "</style>".to_owned(),
+        ]))
+    } else {
+        None
+    }
 }
 
 fn apply_style_sheet<D: TitledDiagram>(diagram: &mut D, lines: &BlocLines) -> CommandResult {
@@ -481,17 +480,18 @@ fn apply_style_sheet<D: TitledDiagram>(diagram: &mut D, lines: &BlocLines) -> Co
         .titled()
         .skin
         .apply_style_sheet(&texts)
-        .map_err(style_error)
+        .map_err(|error| match body.iter().nth(error.line) {
+            Some(line) => CommandError::at(style_error_message(&error), line),
+            None => style_error(&error),
+        })
 }
 
-fn style_error(error: StyleParsingError) -> CommandError {
-    match error {
-        StyleParsingError::Invalid(message) => {
-            CommandError::new(format!("Error in style definition: {message}"))
-        }
-        // PlantUML reports this as a crash; rockuml reports the style as faulty.
-        StyleParsingError::Unexpected => CommandError::new("Error in style definition"),
-    }
+fn style_error(error: &StyleParsingError) -> CommandError {
+    CommandError::new(style_error_message(error))
+}
+
+fn style_error_message(error: &StyleParsingError) -> String {
+    format!("Error in style definition: {}", error.message)
 }
 
 /// `!assume transparent dark`.

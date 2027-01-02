@@ -1,0 +1,10 @@
+@startchart
+h-axis [Q1, Q2, Q3, Q4, Q5, Q6]
+v-axis "Value" 0 --> 100
+bar "Sales" [45, , 78, 91, , 30] #4472C4 labels
+bar "Cost" [30, 20, , 40] #ED7D31 labels
+line "Gap" [50, 60, , 80, 70, 20] #2ca02c
+line "Joined" [10, , , 40, , 90] #d62728 connect
+line "Lone" [, 5, , 35, 25]
+legend right
+@endchart

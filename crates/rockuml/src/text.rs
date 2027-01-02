@@ -5,9 +5,12 @@ use std::sync::LazyLock;
 
 use regex::Regex;
 
-use crate::java;
+/// `StringUtils.trin`: strips blanks, which for PlantUML's own trimming include the no-break space.
+pub(crate) fn trin(s: &str) -> &str {
+    s.trim_matches(|c: char| c <= ' ' || c == '\u{A0}')
+}
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, Eq)]
 pub struct LineLocation {
     description: Rc<str>,
     /// Zero-based; -1 before the first line has been read.
@@ -99,7 +102,7 @@ impl StringLocated {
 
     #[must_use]
     pub fn trimmed(&self) -> Self {
-        self.with_text(java::trim(&self.text))
+        self.with_text(trin(&self.text))
     }
 
     /// Joins a line ending with a single backslash to the next one, as a continuation.

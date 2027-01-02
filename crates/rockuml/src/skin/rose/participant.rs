@@ -1,3 +1,4 @@
+use crate::klimt::HorizontalAlignment;
 use crate::klimt::fashion::Fashion;
 use crate::klimt::font::StringBounder;
 use crate::klimt::geom::ClockwiseTopRightBottomLeft;
@@ -8,6 +9,7 @@ use crate::skin::component::{Area, Component, TextualPart};
 /// A participant's box, at the top or bottom of its lifeline; `collections` draws a second box behind it.
 pub(crate) struct ComponentRoseParticipant {
     text: TextualPart,
+    alignment: HorizontalAlignment,
     fashion: Fashion,
     min_width: f64,
     collections: bool,
@@ -17,6 +19,7 @@ pub(crate) struct ComponentRoseParticipant {
 impl ComponentRoseParticipant {
     pub(crate) fn new(
         text: TextualPart,
+        alignment: HorizontalAlignment,
         fashion: Fashion,
         min_width: f64,
         collections: bool,
@@ -24,6 +27,7 @@ impl ComponentRoseParticipant {
     ) -> Self {
         Self {
             text,
+            alignment,
             fashion,
             min_width,
             collections,
@@ -35,12 +39,16 @@ impl ComponentRoseParticipant {
         if self.collections { 4.0 } else { 0.0 }
     }
 
+    /// The text's width, widened to `MinimumWidth`.
+    fn pure_text_width(&self, string_bounder: &dyn StringBounder) -> f64 {
+        self.text
+            .pure_text_width(string_bounder)
+            .max(self.min_width)
+    }
+
     fn text_width(&self, string_bounder: &dyn StringBounder) -> f64 {
-        self.text.text_width_from(
-            self.text
-                .pure_text_width(string_bounder)
-                .max(self.min_width),
-        )
+        self.text
+            .text_width_from(self.pure_text_width(string_bounder))
     }
 }
 
@@ -82,9 +90,13 @@ impl Component for ComponentRoseParticipant {
         }
         ug.draw(&rectangle);
         let padding = self.text.padding();
+        let dx = self.alignment.offset(
+            self.pure_text_width(string_bounder),
+            self.text.pure_text_width(string_bounder),
+        );
         self.text.text_block().draw_u(
             &ug.with_stroke(UStroke::SIMPLE)
-                .translated(padding.left, padding.top),
+                .translated(padding.left + dx, padding.top),
         );
     }
 }

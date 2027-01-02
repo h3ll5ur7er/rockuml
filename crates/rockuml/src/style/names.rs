@@ -29,7 +29,7 @@ style_names! {
         ChenRelationship = "chenRelationship", Concise = "concise", Clock = "clock",
         ComponentDiagram = "componentDiagram", ConstraintArrow = "constraintArrow", Control = "control",
         Database = "database", Day = "day", Delay = "delay", Description = "description", Destroy = "destroy",
-        Diamond = "diamond", Document = "document", Ebnf = "ebnf", Element = "element", Entity = "entity",
+        Diamond = "diamond", Digital = "digital", Document = "document", Ebnf = "ebnf", Element = "element", Entity = "entity",
         End = "end", Start = "start", Stop = "stop", File = "file", FilesDiagram = "filesDiagram",
         Folder = "folder", Footer = "footer", Frame = "frame", GanttDiagram = "ganttDiagram",
         Generic = "generic", Goto = "goto_", Group = "group", GroupHeader = "groupHeader", Header = "header",
@@ -143,10 +143,6 @@ impl SNames {
             .zip(other.0)
             .all(|(mine, theirs)| mine & theirs == theirs)
     }
-
-    pub(super) fn is_empty(self) -> bool {
-        self.0 == [0; 3]
-    }
 }
 
 #[cfg(test)]
@@ -174,6 +170,5 @@ mod tests {
         let set = SNames::of(&[SName::Root, last]);
         assert!(set.contains_all(SNames::of(&[last])));
         assert!(!SNames::of(&[SName::Root]).contains_all(set));
-        assert!(SNames::default().is_empty());
     }
 }

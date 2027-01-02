@@ -1,0 +1,36 @@
+@startuml
+analog Bare
+digital BareDigital <<fast>>
+analog Bounded between 0 and 3
+digital BoundedDigital <<fast>> from -1 to 2.50 <<slow>>
+analog "Old order" between 0 and 10 as Old <<slow>>
+digital "New order" <<fast>> as New from 0 to 10
+compact analog "Compact" as Comp between .5 and 10.25 <<fast>>
+rectangle "Rectangle" <<fast>> as Rect #LightBlue
+compact robust Rob <<slow>>
+concise Con #palegreen
+
+@0
+Bare is 1
+BareDigital is 1
+Bounded is 1
+BoundedDigital is -1
+Old is 1
+New is 5
+Comp is 2
+Rect is On
+Rob is Low
+Con is One
+
+@50
+Bare is 3
+BareDigital is 3
+Bounded is 3
+BoundedDigital is 2
+Old is 8
+New is 7.5
+Comp is 9
+Rect is Off
+Rob is High
+Con is Two
+@enduml

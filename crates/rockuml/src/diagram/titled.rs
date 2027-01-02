@@ -3,14 +3,14 @@
 
 use std::rc::Rc;
 
-use super::chrome::{MainFrame, Warning, WithWarnings};
+use super::chrome::{MainFrame, WithWarnings};
 use super::scale::Scale;
 use super::{DEFAULT_DPI, ExportSettings, NotYetPorted, UmlSource, parse_digits};
 use crate::abel::DisplayPositioned;
 use crate::command::CommandResult;
-use crate::command::unported::NotPortedCommands;
 use crate::creole::{CreoleParser, Display, SheetBlock1, SheetBlock2};
 use crate::klimt::blocks::{DecorateEntityImage, Decoration, TextBlockBordered, TextBlockMarged};
+use crate::warning::{Warning, Warnings};
 
 use crate::klimt::geom::ClockwiseTopRightBottomLeft;
 use crate::klimt::group::{UGroup, UGroupType};
@@ -46,7 +46,7 @@ pub(super) struct Titled {
     /// Whether a `skinparam` command ran, which makes entities take the skin's latest styles.
     skin_param_used: bool,
     /// Without repeats, in the order they came.
-    warnings: Vec<Warning>,
+    warnings: Warnings,
     /// The first thing the diagram holds that rockuml cannot draw yet.
     not_ported: Option<NotYetPorted>,
 }
@@ -185,12 +185,6 @@ pub(super) trait TitledDiagram {
     }
 }
 
-impl<D: TitledDiagram> NotPortedCommands for D {
-    fn command_not_ported(&mut self, command: &'static str) {
-        self.titled().not_ported(NotYetPorted(command));
-    }
-}
-
 impl Titled {
     /// The skin draws the images of `source`.
     pub(super) fn new(
@@ -212,7 +206,7 @@ impl Titled {
             scale: None,
             split_pages: SplitPages::default(),
             skin_param_used: false,
-            warnings: Vec::new(),
+            warnings: source.warnings().clone(),
             not_ported: None,
         }
     }
@@ -239,9 +233,7 @@ impl Titled {
     }
 
     pub(super) fn add_warning(&mut self, warning: Warning) {
-        if !self.warnings.contains(&warning) {
-            self.warnings.push(warning);
-        }
+        self.warnings.add(warning);
     }
 
     pub(super) fn set_mainframe(&mut self, label: Display) {
@@ -322,8 +314,9 @@ impl Titled {
         title: Option<&'a DisplayPositioned>,
     ) -> Box<dyn TextBlock + 'a> {
         let mut result = drawing;
-        if !self.warnings.is_empty() {
-            result = Box::new(WithWarnings::new(result, &self.warnings));
+        let warnings = self.warnings.as_slice();
+        if !warnings.is_empty() {
+            result = Box::new(WithWarnings::new(result, warnings));
         }
         if let Some(label) = &self.mainframe {
             let style = self.document_style(Some(SName::Mainframe));

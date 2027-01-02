@@ -1,0 +1,10 @@
+@startuml
+class Before
+<style>
+class {
+  FontSize 9
+  LineThickness fat
+}
+</style>
+class number
+@enduml

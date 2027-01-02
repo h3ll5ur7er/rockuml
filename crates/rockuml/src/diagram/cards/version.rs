@@ -137,7 +137,7 @@ mod tests {
             create_show_version().strings,
             [
                 version.as_str(),
-                r#"<b>PlantUML</b> ""1.2026.8"""#,
+                r#"<b>PlantUML</b> ""1.2026.10"""#,
                 r#"<b>License</b> ""LGPL"""#,
                 " ",
                 LAYOUT[0],
@@ -148,7 +148,7 @@ mod tests {
 
     #[test]
     fn testdot_tells_the_version_and_layout() {
-        let version = format!("rockuml version {ROCKUML_VERSION} (PlantUML 1.2026.8 compatible)");
+        let version = format!("rockuml version {ROCKUML_VERSION} (PlantUML 1.2026.10 compatible)");
         assert_eq!(
             create_test_dot().strings,
             [version.as_str(), LAYOUT[0], LAYOUT[1]]
@@ -164,7 +164,7 @@ mod tests {
                 version.as_str(),
                 "(LGPL-3.0-or-later)",
                 " ",
-                "A port of PlantUML 1.2026.8 to Rust.",
+                "A port of PlantUML 1.2026.10 to Rust.",
                 "<u>PlantUML</u>: Arnaud Roques and its contributors",
                 " ",
                 "https://github.com/h3ll5ur7er/rockuml",

@@ -15,10 +15,7 @@ use crate::klimt::ugraphic::{UGraphic, UStroke};
 use crate::klimt::{HorizontalAlignment, TextBlock};
 use crate::skin::component::creole_text;
 use crate::style::Style;
-
-/// Something the diagram's author should change, shown above the diagram (PlantUML's `Warning`).
-#[derive(Clone, Debug, PartialEq, Eq)]
-pub(super) struct Warning(pub String);
+use crate::warning::Warning;
 
 const LINE_SPACING: f64 = 10.0;
 const CORNER_RADIUS: f64 = 5.0;
@@ -38,9 +35,11 @@ impl WarningBannerBlock<'_> {
         let mut width: f64 = 0.0;
         let mut height = 0.0;
         for Warning(message) in self.warnings {
-            let line = string_bounder.calculate_dimension(&font, message);
-            width = width.max(line.width);
-            height += line.height;
+            for line in message {
+                let line = string_bounder.calculate_dimension(&font, line);
+                width = width.max(line.width);
+                height += line.height;
+            }
             height += LINE_SPACING;
         }
         if !self.warnings.is_empty() {
@@ -65,11 +64,13 @@ impl WarningBannerBlock<'_> {
         let font = warning_font();
         let mut ug_text = ug.with_color(HColor::BLACK).translated(10.0, 2.0);
         for Warning(message) in self.warnings {
-            let height = string_bounder
-                .calculate_dimension(&font.font(), message)
-                .height;
-            ug_text = ug_text.translated(0.0, height);
-            ug_text.draw(&UShape::Text(UText::new(message, font.clone())));
+            for line in message {
+                let height = string_bounder
+                    .calculate_dimension(&font.font(), line)
+                    .height;
+                ug_text = ug_text.translated(0.0, height);
+                ug_text.draw(&UShape::Text(UText::new(line, font.clone())));
+            }
             ug_text = ug_text.translated(0.0, LINE_SPACING);
         }
     }

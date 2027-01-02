@@ -1,0 +1,10 @@
+@startuml
+class Before
+<style>
+class {
+  RoundCorner
+  FontSize 9
+}
+</style>
+class missing
+@enduml

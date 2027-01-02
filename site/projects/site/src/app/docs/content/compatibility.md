@@ -1,7 +1,7 @@
 ```rockuml tldr
 @startuml
 title How rockuml relates to PlantUML
-component "PlantUML 1.2026.8\n(Java)" as PlantUML
+component "PlantUML 1.2026.10\n(Java)" as PlantUML
 component "rockuml\n(Rust)" as Rockuml
 artifact "your .puml files" as Sources
 artifact "images" as Images
@@ -13,7 +13,7 @@ Rockuml ..> PlantUML : tested against
 @enduml
 ```
 
-rockuml is a port of [PlantUML](https://plantuml.com) 1.2026.8 from Java to Rust. The goal is simple: the same source gives the same image. This page explains what "the same" means, and lists what rockuml does differently or doesn't do yet.
+rockuml is a port of [PlantUML](https://plantuml.com) 1.2026.10 from Java to Rust. The goal is simple: the same source gives the same image. This page explains what "the same" means, and lists what rockuml does differently or doesn't do yet.
 
 ## How rockuml is tested
 
@@ -54,7 +54,7 @@ A diagram type that isn't ported yet is reported with a message and exit status 
 - **Hopeless sources.** Where PlantUML crashes or loops forever, rockuml reports an error: a mind map without a root draws nothing, and a Gantt task whose calendar never opens gives up after 100 000 days.
 - **Command line.** An unknown `-option` is refused unless a file of that name exists; PlantUML takes any unknown option for a file name. A diagram the engine fails on is reported as crashed, without an image.
 - **The server.** `/stopserver` really stops the server; ASCII-art formats answer 501.
-- **Pages.** Class, object, use case, component and deployment diagrams with `newpage` write every page; PlantUML 1.2026.8 writes only the first, a regression of that release.
+- **Pages.** Class, object, use case, component and deployment diagrams with `newpage` write every page; PlantUML 1.2026.10 writes only the first, a regression of that release.
 - **Extras.** PlantUML's easter eggs, GUI, FTP server, statistics, splash screen and Graphviz checks are left out.
 
 ## The browser build

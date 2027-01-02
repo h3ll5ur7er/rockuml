@@ -30,8 +30,7 @@ impl SecurityProfile {
         }
     }
 
-    /// PlantUML names it so, yet the profiles it is true for are those whose `@startdot` SVGs say the feature
-    /// was suppressed instead of running `dot`.
+    /// Whether `dot` may write the SVG of a `@startdot`, which can hold scripts.
     pub(crate) fn allow_dot_svg(self) -> bool {
         matches!(self, Self::Insecure | Self::InternetWithDotSvg)
     }

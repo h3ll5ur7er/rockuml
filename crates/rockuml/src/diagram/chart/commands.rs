@@ -119,12 +119,10 @@ fn h_axis() -> Box<dyn Command<ChartDiagram>> {
             if let (Some(min), Some(max)) = (arg.get("RANGE", 0), arg.get("RANGE", 1)) {
                 let min = parse_double(min).ok_or_else(invalid_range)?;
                 let max = parse_double(max).ok_or_else(invalid_range)?;
-                diagram.x_axis.set(title, Some(min), Some(max));
-                return Ok(());
+                return diagram.set_x_axis(title, min, max);
             }
             diagram.x_axis_title = title.map(str::to_owned);
-            diagram.x_axis_labels = parse_labels(arg.get("DATA", 0));
-            Ok(())
+            diagram.set_x_axis_labels(parse_labels(arg.get("DATA", 0)))
         },
     )
 }
@@ -256,6 +254,7 @@ fn parse_custom_ticks(ticks: &str) -> Option<Vec<(f64, String)>> {
 /// PlantUML's `CommandChartBar`, `CommandChartLine`, `CommandChartArea` and `CommandChartScatter`:
 /// `bar <<stereo>> "name" [values] #color labels`. Lines, areas and scatters may use the secondary axis
 /// (`v2`), lines and scatters coordinate pairs (`[(x,y), ...]`), and scatters a marker (`<<square>>`).
+/// Lines may be smooth (`interpolate`) and join the values around missing ones (`connect`).
 fn series_command(series_type: SeriesType) -> Box<dyn Command<ChartDiagram>> {
     let mut parts = vec![
         RegexTree::leaf(series_type.keyword()),
@@ -274,6 +273,10 @@ fn series_command(series_type: SeriesType) -> Box<dyn Command<ChartDiagram>> {
     parts.push(optional_flag("LABELS", "(labels)"));
     if series_type == SeriesType::Scatter {
         parts.push(optional_flag("MARKER", "<<(circle|square|triangle)>>"));
+    }
+    if series_type == SeriesType::Line {
+        parts.push(optional_flag("INTERPOLATE", "(interpolate)"));
+        parts.push(optional_flag("CONNECT", "(connect)"));
     }
     command(parts, move |diagram, arg| {
         add_series(diagram, arg, series_type)
@@ -296,11 +299,13 @@ fn add_series(
         let (x_values, y_values) = parse_coordinate_pairs(data).ok_or_else(|| {
             CommandError::new(format!("Invalid coordinate pair format in {keyword} data"))
         })?;
-        let mut series = ChartSeries::new(name, series_type, y_values);
+        let mut series =
+            ChartSeries::new(name, series_type, y_values.into_iter().map(Some).collect());
         series.x_values = Some(x_values);
         series
     } else {
-        let values = parse_values(data)
+        let allows_missing = matches!(series_type, SeriesType::Bar | SeriesType::Line);
+        let values = parse_values(data, allows_missing)
             .ok_or_else(|| CommandError::new(format!("Invalid number format in {keyword} data")))?;
         ChartSeries::new(name, series_type, values)
     };
@@ -318,16 +323,24 @@ fn add_series(
     }
     series.use_secondary_axis = arg.get("V2", 0).is_some();
     series.show_labels = arg.get("LABELS", 0).is_some();
+    series.interpolate = arg.get("INTERPOLATE", 0).is_some();
+    series.connect = arg.get("CONNECT", 0).is_some();
     diagram.add_series(series)
 }
 
-fn parse_values(data: &str) -> Option<Vec<f64>> {
+/// Comma-separated numbers. An empty slot, as in `[25, , 50]`, is a missing value where those are allowed.
+fn parse_values(data: &str, allows_missing: bool) -> Option<Vec<Option<f64>>> {
     if trim(data).is_empty() {
         return Some(Vec::new());
     }
     split(data, ",")
         .iter()
-        .map(|part| parse_double(part))
+        .map(|part| {
+            if allows_missing && trim(part).is_empty() {
+                return Some(None);
+            }
+            parse_double(part).map(Some)
+        })
         .collect()
 }
 
@@ -474,6 +487,17 @@ mod tests {
         assert_eq!(parse_custom_ticks("0:Low"), None);
         assert_eq!(parse_custom_ticks(r#"x:"Low""#), None);
         assert_eq!(parse_custom_ticks("5"), None);
+    }
+
+    #[test]
+    fn empty_slots_are_missing_values_where_allowed() {
+        assert_eq!(
+            parse_values("25, , 50,,", true),
+            Some(vec![Some(25.0), None, Some(50.0)])
+        );
+        assert_eq!(parse_values("25, , 50", false), None);
+        assert_eq!(parse_values(" ", false), Some(Vec::new()));
+        assert_eq!(parse_values("25, x", true), None);
     }
 
     #[test]

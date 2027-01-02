@@ -186,7 +186,7 @@ pub(crate) fn stereotyped_component_text(
     let font_color = font.color().clone();
     let sheet =
         CreoleParser::new(font, alignment, sprites).create_display_sheet(display, &stereotype_font);
-    let text = sheet_block(sheet, max_width);
+    let text = sheet_block(sheet, max_width, sprites);
     match display.stereotype().and_then(Stereotype::spot) {
         Some(spot) => Box::new(TextBlockSprited::new(spot_block(spot, font_color), text)),
         None => Box::new(text),
@@ -216,13 +216,13 @@ pub(crate) fn creole_text(
     Box::new(sheet_block(
         CreoleParser::new(font, alignment, sprites).create_sheet(lines),
         max_width,
+        sprites,
     ))
 }
 
-fn sheet_block(sheet: Sheet, max_width: f64) -> SheetBlock2 {
-    SheetBlock2::new(
-        SheetBlock1::new(sheet, ClockwiseTopRightBottomLeft::none()).wrapped_at(max_width),
-    )
+/// `skinparam padding` goes around every text.
+fn sheet_block(sheet: Sheet, max_width: f64, sprites: &dyn SpriteContainer) -> SheetBlock2 {
+    SheetBlock2::new(SheetBlock1::new(sheet, sprites.get_padding()).wrapped_at(max_width))
 }
 
 /// Takes room but draws nothing (`TextBlockEmpty`).

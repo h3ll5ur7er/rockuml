@@ -20,7 +20,7 @@ source "$(dirname "$0")/../common.sh"
 
 seeds=("$@")
 ((${#seeds[@]} > 0)) || seeds=(1-100 200 241)
-reference_sources="$repo_root/reference/plantuml-lgpl-1.2026.8-sources"
+reference_sources="$repo_root/reference/plantuml-lgpl-1.2026.10-sources"
 unit="$oracle_dir/smetana-unit"
 build="$oracle_dir/build/smetana-routing"
 data="$repo_root/crates/smetana/tests/data"

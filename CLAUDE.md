@@ -1,6 +1,6 @@
 # Working agreements for rockuml
 
-rockuml ports PlantUML 1.2026.8 (Java, `reference/plantuml-lgpl-1.2026.8-sources`) to Rust. Read [PLAN.md](PLAN.md)
+rockuml ports PlantUML 1.2026.10 (Java, `reference/plantuml-lgpl-1.2026.10-sources`) to Rust. Read [PLAN.md](PLAN.md)
 first.
 
 ## Workflow

@@ -1,0 +1,404 @@
+DPI: 96
+dimension: [ 441.5000 ; 383.0000 ]
+scaleFactor: 1.0000
+seed: -1645025420946220974
+svgLinkTarget: _top
+hoverPathColorRGB: null
+preserveAspectRatio: none
+
+RECTANGLE:
+  pt1: [ 6.0000 ; 12.0000 ]
+  pt2: [ 96.8530 ; 62.0000 ]
+  xCorner: 25
+  yCorner: 25
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff181818
+  backcolor: fff1f1f1
+
+LINE:
+  pt1: [ 6.0000 ; 36.0000 ]
+  pt2: [ 96.8530 ; 36.0000 ]
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff181818
+
+TEXT:
+  text: Hidden
+  position: [ 16.0000 ; 27.8889 ]
+  orientation: 0
+  font: SansSerif.plain/14 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+ELLIPSE:
+  pt1: [ 115.5000 ; 25.0000 ]
+  pt2: [ 135.5000 ; 45.0000 ]
+  start: 0.0
+  extend: 0.0
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff222222
+  backcolor: ff222222
+
+RECTANGLE:
+  pt1: [ 82.5000 ; 99.0000 ]
+  pt2: [ 168.8588 ; 149.0000 ]
+  xCorner: 25
+  yCorner: 25
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff181818
+  backcolor: fff1f1f1
+
+LINE:
+  pt1: [ 82.5000 ; 123.0000 ]
+  pt2: [ 168.8588 ; 123.0000 ]
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff181818
+
+TEXT:
+  text: Idle
+  position: [ 92.5000 ; 114.8889 ]
+  orientation: 0
+  font: SansSerif.plain/14 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+RECTANGLE:
+  pt1: [ 113.5000 ; 257.0000 ]
+  pt2: [ 233.4575 ; 307.0000 ]
+  xCorner: 25
+  yCorner: 25
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff181818
+  backcolor: fff1f1f1
+
+LINE:
+  pt1: [ 113.5000 ; 281.0000 ]
+  pt2: [ 233.4575 ; 281.0000 ]
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff181818
+
+TEXT:
+  text: Running
+  position: [ 123.5000 ; 272.8889 ]
+  orientation: 0
+  font: SansSerif.plain/14 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+RECTANGLE:
+  pt1: [ 88.5000 ; 191.0000 ]
+  pt2: [ 162.9861 ; 212.0000 ]
+  xCorner: 5
+  yCorner: 5
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: NULL_COLOR
+  backcolor: NULL_COLOR
+
+TEXT:
+  text: start
+  position: [ 92.5000 ; 205.1111 ]
+  orientation: 0
+  font: SansSerif.plain/13 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+RECTANGLE:
+  pt1: [ 61.0000 ; 344.0000 ]
+  pt2: [ 128.4051 ; 365.0000 ]
+  xCorner: 5
+  yCorner: 5
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: NULL_COLOR
+  backcolor: NULL_COLOR
+
+TEXT:
+  text: stop
+  position: [ 65.0000 ; 358.1111 ]
+  orientation: 0
+  font: SansSerif.plain/13 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+RECTANGLE:
+  pt1: [ 275.5000 ; 99.0000 ]
+  pt2: [ 359.2086 ; 149.0000 ]
+  xCorner: 25
+  yCorner: 25
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff181818
+  backcolor: fff1f1f1
+
+LINE:
+  pt1: [ 275.5000 ; 123.0000 ]
+  pt2: [ 359.2086 ; 123.0000 ]
+  stroke: 0.0-0.0-0.5
+  shadow: 0
+  color: ff181818
+
+TEXT:
+  text: Done
+  position: [ 285.5000 ; 114.8889 ]
+  orientation: 0
+  font: SansSerif.plain/14 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+RECTANGLE:
+  pt1: [ 320.5000 ; 186.0000 ]
+  pt2: [ 426.1572 ; 220.0000 ]
+  xCorner: 5
+  yCorner: 5
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: NULL_COLOR
+  backcolor: NULL_COLOR
+
+TEXT:
+  text: finish
+  position: [ 324.5000 ; 200.1111 ]
+  orientation: 0
+  font: SansSerif.plain/13 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+TEXT:
+  text: well
+  position: [ 347.5466 ; 213.1111 ]
+  orientation: 0
+  font: SansSerif.plain/13 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+ELLIPSE:
+  pt1: [ 280.5000 ; 191.0000 ]
+  pt2: [ 302.5000 ; 213.0000 ]
+  start: 0.0
+  extend: 0.0
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff222222
+  backcolor: NULL_COLOR
+
+ELLIPSE:
+  pt1: [ 285.5000 ; 196.0000 ]
+  pt2: [ 297.5000 ; 208.0000 ]
+  start: 0.0
+  extend: 0.0
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: middle(ff222222 & ff222222 )
+  backcolor: ff222222
+
+POLYGON:
+  points:
+   - [ 125.5000 ; 98.9974 ]
+   - [ 129.5000 ; 89.9974 ]
+   - [ 125.5000 ; 93.9974 ]
+   - [ 121.5000 ; 89.9974 ]
+   - [ 125.5000 ; 98.9974 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+  backcolor: ff181818
+
+PATH:
+   - type: SEG_MOVETO
+     pt1: [ 119.5000 ; 43.1123 ]
+   - type: SEG_CUBICTO
+     pt1: [ 119.5000 ; 55.7124 ]
+     pt2: [ 119.5000 ; 71.6289 ]
+     pt3: [ 119.5000 ; 87.9974 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+  backcolor: NULL_COLOR
+
+PATH:
+   - type: SEG_MOVETO
+     pt1: [ 119.5000 ; 143.3633 ]
+   - type: SEG_CUBICTO
+     pt1: [ 119.5000 ; 157.2862 ]
+     pt2: [ 119.5000 ; 174.0734 ]
+     pt3: [ 119.5000 ; 184.8858 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+  backcolor: NULL_COLOR
+
+POLYGON:
+  points:
+   - [ 158.5192 ; 256.9683 ]
+   - [ 157.1526 ; 247.2147 ]
+   - [ 155.8741 ; 252.7252 ]
+   - [ 150.3636 ; 251.4468 ]
+   - [ 158.5192 ; 256.9683 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+  backcolor: ff181818
+
+PATH:
+   - type: SEG_MOVETO
+     pt1: [ 126.3772 ; 209.0322 ]
+   - type: SEG_CUBICTO
+     pt1: [ 133.1690 ; 219.9273 ]
+     pt2: [ 141.1330 ; 232.7029 ]
+     pt3: [ 149.8741 ; 246.7252 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+  backcolor: NULL_COLOR
+
+PATH:
+   - type: SEG_MOVETO
+     pt1: [ 140.7542 ; 301.3759 ]
+   - type: SEG_CUBICTO
+     pt1: [ 127.1463 ; 313.7780 ]
+     pt2: [ 111.2762 ; 328.2420 ]
+     pt3: [ 100.6275 ; 337.9471 ]
+  stroke: 7.0-7.0-1.0
+  shadow: 0
+  color: ffff0000
+  backcolor: NULL_COLOR
+
+POLYGON:
+  points:
+   - [ 101.4696 ; 149.2612 ]
+   - [ 92.6330 ; 153.6101 ]
+   - [ 98.2668 ; 153.1007 ]
+   - [ 98.7762 ; 158.7346 ]
+   - [ 101.4696 ; 149.2612 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ffff0000
+  backcolor: ffff0000
+
+PATH:
+   - type: SEG_MOVETO
+     pt1: [ 84.5335 ; 337.9671 ]
+   - type: SEG_CUBICTO
+     pt1: [ 75.2753 ; 310.4652 ]
+     pt2: [ 54.4234 ; 236.9810 ]
+     pt3: [ 73.5000 ; 180.0000 ]
+   - type: SEG_CUBICTO
+     pt1: [ 78.0057 ; 166.5418 ]
+     pt2: [ 83.5782 ; 157.5168 ]
+     pt3: [ 92.2668 ; 147.1007 ]
+  stroke: 7.0-7.0-1.0
+  shadow: 0
+  color: ffff0000
+  backcolor: NULL_COLOR
+
+POLYGON:
+  points:
+   - [ 149.1437 ; 149.0185 ]
+   - [ 151.8416 ; 158.4907 ]
+   - [ 152.3483 ; 152.8565 ]
+   - [ 157.9824 ; 153.3632 ]
+   - [ 149.1437 ; 149.0185 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+  backcolor: ff181818
+
+PATH:
+   - type: SEG_MOVETO
+     pt1: [ 171.0009 ; 250.8597 ]
+   - type: SEG_CUBICTO
+     pt1: [ 172.9136 ; 231.2164 ]
+     pt2: [ 173.4943 ; 203.0692 ]
+     pt3: [ 165.5000 ; 180.0000 ]
+   - type: SEG_CUBICTO
+     pt1: [ 160.8095 ; 166.4646 ]
+     pt2: [ 155.0943 ; 157.3310 ]
+     pt3: [ 146.3483 ; 146.8565 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+  backcolor: NULL_COLOR
+
+EMPTY:
+  pt1: [ 177.5000 ; 194.5000 ]
+  pt2: [ 241.5303 ; 211.5000 ]
+
+EMPTY:
+  pt1: [ 178.5000 ; 195.5000 ]
+  pt2: [ 240.5303 ; 210.5000 ]
+
+TEXT:
+  text: pause
+  position: [ 179.5000 ; 206.6111 ]
+  orientation: 0
+  font: SansSerif.plain/13 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+PATH:
+   - type: SEG_MOVETO
+     pt1: [ 325.5734 ; 214.1417 ]
+   - type: SEG_CUBICTO
+     pt1: [ 297.1666 ; 225.0784 ]
+     pt2: [ 259.1918 ; 239.6986 ]
+     pt3: [ 227.5828 ; 251.8681 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+  backcolor: NULL_COLOR
+
+POLYGON:
+  points:
+   - [ 335.2188 ; 149.3633 ]
+   - [ 337.2774 ; 158.9946 ]
+   - [ 338.1596 ; 153.4070 ]
+   - [ 343.7472 ; 154.2892 ]
+   - [ 335.2188 ; 149.3633 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+  backcolor: ff181818
+
+PATH:
+   - type: SEG_MOVETO
+     pt1: [ 332.1596 ; 147.4070 ]
+   - type: SEG_CUBICTO
+     pt1: [ 340.7473 ; 159.2150 ]
+     pt2: [ 347.8924 ; 169.0396 ]
+     pt3: [ 355.5553 ; 179.5760 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+  backcolor: NULL_COLOR
+
+POLYGON:
+  points:
+   - [ 295.2529 ; 190.8858 ]
+   - [ 301.9219 ; 183.6384 ]
+   - [ 296.8524 ; 186.1485 ]
+   - [ 294.3423 ; 181.0791 ]
+   - [ 295.2529 ; 190.8858 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+  backcolor: ff181818
+
+PATH:
+   - type: SEG_MOVETO
+     pt1: [ 303.2734 ; 143.3633 ]
+   - type: SEG_CUBICTO
+     pt1: [ 298.5722 ; 157.2862 ]
+     pt2: [ 294.5034 ; 169.3362 ]
+     pt3: [ 290.8524 ; 180.1485 ]
+  stroke: 0.0-0.0-1.0
+  shadow: 0
+  color: ff181818
+  backcolor: NULL_COLOR
+

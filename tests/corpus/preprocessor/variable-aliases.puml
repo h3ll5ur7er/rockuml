@@ -1,0 +1,39 @@
+@startuml
+!$foo = "one"
+!bar = "two"
+!$data = { "name": "Zoe", "tags": ["a", "b"] }
+!info = { "level": 3 }
+!foo = "changed"
+!$bar = bar + "!"
+A -> B : $foo and bar, not foo
+!if foo == "changed"
+B -> C : %get_variable_value("$bar") %get_variable_value("foo")
+!endif
+!if %variable_exists("data") && %variable_exists("$info")
+C -> D : $data.name $data.tags[1] info.level
+!endif
+!$x = data.tags[0] + $info.level
+D -> E : $x
+!function $show($text)
+!local $inner = $text + "?"
+!return inner
+!endfunction
+E -> F : $show("local")
+!undef foo
+!ifndef $foo
+F -> G : undefined
+!endif
+!foreach item in $data.tags
+G -> H : item
+!endfor
+@enduml
+
+@startuml
+!foo ?= "set once"
+!$foo ?= "not again"
+!option nosuch
+!option language
+!option svg_title "Title"
+class foo
+note right of foo : <$foo> stays
+@enduml

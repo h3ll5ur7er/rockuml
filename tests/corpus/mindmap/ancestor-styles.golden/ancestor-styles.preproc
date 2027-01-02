@@ -1,0 +1,19 @@
+@startmindmap
+<style>
+mindmapDiagram {
+  .rose * { BackGroundColor pink
+    LineColor red }
+  .blue * { BackGroundColor lightblue }
+  .own { BackGroundColor yellow }
+  :depth(1)* { FontColor green }
+  :depth(2) { FontColor purple }
+}
+</style>
+* Root <<rose>>
+** Child
+*** Grandchild <<blue>>
+**** Nearest wins
+***** Own <<own>>
+** Sibling <<blue>> <<own>>
+*** Below
+@endmindmap

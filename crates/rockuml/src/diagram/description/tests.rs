@@ -238,7 +238,7 @@ fn dump_model(diagram: &DescriptionDiagram) -> String {
                 ""
             },
             link.get_length(),
-            quoted(Some(&link.get_label().map(lines).unwrap_or_default())),
+            quoted(Some(&link.get_label().map_or_default(lines))),
             quoted(link.get_quantifier1()),
             quoted(link.get_quantifier2()),
             screaming(link.get_link_arrow()),
@@ -340,7 +340,7 @@ fn the_images_draw_like_plantumls() {
 #[test]
 fn the_commands_build_plantumls_model() {
     let cases = fixture_cases();
-    assert_eq!(cases.len(), 74);
+    assert_eq!(cases.len(), 80);
     let mut failures = Vec::new();
     for (case, (expected, _)) in &cases {
         let actual = dump_model(&read(case));

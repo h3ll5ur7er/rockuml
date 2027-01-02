@@ -411,11 +411,8 @@ fn execute_conditional(
 ) -> TimResult<()> {
     match kind {
         LineType::If => {
-            let is_true = if memory.contexts.are_all_ifs_ok() {
-                eval_condition_after(line, "!if", context, memory)?
-            } else {
-                false
-            };
+            let is_true = memory.contexts.are_all_ifs_ok()
+                && eval_condition_after(line, "!if", context, memory)?;
             memory.contexts.ifs.push(IfContext::new(is_true));
         }
         LineType::Ifdef => {
@@ -650,6 +647,7 @@ impl Foreachs {
         eater.check_and_eat("!foreach")?;
         eater.skip_spaces();
         let variable = eater.eat_and_get_varname()?;
+        context.check_variable_starts_with_dollar(&variable);
         eater.skip_spaces();
         eater.check_and_eat("in")?;
         eater.skip_spaces();

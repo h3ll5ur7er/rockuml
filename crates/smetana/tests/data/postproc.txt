@@ -117,11 +117,11 @@ node "sh0008" coord 0.0 106.0 width 1.7777777777777777 height 0.6111111111111112
 node "sh0009" coord 0.0 24.0 width 1.1111111111111112 height 0.6666666666666666 lw 40.0 rw 40.0 ht 48.0
 trace class/association-class/01.trace
 state State 1 EdgeLabelsDone 1
-graph "g" rankdir 0 flags 10 has_labels 6 label_pos 0 bb -111.0 0.0 226.0 272.0 border 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 clusters
+graph "g" rankdir 0 flags 10 has_labels 6 label_pos 0 bb -111.0 0.0 220.0 272.0 border 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 clusters
 node "sh0006" coord 0.0 241.0 width 2.5277777777777777 height 0.8611111111111112 lw 91.0 rw 91.0 ht 62.0
 node "sh0007" coord 0.0 31.0 width 3.0833333333333335 height 0.8611111111111112 lw 111.0 rw 111.0 ht 62.0
-node "sh0008" coord 126.0 136.0 width 2.7777777777777777 height 1.0555555555555556 lw 100.0 rw 100.0 ht 76.0
-node "sh0009" coord 0.0 136.0 width 0.2222222222222222 height 0.3333333333333333 lw 8.0 rw 8.0 ht 24.0
+node "sh0008" coord 120.0 136.0 width 2.7777777777777777 height 1.0555555555555556 lw 100.0 rw 100.0 ht 76.0
+node "sh0009" coord 0.0 136.0 width 0.05555555555555555 height 0.05555555555555555 lw 2.0 rw 2.0 ht 4.0
 trace class/association-diamond/01.trace
 state State 1 EdgeLabelsDone 1
 graph "g" rankdir 0 flags 10 has_labels 0 label_pos 0 bb -176.5 0.0 189.0 108.0 border 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 clusters
@@ -188,6 +188,16 @@ node "sh0007" coord -320.0 234.0 width 4.402777777777778 height 1.05555555555555
 node "sh0008" coord 1.0 122.0 width 4.527777777777778 height 0.6666666666666666 lw 163.0 rw 163.0 ht 48.0
 node "sh0009" coord 1.0 234.0 width 2.638888888888889 height 0.8611111111111112 lw 95.0 rw 95.0 ht 62.0
 node "sh0010" coord -320.0 24.0 width 2.0833333333333335 height 0.6666666666666666 lw 75.0 rw 75.0 ht 48.0
+trace class/hidden-classes/01.trace
+state State 1 EdgeLabelsDone 1
+graph "g" rankdir 0 flags 10 has_labels 9 label_pos 0 bb -212.5 -8.0 290.5 327.0 border 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 clusters "cluster6"
+graph "cluster6" rankdir 0 flags 0 has_labels 0 label_pos 1 bb -166.0 0.0 -34.0 105.0 border 0.0 0.0 0.0 0.0 101.0 25.0 0.0 0.0 clusters
+graph "cluster6" label pos 0.0 0.0 dimen 85.0 17.0 set 0
+node "sh0011" coord 142.0 296.0 width 1.4305555555555556 height 0.8611111111111112 lw 51.5 rw 51.5 ht 62.0
+node "sh0012" coord -100.0 172.0 width 3.125 height 1.1111111111111112 lw 112.5 rw 112.5 ht 80.0
+node "sh0013" coord 256.0 172.0 width 0.9583333333333334 height 0.6666666666666666 lw 34.5 rw 34.5 ht 48.0
+node "sh0014" coord 117.0 172.0 width 2.388888888888889 height 0.3333333333333333 lw 86.0 rw 86.0 ht 24.0
+node "sh0010" coord -100.0 40.0 width 1.375 height 0.6666666666666666 lw 49.5 rw 49.5 ht 48.0
 trace class/hide-empty-members/01.trace
 state State 1 EdgeLabelsDone 1
 graph "g" rankdir 0 flags 10 has_labels 0 label_pos 0 bb -90.0 0.0 90.0 234.0 border 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 clusters
@@ -381,6 +391,18 @@ trace class/members-visibility/01.trace
 state State 1 EdgeLabelsDone 1
 graph "g" rankdir 0 flags 10 has_labels 0 label_pos 0 bb -146.5 0.0 146.5 160.0 border 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 clusters
 node "sh0006" coord 0.0 80.0 width 4.069444444444445 height 2.2222222222222223 lw 146.5 rw 146.5 ht 160.0
+trace class/namespace-separator-backslash/01.trace
+state State 1 EdgeLabelsDone 1
+graph "g" rankdir 0 flags 10 has_labels 14 label_pos 0 bb -79.0 -8.0 187.0 367.0 border 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 clusters "cluster6"
+graph "cluster6" rankdir 0 flags 0 has_labels 0 label_pos 1 bb -71.0 0.0 179.0 359.0 border 0.0 0.0 0.0 0.0 53.0 25.0 0.0 0.0 clusters "cluster10" "cluster16"
+graph "cluster6" label pos 0.0 0.0 dimen 37.0 17.0 set 0
+graph "cluster10" rankdir 0 flags 0 has_labels 0 label_pos 1 bb -12.0 16.0 120.0 205.0 border 0.0 0.0 0.0 0.0 102.0 25.0 0.0 0.0 clusters
+graph "cluster10" label pos 0.0 0.0 dimen 86.0 17.0 set 0
+graph "cluster16" rankdir 0 flags 0 has_labels 0 label_pos 1 bb -55.0 213.0 163.0 318.0 border 0.0 0.0 0.0 0.0 85.0 25.0 0.0 0.0 clusters
+graph "cluster16" label pos 0.0 0.0 dimen 69.0 17.0 set 0
+node "sh0014" coord 54.0 140.0 width 1.1111111111111112 height 0.6666666666666666 lw 40.0 rw 40.0 ht 48.0
+node "sh0015" coord 54.0 56.0 width 1.3888888888888888 height 0.6666666666666666 lw 50.0 rw 50.0 ht 48.0
+node "sh0020" coord 54.0 253.0 width 2.5694444444444446 height 0.6666666666666666 lw 92.5 rw 92.5 ht 48.0
 trace class/namespace-separator/01.trace
 state State 1 EdgeLabelsDone 1
 graph "g" rankdir 0 flags 10 has_labels 8 label_pos 0 bb -95.0 -8.0 127.0 367.0 border 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 clusters "cluster6"
@@ -443,6 +465,24 @@ graph "g" rankdir 0 flags 10 has_labels 0 label_pos 0 bb -47.5 0.0 583.5 90.0 bo
 node "sh0006" coord 178.0 45.0 width 3.111111111111111 height 1.25 lw 112.0 rw 112.0 ht 90.0
 node "sh0007" coord 446.0 45.0 width 3.8194444444444446 height 0.4583333333333333 lw 137.5 rw 137.5 ht 33.0
 node "sh0008" coord 0.0 45.0 width 1.3194444444444444 height 0.4583333333333333 lw 47.5 rw 47.5 ht 33.0
+trace class/package-code-as-display/01.trace
+state State 1 EdgeLabelsDone 1
+graph "g" rankdir 0 flags 10 has_labels 8 label_pos 0 bb -129.0 -8.0 379.0 227.0 border 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 clusters "cluster6" "cluster12" "cluster17" "cluster22"
+graph "cluster6" rankdir 0 flags 0 has_labels 0 label_pos 1 bb -121.0 0.0 205.0 105.0 border 0.0 0.0 0.0 0.0 106.0 25.0 0.0 0.0 clusters
+graph "cluster6" label pos 0.0 0.0 dimen 90.0 17.0 set 0
+graph "cluster12" rankdir 0 flags 0 has_labels 0 label_pos 1 bb -76.0 113.0 122.0 218.0 border 0.0 0.0 0.0 0.0 198.0 25.0 0.0 0.0 clusters
+graph "cluster12" label pos 0.0 0.0 dimen 182.0 17.0 set 0
+graph "cluster17" rankdir 0 flags 0 has_labels 0 label_pos 1 bb 221.0 0.0 371.0 105.0 border 0.0 0.0 0.0 0.0 135.0 25.0 0.0 0.0 clusters
+graph "cluster17" label pos 0.0 0.0 dimen 119.0 17.0 set 0
+graph "cluster22" rankdir 0 flags 0 has_labels 0 label_pos 1 bb 168.0 113.0 340.0 219.0 border 0.0 0.0 0.0 0.0 134.0 26.0 0.0 0.0 clusters
+graph "cluster22" label pos 0.0 0.0 dimen 118.0 18.0 set 0
+node "sh0010" coord 133.0 40.0 width 1.5416666666666667 height 0.6666666666666666 lw 55.5 rw 55.5 ht 48.0
+node "sh0011" coord -6.0 40.0 width 1.8055555555555556 height 0.6666666666666666 lw 65.0 rw 65.0 ht 48.0
+node "sh0016" coord -20.0 153.0 width 1.1111111111111112 height 0.6666666666666666 lw 40.0 rw 40.0 ht 48.0
+node "sh0021" coord 296.0 40.0 width 1.625 height 0.6666666666666666 lw 58.5 rw 58.5 ht 48.0
+node "sh0026" coord 254.0 153.0 width 1.9444444444444444 height 0.6666666666666666 lw 70.0 rw 70.0 ht 48.0
+node "zent0001" coord -97.0 40.0 width 0.2222222222222222 height 0.3333333333333333 lw 8.0 rw 8.0 ht 24.0
+node "zent0003" coord 98.0 153.0 width 0.2222222222222222 height 0.3333333333333333 lw 8.0 rw 8.0 ht 24.0
 trace class/package-figure-stereotypes/01.trace
 state State 1 EdgeLabelsDone 1
 graph "g" rankdir 0 flags 10 has_labels 8 label_pos 0 bb -424.0 -8.0 110.0 240.0 border 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 clusters "cluster6" "cluster11" "cluster16" "cluster21" "cluster26" "cluster31"
@@ -627,6 +667,20 @@ node "sh0016" coord -176.0 125.0 width 2.2083333333333335 height 0.6666666666666
 node "sh0017" coord -176.0 24.0 width 2.2083333333333335 height 0.6666666666666666 lw 79.5 rw 79.5 ht 48.0
 node "sh0018" coord 1.0 125.0 width 2.2083333333333335 height 0.6666666666666666 lw 79.5 rw 79.5 ht 48.0
 node "sh0019" coord 1.0 24.0 width 2.2083333333333335 height 0.6666666666666666 lw 79.5 rw 79.5 ht 48.0
+trace class/role-labels-characters/01.trace
+state State 1 EdgeLabelsDone 1
+graph "g" rankdir 5 flags 10 has_labels 6 label_pos 0 bb 2.0 0.0 76.0 207.0 border 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 clusters
+node "sh0006" coord 26.0 184.5 width 0.625 height 0.6666666666666666 lw 24.0 rw 24.0 ht 45.0
+node "sh0007" coord 52.0 103.5 width 0.625 height 0.6666666666666666 lw 24.0 rw 24.0 ht 45.0
+node "sh0008" coord 26.0 22.5 width 0.625 height 0.6666666666666666 lw 24.0 rw 24.0 ht 45.0
+trace class/role-labels/01.trace
+state State 1 EdgeLabelsDone 1
+graph "g" rankdir 0 flags 10 has_labels 7 label_pos 0 bb -60.0 0.0 423.0 376.0 border 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 clusters
+node "sh0006" coord 34.0 345.0 width 2.138888888888889 height 0.8611111111111112 lw 77.0 rw 77.0 ht 62.0
+node "sh0007" coord -17.0 173.0 width 1.1944444444444444 height 0.6666666666666666 lw 43.0 rw 43.0 ht 48.0
+node "sh0008" coord 271.0 345.0 width 1.9444444444444444 height 0.6666666666666666 lw 70.0 rw 70.0 ht 48.0
+node "sh0009" coord 259.0 24.0 width 2.0555555555555554 height 0.6666666666666666 lw 74.0 rw 74.0 ht 48.0
+node "sh0010" coord 182.0 173.0 width 1.8333333333333333 height 0.6666666666666666 lw 66.0 rw 66.0 ht 48.0
 trace class/shadowing/01.trace
 state State 1 EdgeLabelsDone 1
 graph "g" rankdir 0 flags 10 has_labels 8 label_pos 0 bb -262.0 0.0 185.5 311.0 border 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 clusters "cluster6"
@@ -666,6 +720,13 @@ node "sh0006" coord -69.0 222.0 width 2.4583333333333335 height 0.72222222222222
 node "sh0007" coord 0.0 24.0 width 1.7083333333333333 height 0.6666666666666666 lw 61.5 rw 61.5 ht 48.0
 node "sh0008" coord 69.0 122.0 width 1.9166666666666667 height 0.7222222222222222 lw 69.0 rw 69.0 ht 52.0
 node "sh0009" coord -69.0 122.0 width 1.4166666666666667 height 1.0555555555555556 lw 51.0 rw 51.0 ht 76.0
+trace class/stereotype-style/01.trace
+state State 1 EdgeLabelsDone 1
+graph "g" rankdir 0 flags 10 has_labels 0 label_pos 0 bb -471.0 0.0 56.5 164.0 border 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 clusters
+node "sh0006" coord -272.0 136.0 width 2.5416666666666665 height 0.7777777777777778 lw 91.5 rw 91.5 ht 56.0
+node "sh0007" coord -272.0 36.0 width 5.527777777777778 height 1.0 lw 199.0 rw 199.0 ht 72.0
+node "sh0008" coord 1.0 136.0 width 0.625 height 0.6666666666666666 lw 22.5 rw 22.5 ht 48.0
+node "sh0009" coord 1.0 36.0 width 1.5416666666666667 height 0.6666666666666666 lw 55.5 rw 55.5 ht 48.0
 trace class/stereotypes/01.trace
 state State 1 EdgeLabelsDone 1
 graph "g" rankdir 0 flags 10 has_labels 0 label_pos 0 bb -291.0 0.0 225.0 254.0 border 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 clusters
@@ -766,6 +827,32 @@ node "sh0007" coord 1.0 182.0 width 0.9027777777777778 height 0.6111111111111112
 node "sh0008" coord 1.0 22.0 width 1.4166666666666667 height 0.6111111111111112 lw 51.0 rw 51.0 ht 44.0
 node "sh0009" coord -134.0 102.0 width 1.3611111111111112 height 0.6111111111111112 lw 49.0 rw 49.0 ht 44.0
 node "sh0010" coord 148.0 102.0 width 1.7083333333333333 height 0.6111111111111112 lw 61.5 rw 61.5 ht 44.0
+trace component/edge-label-node/01.trace
+state State 1 EdgeLabelsDone 1
+graph "g" rankdir 0 flags 10 has_labels 15 label_pos 0 bb -279.0 0.0 162.5 561.0 border 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 clusters "cluster6"
+graph "cluster6" rankdir 0 flags 0 has_labels 0 label_pos 1 bb -271.0 71.0 -135.0 366.0 border 0.0 0.0 0.0 0.0 29.0 25.0 0.0 0.0 clusters
+graph "cluster6" label pos 0.0 0.0 dimen 13.0 17.0 set 0
+node "sh0013" coord 102.0 476.0 width 0.7361111111111112 height 0.6111111111111112 lw 26.5 rw 26.5 ht 44.0
+node "sh0014" coord 57.0 303.0 width 0.7361111111111112 height 0.6111111111111112 lw 26.5 rw 26.5 ht 44.0
+node "sh0015" coord 57.0 405.0 width 0.8888888888888888 height 0.3333333333333333 lw 32.0 rw 32.0 ht 24.0
+node "sh0016" coord 64.0 22.0 width 0.7361111111111112 height 0.6111111111111112 lw 26.5 rw 26.5 ht 44.0
+node "sh0017" coord 135.0 405.0 width 0.7638888888888888 height 0.3333333333333333 lw 27.5 rw 27.5 ht 24.0
+node "sh0018" coord -92.0 206.0 width 0.7361111111111112 height 0.6111111111111112 lw 26.5 rw 26.5 ht 44.0
+node "sh0019" coord -26.0 109.0 width 1.1111111111111112 height 0.4722222222222222 lw 40.0 rw 40.0 ht 34.0
+node "sh0020" coord 102.0 548.0 width 0.7777777777777778 height 0.3611111111111111 lw 28.0 rw 28.0 ht 26.0
+node "sh0010" coord -212.0 303.0 width 0.7361111111111112 height 0.6111111111111112 lw 26.5 rw 26.5 ht 44.0
+node "sh0011" coord -203.0 109.0 width 0.7361111111111112 height 0.6111111111111112 lw 26.5 rw 26.5 ht 44.0
+node "sh0012" coord -203.0 206.0 width 1.4444444444444444 height 0.3333333333333333 lw 52.0 rw 52.0 ht 24.0
+node "zent0028" coord -159.0 303.0 width 0.2222222222222222 height 0.3333333333333333 lw 8.0 rw 8.0 ht 24.0
+trace component/edge-label-per-link/01.trace
+state State 1 EdgeLabelsDone 1
+graph "g" rankdir 0 flags 10 has_labels 1 label_pos 0 bb -131.5 0.0 95.0 245.0 border 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 clusters
+node "sh0006" coord -27.0 223.0 width 0.7361111111111112 height 0.6111111111111112 lw 26.5 rw 26.5 ht 44.0
+node "sh0007" coord -7.0 22.0 width 0.7361111111111112 height 0.6111111111111112 lw 26.5 rw 26.5 ht 44.0
+node "sh0008" coord -84.0 136.0 width 1.3194444444444444 height 0.3333333333333333 lw 47.5 rw 47.5 ht 24.0
+node "sh0009" coord 44.0 223.0 width 0.7361111111111112 height 0.6111111111111112 lw 26.5 rw 26.5 ht 44.0
+node "sh0010" coord -17.0 84.0 width 0.7361111111111112 height 0.6111111111111112 lw 26.5 rw 26.5 ht 44.0
+node "sh0011" coord 53.0 84.0 width 0.7083333333333334 height 0.3333333333333333 lw 25.5 rw 25.5 ht 24.0
 trace component/empty-packages/01.trace
 state State 1 EdgeLabelsDone 1
 graph "g" rankdir 0 flags 10 has_labels 0 label_pos 0 bb -149.0 0.0 132.5 124.0 border 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 clusters
@@ -1457,16 +1544,16 @@ graph "g" rankdir 0 flags 10 has_labels 0 label_pos 0 bb -9.0 0.0 9.0 246.0 bord
 node "N0" coord 0.0 123.0 width 0.25 height 3.4166666666666665 lw 9.0 rw 9.0 ht 246.0
 trace json/styles/01.trace
 state State 1 EdgeLabelsDone 1
-graph "g" rankdir 0 flags 10 has_labels 0 label_pos 0 bb -27.0 0.0 18.0 755.0 border 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 clusters
-node "N0" coord 0.0 712.5 width 0.5 height 1.1805555555555556 lw 18.0 rw 18.0 ht 85.0
-node "N1" coord -9.0 347.0 width 0.5 height 7.972222222222222 lw 18.0 rw 18.0 ht 574.0
-node "N2" coord 0.0 12.0 width 0.5 height 0.3333333333333333 lw 18.0 rw 18.0 ht 24.0
+graph "g" rankdir 0 flags 10 has_labels 0 label_pos 0 bb -62.0 0.0 53.0 353.0 border 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 clusters
+node "N0" coord 0.0 310.5 width 0.5 height 1.1805555555555556 lw 18.0 rw 18.0 ht 85.0
+node "N1" coord -9.0 146.0 width 1.4722222222222223 height 2.388888888888889 lw 53.0 rw 53.0 ht 172.0
+node "N2" coord 35.0 12.0 width 0.5 height 0.3333333333333333 lw 18.0 rw 18.0 ht 24.0
 trace json/styles/02.trace
 state State 1 EdgeLabelsDone 1
-graph "g" rankdir 0 flags 10 has_labels 0 label_pos 0 bb -27.0 0.0 18.0 755.0 border 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 clusters
-node "N0" coord 0.0 712.5 width 0.5 height 1.1805555555555556 lw 18.0 rw 18.0 ht 85.0
-node "N1" coord -9.0 347.0 width 0.5 height 7.972222222222222 lw 18.0 rw 18.0 ht 574.0
-node "N2" coord 0.0 12.0 width 0.5 height 0.3333333333333333 lw 18.0 rw 18.0 ht 24.0
+graph "g" rankdir 0 flags 10 has_labels 0 label_pos 0 bb -62.0 0.0 53.0 353.0 border 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 clusters
+node "N0" coord 0.0 310.5 width 0.5 height 1.1805555555555556 lw 18.0 rw 18.0 ht 85.0
+node "N1" coord -9.0 146.0 width 1.4722222222222223 height 2.388888888888889 lw 53.0 rw 53.0 ht 172.0
+node "N2" coord 35.0 12.0 width 0.5 height 0.3333333333333333 lw 18.0 rw 18.0 ht 24.0
 trace json/title-scale/01.trace
 state State 1 EdgeLabelsDone 1
 graph "g" rankdir 0 flags 10 has_labels 0 label_pos 0 bb -18.0 0.0 27.0 199.0 border 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 clusters
@@ -8575,6 +8662,18 @@ node "sh0006" coord 0.0 243.0 width 3.3333333333333335 height 0.6944444444444444
 node "sh0007" coord -98.0 134.0 width 2.9166666666666665 height 0.8611111111111112 lw 105.0 rw 105.0 ht 62.0
 node "sh0008" coord -25.0 25.0 width 3.6805555555555554 height 0.6944444444444444 lw 132.5 rw 132.5 ht 50.0
 node "sh0009" coord 0.0 317.0 width 0.2777777777777778 height 0.3333333333333333 lw 10.0 rw 10.0 ht 24.0
+trace state/edge-label-node/01.trace
+state State 1 EdgeLabelsDone 1
+graph "g" rankdir 0 flags 10 has_labels 1 label_pos 0 bb -136.5 0.0 284.0 356.0 border 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 clusters
+node "sh0006" coord -91.0 331.0 width 1.2638888888888888 height 0.6944444444444444 lw 45.5 rw 45.5 ht 50.0
+node "sh0007" coord -17.0 331.0 width 0.2777777777777778 height 0.3333333333333333 lw 10.0 rw 10.0 ht 24.0
+node "sh0008" coord -17.0 244.0 width 1.1944444444444444 height 0.6944444444444444 lw 43.0 rw 43.0 ht 50.0
+node "sh0009" coord 31.0 86.0 width 1.6666666666666667 height 0.6944444444444444 lw 60.0 rw 60.0 ht 50.0
+node "sh0010" coord -17.0 165.0 width 1.0277777777777777 height 0.3333333333333333 lw 37.0 rw 37.0 ht 24.0
+node "sh0011" coord -48.0 12.0 width 0.9305555555555556 height 0.3333333333333333 lw 33.5 rw 33.5 ht 24.0
+node "sh0012" coord 175.0 244.0 width 1.1666666666666667 height 0.6944444444444444 lw 42.0 rw 42.0 ht 50.0
+node "sh0013" coord 231.0 165.0 width 1.4722222222222223 height 0.4722222222222222 lw 53.0 rw 53.0 ht 34.0
+node "sh0014" coord 149.0 165.0 width 0.3055555555555556 height 0.3333333333333333 lw 11.0 rw 11.0 ht 24.0
 trace state/end-state/01.trace
 state State 1 EdgeLabelsDone 1
 graph "g" rankdir 0 flags 10 has_labels 1 label_pos 0 bb -73.0 0.0 119.0 188.0 border 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 clusters
@@ -8631,6 +8730,21 @@ node "sh0012" coord -47.0 200.0 width 0.2777777777777778 height 0.33333333333333
 node "sh0013" coord -28.0 127.0 width 1.2361111111111112 height 0.6944444444444444 lw 44.5 rw 44.5 ht 50.0
 node "sh0014" coord -28.0 41.0 width 1.75 height 0.6944444444444444 lw 63.0 rw 63.0 ht 50.0
 node "zent0001" coord -83.0 200.0 width 0.2222222222222222 height 0.3333333333333333 lw 8.0 rw 8.0 ht 24.0
+trace state/history-style/01.trace
+state State 1 EdgeLabelsDone 1
+graph "g" rankdir 0 flags 10 has_labels 8 label_pos 0 bb -106.0 -8.0 243.5 321.0 border 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 clusters "cluster6"
+graph "cluster6" rankdir 0 flags 0 has_labels 0 label_pos 1 bb -98.0 0.0 148.0 313.0 border 0.0 0.0 0.0 0.0 84.0 25.0 0.0 0.0 clusters
+graph "cluster6" label pos 0.0 0.0 dimen 68.0 17.0 set 0
+node "sh0018" coord 204.0 187.0 width 1.0972222222222223 height 0.6944444444444444 lw 39.5 rw 39.5 ht 50.0
+node "sh0010" coord 121.0 260.0 width 0.3055555555555556 height 0.3333333333333333 lw 11.0 rw 11.0 ht 24.0
+node "sh0011" coord 81.0 260.0 width 0.3055555555555556 height 0.3333333333333333 lw 11.0 rw 11.0 ht 24.0
+node "sh0012" coord 41.0 260.0 width 0.3055555555555556 height 0.3333333333333333 lw 11.0 rw 11.0 ht 24.0
+node "sh0013" coord -72.0 260.0 width 0.2777777777777778 height 0.3333333333333333 lw 10.0 rw 10.0 ht 24.0
+node "sh0014" coord 25.0 187.0 width 0.6944444444444444 height 0.6944444444444444 lw 25.0 rw 25.0 ht 50.0
+node "sh0015" coord 66.0 101.0 width 0.6944444444444444 height 0.6944444444444444 lw 25.0 rw 25.0 ht 50.0
+node "sh0016" coord 93.0 28.0 width 0.3055555555555556 height 0.3333333333333333 lw 11.0 rw 11.0 ht 24.0
+node "sh0017" coord 1.0 260.0 width 0.3055555555555556 height 0.3333333333333333 lw 11.0 rw 11.0 ht 24.0
+node "zent0001" coord -36.0 260.0 width 0.2222222222222222 height 0.3333333333333333 lw 8.0 rw 8.0 ht 24.0
 trace state/history/01.trace
 state State 1 EdgeLabelsDone 1
 graph "g" rankdir 0 flags 10 has_labels 9 label_pos 0 bb -144.0 -8.0 236.0 435.0 border 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 clusters "cluster6"
@@ -8645,6 +8759,22 @@ node "sh0013" coord -4.0 41.0 width 1.5 height 0.6944444444444444 lw 54.0 rw 54.
 node "sh0014" coord -39.0 289.0 width 0.3055555555555556 height 0.3333333333333333 lw 11.0 rw 11.0 ht 24.0
 node "sh0015" coord 1.0 289.0 width 0.3055555555555556 height 0.3333333333333333 lw 11.0 rw 11.0 ht 24.0
 node "zent0001" coord -76.0 289.0 width 0.2222222222222222 height 0.3333333333333333 lw 8.0 rw 8.0 ht 24.0
+trace state/junction/01.trace
+state State 1 EdgeLabelsDone 1
+graph "g" rankdir 0 flags 10 has_labels 0 label_pos 0 bb -42.0 0.0 65.5 154.0 border 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 clusters
+node "sh0006" coord 1.0 92.0 width 0.16666666666666666 height 0.16666666666666666 lw 6.0 rw 6.0 ht 12.0
+node "sh0007" coord -30.0 25.0 width 0.3333333333333333 height 0.3333333333333333 lw 12.0 rw 12.0 ht 24.0
+node "sh0008" coord 1.0 144.0 width 0.2777777777777778 height 0.2777777777777778 lw 10.0 rw 10.0 ht 20.0
+node "sh0009" coord 33.0 25.0 width 0.9027777777777778 height 0.6944444444444444 lw 32.5 rw 32.5 ht 50.0
+trace state/junction/02.trace
+state State 1 EdgeLabelsDone 1
+graph "g" rankdir 0 flags 10 has_labels 1 label_pos 0 bb -320.0 0.0 167.0 364.0 border 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 clusters
+node "sh0006" coord 1.0 205.0 width 0.16666666666666666 height 0.16666666666666666 lw 6.0 rw 6.0 ht 12.0
+node "sh0007" coord -206.0 205.0 width 3.1666666666666665 height 0.6944444444444444 lw 114.0 rw 114.0 ht 50.0
+node "sh0008" coord -206.0 25.0 width 0.3055555555555556 height 0.3055555555555556 lw 11.0 rw 11.0 ht 22.0
+node "sh0009" coord 96.0 205.0 width 1.9722222222222223 height 2.8333333333333335 lw 71.0 rw 71.0 ht 204.0
+node "sh0010" coord 1.0 354.0 width 0.2777777777777778 height 0.2777777777777778 lw 10.0 rw 10.0 ht 20.0
+node "sh0011" coord 1.0 25.0 width 2.3194444444444446 height 0.6944444444444444 lw 83.5 rw 83.5 ht 50.0
 trace state/left-to-right/01.trace
 state State 1 EdgeLabelsDone 1
 graph "g" rankdir 5 flags 10 has_labels 1 label_pos 0 bb -90.0 0.0 30.0 1032.0 border 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 clusters

@@ -105,6 +105,7 @@ Stereotypes turn states into the special points of UML:
 | Stereotype | Shape |
 |---|---|
 | `<<choice>>` | a diamond that picks one way out |
+| `<<junction>>` | a small filled circle where transitions meet or part |
 | `<<fork>>`, `<<join>>` | bars that split or join concurrent flows |
 | `<<start>>`, `<<end>>` | the start and end circles, with a name |
 | `<<entryPoint>>`, `<<exitPoint>>` | circles on the edge of a composite state |
@@ -154,6 +155,20 @@ Road --> Rivendell
 @enduml
 ```
 
+A `<<junction>>` merges several transitions into one path, or splits one:
+
+```rockuml
+@startuml
+state crossroads <<junction>>
+[*] --> Tatooine
+[*] --> Alderaan
+Tatooine --> crossroads
+Alderaan --> crossroads
+crossroads --> Yavin : [plans delivered]
+crossroads --> Hoth : [plans lost]
+@enduml
+```
+
 ### History
 
 `Name[H]` is the shallow history of a composite state and `Name[H*]` its deep history: going back to it resumes where it left off.
@@ -172,6 +187,30 @@ Paused --> Playing[H*] : resume, deep
 @enduml
 ```
 
+States can also be declared as `<<history>>` and `<<history*>>`. In a `<style>` block, `.history` styles them all and `.deepHistory` the deep ones:
+
+```rockuml
+@startuml
+<style>
+.history {
+  BackGroundColor lightyellow
+  LineColor orange
+}
+.deepHistory {
+  BackGroundColor palegreen
+}
+</style>
+state Dream {
+  state shallow <<history>>
+  state deep <<history*>>
+  [*] --> Falling
+  Falling --> Limbo
+}
+Awake --> shallow : doze off
+Awake --> deep : sedative
+@enduml
+```
+
 ## Arrows
 
 Transitions take colours and styles in brackets:
@@ -183,6 +222,18 @@ Green -[#green]-> Yellow : timer
 Yellow -[#orange,bold]-> Red : timer
 Red -[dashed]-> Green : timer
 Red -[#red,dotted]-> [*] : power cut
+@enduml
+```
+
+`node` in the brackets puts the label in the middle of the arrow, where it gets room of its own. `skinparam stateDiagramEdgeLabelStyle node` does so for every transition but those with `nonode`:
+
+```rockuml
+@startuml
+skinparam stateDiagramEdgeLabelStyle node
+[*] --> Idle
+Idle --> Brewing : button pressed
+Brewing --> Idle : cup is full
+Brewing -[nonode]-> Broken : out of beans
 @enduml
 ```
 

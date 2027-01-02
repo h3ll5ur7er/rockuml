@@ -2,19 +2,61 @@ use crate::color::HColor;
 use crate::klimt::HorizontalAlignment;
 use crate::klimt::font::UFontFace;
 
-/// A property's value as written, for the light scheme and the `@media dark` one. Later declarations get
-/// higher priorities and win merges.
+/// Which of two declarations of a property wins: the greater one, compared field by field.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord)]
+pub(crate) struct Specificity {
+    /// Whether the rule passes the property down a tree of nodes with `*`.
+    ancestor_cascade: bool,
+    /// 0 for the node itself, then lower with each generation up.
+    ancestor_rank: i32,
+    stereotype_count: usize,
+    /// Later declarations have higher numbers.
+    order: i32,
+}
+
+impl Specificity {
+    pub(super) fn at_order(order: i32) -> Self {
+        Self {
+            order,
+            ..Self::default()
+        }
+    }
+
+    #[must_use]
+    pub(super) fn with_stereotype_count(self, stereotype_count: usize) -> Self {
+        Self {
+            stereotype_count,
+            ..self
+        }
+    }
+
+    #[cfg(test)]
+    pub(super) fn order(self) -> i32 {
+        self.order
+    }
+
+    fn with_ancestor_rank(self, ancestor_rank: i32) -> Self {
+        Self {
+            ancestor_cascade: true,
+            ancestor_rank,
+            ..self
+        }
+    }
+}
+
+/// A property's value as written, for the light scheme and the `@media dark` one. The more specific
+/// declaration wins merges.
 #[derive(Clone, Debug, PartialEq)]
 pub(crate) struct DarkString {
     light: Option<String>,
     dark: Option<String>,
-    priority: i32,
+    specificity: Specificity,
 }
 
 impl DarkString {
     fn merge_with(&self, other: &DarkString) -> DarkString {
         let higher = || {
-            if self.priority > other.priority {
+            if self.specificity > other.specificity {
                 self.clone()
             } else {
                 other.clone()
@@ -29,14 +71,14 @@ impl DarkString {
             return DarkString {
                 light: self.light.clone(),
                 dark: other.dark.clone(),
-                priority: self.priority,
+                specificity: self.specificity,
             };
         }
         if other.dark.is_none() && self.light.is_none() {
             return DarkString {
                 light: other.light.clone(),
                 dark: self.dark.clone(),
-                priority: other.priority,
+                specificity: other.specificity,
             };
         }
         higher()
@@ -48,55 +90,68 @@ impl DarkString {
 #[derive(Clone, Debug, PartialEq)]
 pub(crate) enum Value {
     Written(DarkString),
-    Color { color: HColor, priority: i32 },
+    Color {
+        color: HColor,
+        specificity: Specificity,
+    },
 }
 
 impl Value {
-    pub(crate) fn regular(text: &str, priority: i32) -> Self {
+    pub(crate) fn regular(text: &str, specificity: Specificity) -> Self {
         Self::Written(DarkString {
             light: Some(text.to_owned()),
             dark: None,
-            priority,
+            specificity,
         })
     }
 
-    pub(crate) fn dark(text: &str, priority: i32) -> Self {
+    pub(crate) fn dark(text: &str, specificity: Specificity) -> Self {
         Self::Written(DarkString {
             light: None,
             dark: Some(text.to_owned()),
-            priority,
+            specificity,
         })
     }
 
-    pub(crate) fn priority(&self) -> i32 {
+    pub(crate) fn specificity(&self) -> Specificity {
         match self {
-            Self::Written(written) => written.priority,
-            Self::Color { priority, .. } => *priority,
+            Self::Written(written) => written.specificity,
+            Self::Color { specificity, .. } => *specificity,
         }
     }
 
     #[must_use]
-    pub(crate) fn with_added_priority(&self, delta: i32) -> Self {
+    fn with_specificity(&self, specificity: Specificity) -> Self {
         match self {
             Self::Written(written) => Self::Written(DarkString {
-                priority: written.priority.wrapping_add(delta),
+                specificity,
                 ..written.clone()
             }),
-            Self::Color { color, priority } => Self::Color {
+            Self::Color { color, .. } => Self::Color {
                 color: color.clone(),
-                priority: priority.wrapping_add(delta),
+                specificity,
             },
         }
     }
 
-    /// This value declared over `previous`. A colour override only gives way to a higher priority.
+    #[must_use]
+    pub(super) fn with_stereotype_count(&self, count: usize) -> Self {
+        self.with_specificity(self.specificity().with_stereotype_count(count))
+    }
+
+    #[must_use]
+    pub(super) fn with_ancestor_rank(&self, rank: i32) -> Self {
+        self.with_specificity(self.specificity().with_ancestor_rank(rank))
+    }
+
+    /// This value declared over `previous`. A colour override only gives way to a more specific declaration.
     #[must_use]
     pub(crate) fn merge_with(&self, previous: Option<&Value>) -> Value {
         match (self, previous) {
             (Self::Written(written), Some(Self::Written(previous))) => {
                 Self::Written(written.merge_with(previous))
             }
-            (_, Some(previous)) if previous.priority() > self.priority() => previous.clone(),
+            (_, Some(previous)) if previous.specificity() > self.specificity() => previous.clone(),
             _ => self.clone(),
         }
     }
@@ -191,40 +246,44 @@ fn digits(text: &str) -> String {
 mod tests {
     use super::*;
 
+    fn at(order: i32) -> Specificity {
+        Specificity::at_order(order)
+    }
+
     #[test]
     fn the_later_declaration_wins_a_merge() {
-        let early = Value::regular("red", 1);
-        let late = Value::regular("blue", 2);
+        let early = Value::regular("red", at(1));
+        let late = Value::regular("blue", at(2));
         assert_eq!(late.merge_with(Some(&early)), late);
         assert_eq!(early.merge_with(Some(&late)), late);
     }
 
     #[test]
     fn light_and_dark_declarations_combine() {
-        let light = Value::regular("white", 1);
-        let dark = Value::dark("black", 2);
+        let light = Value::regular("white", at(1));
+        let dark = Value::dark("black", at(2));
         let combined = dark.merge_with(Some(&light));
         assert_eq!(Some(&combined).as_string(), "white");
-        assert_eq!(combined.priority(), 1);
+        assert_eq!(combined.specificity(), at(1));
     }
 
     #[test]
     fn a_colour_declared_only_for_dark_mode_reads_as_missing() {
-        let dark = Value::dark("red", 1);
+        let dark = Value::dark("red", at(1));
         assert_eq!(Some(&dark).as_color(), HColor::BLACK);
         assert_eq!(
-            Some(&Value::regular("red", 1)).as_color(),
+            Some(&Value::regular("red", at(1))).as_color(),
             HColor::parse("red").unwrap().unwrap()
         );
     }
 
     #[test]
     fn numbers_are_read_from_digits_only() {
-        let value = Value::regular("1.5px", 1);
+        let value = Value::regular("1.5px", at(1));
         assert_eq!(Some(&value).as_double(), 1.5);
         assert_eq!(Some(&value).as_int(), 15);
-        assert!(Some(&Value::regular("x", 1)).as_double().is_nan());
+        assert!(Some(&Value::regular("x", at(1))).as_double().is_nan());
         assert_eq!(None.as_double(), 0.0);
-        assert_eq!(Some(&Value::regular("x", 1)).as_int_or_minus_one(), -1);
+        assert_eq!(Some(&Value::regular("x", at(1))).as_int_or_minus_one(), -1);
     }
 }

@@ -29,6 +29,19 @@ impl VariableScope {
     }
 }
 
+/// The other spelling of a variable's name, with or without its leading dollar (PlantUML's `VariableAlias`).
+///
+/// Only expressions and functions know both. In plain text, a variable is only replaced where it is spelled
+/// as when it was created, so that a sprite `<$foo>` stays one next to a variable `foo`.
+pub(super) fn alias(name: &str) -> Option<String> {
+    match name.strip_prefix('$') {
+        Some("") => None,
+        Some(bare) => Some(bare.to_owned()),
+        None if name.is_empty() => None,
+        None => Some(format!("${name}")),
+    }
+}
+
 #[derive(Default)]
 struct Variables {
     values: HashMap<String, TValue>,
@@ -37,13 +50,35 @@ struct Variables {
 
 impl Variables {
     fn put(&mut self, name: &str, value: TValue) {
-        self.values.insert(name.to_owned(), value);
-        self.names.add(name);
+        let key = self.resolve_key(name);
+        self.names.add(&key);
+        self.values.insert(key, value);
     }
 
     fn remove(&mut self, name: &str) {
-        self.values.remove(name);
-        self.names.remove(name);
+        let key = self.resolve_key(name);
+        self.values.remove(&key);
+        self.names.remove(&key);
+    }
+
+    fn get(&self, name: &str) -> Option<&TValue> {
+        self.values
+            .get(name)
+            .or_else(|| self.values.get(&alias(name)?))
+    }
+
+    fn contains(&self, name: &str) -> bool {
+        self.get(name).is_some()
+    }
+
+    /// The spelling `name` was created under: `$foo` and `foo` are the same variable.
+    fn resolve_key(&self, name: &str) -> String {
+        if self.values.contains_key(name) {
+            return name.to_owned();
+        }
+        alias(name)
+            .filter(|alias| self.values.contains_key(alias))
+            .unwrap_or_else(|| name.to_owned())
     }
 }
 
@@ -83,15 +118,14 @@ impl Memory {
 
     pub(super) fn get_variable(&self, name: &str) -> Option<TValue> {
         let Some(scope) = &self.local else {
-            return self.globals.borrow().values.get(name).cloned();
+            return self.globals.borrow().get(name).cloned();
         };
         scope
             .overridden
-            .values
             .get(name)
             .cloned()
-            .or_else(|| self.globals.borrow().values.get(name).cloned())
-            .or_else(|| scope.local.values.get(name).cloned())
+            .or_else(|| self.globals.borrow().get(name).cloned())
+            .or_else(|| scope.local.get(name).cloned())
     }
 
     pub(super) fn put_variable(
@@ -110,10 +144,9 @@ impl Memory {
         };
         if scope == Some(VariableScope::Global) {
             self.globals.borrow_mut().put(name, value);
-        } else if scope == Some(VariableScope::Local) || local.overridden.values.contains_key(name)
-        {
+        } else if scope == Some(VariableScope::Local) || local.overridden.contains(name) {
             local.overridden.put(name, value);
-        } else if self.globals.borrow().values.contains_key(name) {
+        } else if self.globals.borrow().contains(name) {
             self.globals.borrow_mut().put(name, value);
         } else {
             local.local.put(name, value);
@@ -126,9 +159,9 @@ impl Memory {
             self.globals.borrow_mut().remove(name);
             return;
         };
-        if local.overridden.values.contains_key(name) {
+        if local.overridden.contains(name) {
             local.overridden.remove(name);
-        } else if self.globals.borrow().values.contains_key(name) {
+        } else if self.globals.borrow().contains(name) {
             self.globals.borrow_mut().remove(name);
         } else {
             local.local.remove(name);

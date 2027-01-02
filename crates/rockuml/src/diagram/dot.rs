@@ -108,10 +108,10 @@ impl Diagram for PSystemDot {
     }
 
     fn export_diagram_now(&self, format: ImageFormat, host: &dyn Host) -> Option<DirectImage> {
-        if SecurityProfile::init(host).allow_dot_svg() && format == ImageFormat::Svg {
+        let graphviz = host.create_for_system_dot(&self.data, file_format_name(format))?;
+        if !SecurityProfile::init(host).allow_dot_svg() && format == ImageFormat::Svg {
             return Some(DirectImage::Bytes(SUPPRESSED_SVG.as_bytes().to_vec()));
         }
-        let graphviz = host.create_for_system_dot(&self.data, file_format_name(format))?;
         if !graphviz.exe_state_is_ok() {
             return Some(error_image(
                 "There is an issue with your Dot/Graphviz installation",
@@ -267,7 +267,8 @@ mod tests {
 
     #[test]
     fn dot_gets_the_graph_and_the_format_and_its_output_is_the_image() {
-        let host = GraphvizHost::new(true, Some(b"<svg/>"));
+        let mut host = GraphvizHost::new(true, Some(b"<svg/>"));
+        host.security_profile = Some("INTERNET_WITH_DOTSVG");
         let image = graph().export_diagram_now(ImageFormat::Svg, &host);
         assert!(matches!(image, Some(DirectImage::Bytes(bytes)) if bytes == b"<svg/>"));
         assert_eq!(
@@ -291,14 +292,12 @@ mod tests {
     }
 
     #[test]
-    fn some_security_profiles_suppress_svg() {
-        let mut host = GraphvizHost::new(true, Some(b"<svg/>"));
-        host.security_profile = Some("INSECURE");
+    fn the_default_security_profile_suppresses_svg() {
+        let host = GraphvizHost::new(true, Some(b"<svg/>"));
         let image = graph().export_diagram_now(ImageFormat::Svg, &host);
         assert!(
             matches!(image, Some(DirectImage::Bytes(bytes)) if bytes.starts_with(SUPPRESSED_SVG.as_bytes()))
         );
-        assert!(host.asked.borrow().is_empty());
     }
 
     #[test]

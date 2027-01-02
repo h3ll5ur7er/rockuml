@@ -1,0 +1,6 @@
+@startuml
+concise "A" as A
+@0
+A is one
+break :nowhere to 20
+@enduml

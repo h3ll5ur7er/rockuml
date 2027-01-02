@@ -1,4 +1,4 @@
-Fixes to PlantUML 1.2026.8 that the goldens are made with, each for a regression rockuml does not copy.
+Fixes to PlantUML 1.2026.10 that the goldens are made with, each for a regression rockuml does not copy.
 
 NewpagedDiagram counts its pages in getCardinality, but no longer overrides getNbImages, so class and
 description diagrams with `newpage` export their first page only.

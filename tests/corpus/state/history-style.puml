@@ -1,0 +1,24 @@
+@startuml
+<style>
+.history {
+  BackGroundColor lightyellow
+  LineColor red
+  LineThickness 2
+  FontColor navy
+}
+.deepHistory {
+  BackGroundColor palegreen
+}
+</style>
+state Work {
+  state h1 <<history>>
+  state h2 <<history*>> #pink ##[dashed]green
+  state h3 <<history>> #lightblue;line:blue;text:red
+  [*] --> A
+  A --> B
+  B --> [H]
+}
+Work --> Pause
+Pause --> Work[H]
+Pause --> Work[H*]
+@enduml

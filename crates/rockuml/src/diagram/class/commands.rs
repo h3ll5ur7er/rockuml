@@ -244,7 +244,7 @@ fn manage_extends(
         LeafType::Class
     };
     for code in java::split(without_quotes_or_brackets(codes), ",") {
-        let id_short = java::trim(&code);
+        let id_short = crate::text::trin(&code);
         let quark = cuca.quark_in_context(false, ClassDiagram::clean_id(id_short))?;
         let cl2 = get_or_create(cuca, location, quark, type2);
         let mut link_type = LinkType::new(LinkDecor::None, LinkDecor::Extends);
@@ -661,7 +661,7 @@ pub(super) fn layout_new_line() -> Box<dyn Command<ClassDiagram>> {
     )))
 }
 
-/// PlantUML's `CommandPackage`: `package name {` or `package "Display" as name {`.
+/// PlantUML's `CommandPackage`: `package name {`, `package "Display" as name {` or `package name as "Display" {`.
 pub(super) fn package() -> Box<dyn Command<ClassDiagram>> {
     Box::new(SingleLine(Package(RegexTree::concat(vec![
         RegexTree::start(),
@@ -673,13 +673,24 @@ pub(super) fn package() -> Box<dyn Command<ClassDiagram>> {
         RegexTree::spaces_zero_or_more(),
         RegexTree::named(1, "TYPE", r"(package)"),
         RegexTree::spaces_one_or_more(),
-        RegexTree::named(1, "NAME", r"([%g][^%g]+[%g]|[^#%s{}]*)"),
-        RegexTree::optional(RegexTree::concat(vec![
-            RegexTree::spaces_one_or_more(),
-            RegexTree::leaf(r"as"),
-            RegexTree::spaces_one_or_more(),
-            RegexTree::named(1, "AS", r"([%pLN_.]+)"),
-        ])),
+        RegexTree::or(vec![
+            RegexTree::concat(vec![
+                RegexTree::named(1, "CODE1", r"([%pLN_.$]*|[%g][^%g]+[%g])"),
+                RegexTree::optional(RegexTree::concat(vec![
+                    RegexTree::spaces_one_or_more(),
+                    RegexTree::leaf(r"as"),
+                    RegexTree::spaces_one_or_more(),
+                    RegexTree::named(1, "DISPLAY1", r"([%g][^%g]+[%g])"),
+                ])),
+            ]),
+            RegexTree::concat(vec![
+                RegexTree::named(1, "DISPLAY2", r"([%g][^%g]+[%g])"),
+                RegexTree::spaces_one_or_more(),
+                RegexTree::leaf(r"as"),
+                RegexTree::spaces_one_or_more(),
+                RegexTree::named(1, "CODE2", r"([%pLN_.]+)"),
+            ]),
+        ]),
         RegexTree::spaces_zero_or_more(),
         stereo::tags_pattern("TAGS1"),
         stereo::optional_pattern("STEREOTYPE"),
@@ -712,18 +723,15 @@ impl SingleLineCommand<ClassDiagram> for Package {
         arg: &RegexResult,
     ) -> CommandResult {
         let cuca = diagram.cuca();
-        let name = without_quotes_or_brackets(arg.get("NAME", 0).unwrap_or_default());
-        let (quark, display) = match arg.get("AS", 0) {
-            None if name.is_empty() => return Err(CommandError::new("Error in name")),
-            None => {
-                let quark = cuca.quark_in_context(false, ClassDiagram::clean_id(name))?;
-                (quark, cuca.quark(quark).get_name().to_owned())
-            }
-            Some(code) => (
-                cuca.quark_in_context(false, ClassDiagram::clean_id(code))?,
-                name.to_owned(),
-            ),
-        };
+        let code = without_quotes_or_brackets(arg.get_lazzy("CODE", 0).unwrap_or_default());
+        if code.is_empty() {
+            return Err(CommandError::new("Error in name"));
+        }
+        let quark = cuca.quark_in_context(false, ClassDiagram::clean_id(code))?;
+        let display = arg
+            .get_lazzy("DISPLAY", 0)
+            .map_or_else(|| cuca.quark(quark).get_name(), without_quotes_or_brackets)
+            .to_owned();
         let stereotype = arg.get("STEREOTYPE", 0);
         let skin = cuca.skin();
         let usymbol = stereotype.and_then(|stereotype| {
@@ -877,7 +885,7 @@ impl SingleLineCommand<ClassDiagram> for CreateElementFull2 {
         let code_char = char_encoding(Some(&code_raw));
         let code_display = char_encoding(display_raw);
         let symbol = if let Some(rest) = code_raw.strip_prefix("()") {
-            code_raw = without_quotes_or_brackets(java::trim(rest)).to_owned();
+            code_raw = without_quotes_or_brackets(crate::text::trin(rest)).to_owned();
             "interface"
         } else if code_char == Some('(') || code_display == Some('(') {
             "usecase"
@@ -1458,7 +1466,7 @@ fn execute_link_lollipop(
     } else {
         (normal_entity, lollipop)
     };
-    let queue = java::trim(
+    let queue = crate::text::trin(
         arg.get("LOL_THEN_ENT", 1)
             .or_else(|| arg.get("ENT_THEN_LOL", 0))
             .unwrap_or_default(),
@@ -1501,7 +1509,9 @@ fn lollipop_labels(arg: &RegexResult) -> (Option<String>, Option<String>, Option
     let Some(label) = arg.get("LABEL_LINK", 0) else {
         return (first_label, None, second_label);
     };
-    let middle = |text: &str| java::trim(without_quotes_or_brackets(java::trim(text))).to_owned();
+    let middle = |text: &str| {
+        crate::text::trin(without_quotes_or_brackets(crate::text::trin(text))).to_owned()
+    };
     let mut label_link = label.to_owned();
     if first_label.is_none() && second_label.is_none() {
         if let Some(m) = BOTH.captures(label) {

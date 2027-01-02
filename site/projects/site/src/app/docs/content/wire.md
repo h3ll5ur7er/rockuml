@@ -12,7 +12,7 @@ cpu --> memory
 @endwire
 ```
 
-Between `@startwire` and `@endwire`, rockuml draws a wire diagram: boxes stacked in columns, with wires and buses from one box to the side of another. PlantUML has these diagrams but does not document them; rockuml reads them as PlantUML 1.2026.8 does, quirks included.
+Between `@startwire` and `@endwire`, rockuml draws a wire diagram: boxes stacked in columns, with wires and buses from one box to the side of another. PlantUML has these diagrams but does not document them; rockuml reads them as PlantUML 1.2026.10 does, quirks included.
 
 ## Blocks
 

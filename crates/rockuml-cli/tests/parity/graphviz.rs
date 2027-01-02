@@ -12,7 +12,7 @@ use crate::corpus::{Case, GoldenKind};
 /// skipping them.
 pub(crate) const REQUIRED: &str = "ROCKUML_PARITY_REQUIRE_GRAPHVIZ";
 
-/// The case whose SVG tells whether rockuml runs the goldens' Graphviz.
+/// The case whose PNG tells whether rockuml runs the goldens' Graphviz.
 const PROBE: &str = "dot/digraph.puml";
 
 pub(crate) fn runs_graphviz(case: &Case) -> bool {
@@ -25,11 +25,11 @@ pub(crate) fn matches_the_goldens(rockuml: &Path, cases: &[Case]) -> Result<(), 
         .iter()
         .find(|case| case.id == PROBE)
         .ok_or_else(|| format!("{PROBE} is missing"))?;
-    match check::check(rockuml, probe, GoldenKind::Svg) {
+    match check::check(rockuml, probe, GoldenKind::Png) {
         Some(Outcome::Pass) => Ok(()),
         Some(Outcome::Fail(difference)) => Err(format!(
             "the dot rockuml finds is not the goldens' (see tools/oracle/setup-graphviz.sh): {PROBE} {difference}"
         )),
-        None => Err(format!("{PROBE} has no SVG golden")),
+        None => Err(format!("{PROBE} has no PNG golden")),
     }
 }

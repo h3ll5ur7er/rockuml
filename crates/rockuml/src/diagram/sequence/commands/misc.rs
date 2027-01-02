@@ -95,7 +95,7 @@ pub(super) fn activate() -> Box<dyn Command<SequenceDiagram>> {
                 named(1, "LINE", r"(#\w+)"),
             ])),
         ],
-        |diagram, _location, arg| {
+        |diagram, location, arg| {
             let kind = match arg
                 .get("TYPE", 0)
                 .unwrap_or_default()
@@ -108,7 +108,7 @@ pub(super) fn activate() -> Box<dyn Command<SequenceDiagram>> {
                 _ => LifeEventType::Create,
             };
             let code = unquoted(arg.get("WHO", 0).unwrap_or_default()).to_owned();
-            let participant = diagram.get_or_create_participant(&code, None);
+            let participant = diagram.get_or_create_participant(location, &code, None);
             let colors = LiveColors {
                 back: optional_color(arg, "BACK")?,
                 line: optional_color(arg, "LINE")?,
@@ -153,14 +153,14 @@ pub(super) fn activate_shortcut() -> Box<dyn Command<SequenceDiagram>> {
             spaces(),
             named(1, "COLOR", r"(#\w+)?"),
         ],
-        |diagram, _location, arg| {
+        |diagram, location, arg| {
             let kind = if arg.get("TYPE", 0) == Some("++") {
                 LifeEventType::Activate
             } else {
                 LifeEventType::Deactivate
             };
             let code = arg.get("NAME", 0).unwrap_or_default().to_owned();
-            let participant = diagram.get_or_create_participant(&code, None);
+            let participant = diagram.get_or_create_participant(location, &code, None);
             let color = optional_color(arg, "COLOR")?;
             activate_participant(diagram, participant, kind, color)
         },
@@ -282,7 +282,7 @@ pub(super) fn return_command() -> Box<dyn Command<SequenceDiagram>> {
             ])),
             named(1, "MESSAGE", "(.*)"),
         ],
-        |diagram, _location, arg| {
+        |diagram, location, arg| {
             let (message1, deactivate) = match diagram.activating_message() {
                 Some(message) => (message, true),
                 None => match diagram.last_event_with_deactivate() {
@@ -297,7 +297,8 @@ pub(super) fn return_command() -> Box<dyn Command<SequenceDiagram>> {
             }
             let display = Display::with_newlines(arg.get("MESSAGE", 0).unwrap_or_default());
             let number = diagram.next_message_number();
-            let mut reply = MessageCommon::new(display, arrow, number, diagram.style_builder());
+            let mut reply =
+                MessageCommon::new(location, display, arrow, number, diagram.style_builder());
             let event = match diagram.event(message1) {
                 Event::MessageExo(exo) => Event::MessageExo(MessageExo {
                     common: reply,
@@ -338,10 +339,7 @@ pub(super) fn newpage() -> Box<dyn Command<SequenceDiagram>> {
             ])),
         ],
         |diagram, location, arg| {
-            let display = arg
-                .get("LABEL", 0)
-                .map(Display::with_newlines)
-                .unwrap_or_default();
+            let display = arg.get("LABEL", 0).map_or_default(Display::with_newlines);
             diagram.newpage(DisplayPositioned {
                 display,
                 alignment: HorizontalAlignment::Center,
@@ -418,10 +416,7 @@ pub(super) fn delay() -> Box<dyn Command<SequenceDiagram>> {
             RegexTree::optional(named(1, "LABEL", "(.*)(?:\\.{3}|\u{2026})")),
         ],
         |diagram, _, arg| {
-            let display = arg
-                .get("LABEL", 0)
-                .map(Display::with_newlines)
-                .unwrap_or_default();
+            let display = arg.get("LABEL", 0).map_or_default(Display::with_newlines);
             diagram.delay(display);
             Ok(())
         },
@@ -436,11 +431,15 @@ static SPLIT_COMMA: LazyLock<Regex> =
     LazyLock::new(|| plantuml_regex(r"([%pLN_.]+|[%g][^%g]+[%g])"));
 
 /// The participants of `ref over A, B`, created if new.
-fn reference_participants(diagram: &mut SequenceDiagram, parts: &str) -> Vec<ParticipantId> {
+fn reference_participants(
+    diagram: &mut SequenceDiagram,
+    location: &LineLocation,
+    parts: &str,
+) -> Vec<ParticipantId> {
     let mut result: Vec<ParticipantId> = Vec::new();
     for part in SPLIT_COMMA.find_iter(parts) {
         let code = unquoted(part.as_str()).to_owned();
-        let participant = diagram.get_or_create_participant(&code, None);
+        let participant = diagram.get_or_create_participant(location, &code, None);
         if !result.contains(&participant) {
             result.push(participant);
         }
@@ -481,11 +480,11 @@ pub(super) fn reference_over_several() -> Box<dyn Command<SequenceDiagram>> {
             spaces(),
             named(1, "TEXT", "(.*)"),
         ],
-        |diagram, _location, arg| {
+        |diagram, location, arg| {
             let back_color_element = optional_color(arg, "REF")?;
             let participants =
-                reference_participants(diagram, arg.get("PARTS", 0).unwrap_or_default());
-            let text = crate::java::trim(arg.get("TEXT", 0).unwrap_or_default());
+                reference_participants(diagram, location, arg.get("PARTS", 0).unwrap_or_default());
+            let text = crate::text::trin(arg.get("TEXT", 0).unwrap_or_default());
             add_reference(
                 diagram,
                 participants,
@@ -536,7 +535,11 @@ fn reference_block(diagram: &mut SequenceDiagram, lines: &BlocLines) -> CommandR
         .ok_or_else(|| CommandError::new(format!("Cannot parse line {}", first.text())))?;
     let back_color_element = optional_color(&arg, "REF")?;
     let body = lines.sub_extract(1, 1).without_empty_columns();
-    let participants = reference_participants(diagram, arg.get("PARTS", 0).unwrap_or_default());
+    let participants = reference_participants(
+        diagram,
+        first.location(),
+        arg.get("PARTS", 0).unwrap_or_default(),
+    );
     add_reference(diagram, participants, body.to_display(), back_color_element);
     Ok(())
 }
@@ -709,9 +712,9 @@ pub(super) fn url() -> Box<dyn Command<SequenceDiagram>> {
             spaces(),
             Url::mandatory_pattern(),
         ],
-        |diagram, _location, arg| {
+        |diagram, location, arg| {
             let code = arg.get("CODE", 0).unwrap_or_default().to_owned();
-            let participant = diagram.get_or_create_participant(&code, None);
+            let participant = diagram.get_or_create_participant(location, &code, None);
             diagram.participant_mut(participant).url = arg.get("URL", 0).and_then(Url::parse);
             Ok(())
         },

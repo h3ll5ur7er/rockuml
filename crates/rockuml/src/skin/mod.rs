@@ -29,7 +29,6 @@ use regex::Regex;
 
 use crate::color::{ColorMapper, HColor};
 use crate::diagram::UmlSource;
-use crate::java;
 use crate::klimt::HorizontalAlignment;
 use crate::klimt::geom::ClockwiseTopRightBottomLeft;
 use crate::klimt::png::SplitParam;
@@ -155,7 +154,7 @@ impl SkinParam {
     pub(crate) fn set_param(&mut self, key: &str, value: &str) {
         for normalised in clean_for_key(key) {
             self.params
-                .insert(normalised.clone(), java::trim(value).to_owned());
+                .insert(normalised.clone(), crate::text::trin(value).to_owned());
             self.style_builder_mut().apply_skinparam(&normalised, value);
         }
         if key.eq_ignore_ascii_case("style") && value.eq_ignore_ascii_case("strictuml") {
@@ -195,6 +194,16 @@ impl SkinParam {
     /// `classAttributeIconSize`: the size of visibility icons, 0 to write visibilities as characters.
     pub(crate) fn class_attribute_icon_size(&self) -> i32 {
         self.as_int("classAttributeIconSize").unwrap_or(10)
+    }
+
+    /// `nodesep`: the pixels between nodes side by side, 0 to leave them to the layout.
+    pub(crate) fn get_nodesep(&self) -> i32 {
+        self.as_int("nodesep").unwrap_or(0)
+    }
+
+    /// `ranksep`: the pixels between ranks, 0 to leave them to the layout.
+    pub(crate) fn get_ranksep(&self) -> i32 {
+        self.as_int("ranksep").unwrap_or(0)
     }
 
     /// The letter `spotChar<<stereotype>>` gives the stereotype's spot.
@@ -471,7 +480,7 @@ fn clean_for_key(key: &str) -> Vec<String> {
     // same for a pattern without letters.
     static STEREOTYPE: LazyLock<Regex> = LazyLock::new(|| java_regex(r"\<\<(.*?)\>\>", false));
 
-    let key = java::trim(&key.to_lowercase()).replace(['_', '.'], "");
+    let key = crate::text::trin(&key.to_lowercase()).replace(['_', '.'], "");
     let key = SEQUENCE.replace_all(&key, "$1");
     let key = ARROW.replace_all(&key, "arrow");
     let key = ALIGN.replace_all(&key, "alignment");

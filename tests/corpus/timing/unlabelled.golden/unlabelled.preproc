@@ -1,0 +1,15 @@
+@startuml
+concise "A" as A
+digital "D" as D
+@0
+A is x
+D is 1
+A -> D@15
+@20
+A is y
+D is 2
+A@0 <-> @20
+D@0 <-> @20
+A -> D@25 :
+highlight 3 to 6 :
+@enduml

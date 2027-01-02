@@ -1,5 +1,5 @@
 DPI: 96
-dimension: [ 778.6474 ; 244.0000 ]
+dimension: [ 762.6791 ; 244.0000 ]
 scaleFactor: 1.0000
 seed: -6487257197613770708
 svgLinkTarget: _top
@@ -8,7 +8,7 @@ preserveAspectRatio: none
 
 RECTANGLE:
   pt1: [ 3.0000 ; 3.0000 ]
-  pt2: [ 766.6474 ; 18.0000 ]
+  pt2: [ 750.6791 ; 18.0000 ]
   xCorner: 5
   yCorner: 5
   stroke: 0.0-0.0-3.0
@@ -17,7 +17,7 @@ RECTANGLE:
   backcolor: ffffffcc
 
 TEXT:
-  text: Please use '!option handwritten true' to enable handwritten 
+  text: 'skinparam handwritten' is deprecated: write '!option handwritten false' instead
   position: [ 10.0000 ; 12.0000 ]
   orientation: 0
   font: Monospaced.plain/10 []

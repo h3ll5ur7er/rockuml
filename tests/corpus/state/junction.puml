@@ -1,0 +1,17 @@
+@startuml
+state c <<junction>>
+state "Order placed" as Placed
+state end3 <<end>>
+[*] --> c
+c -left-> Placed : [paid]
+c --> Cancelled : [refused]
+c -right-> Archive
+state Archive {
+  state j2 <<junction>> #gold
+  state wide <<choice>>
+  [*] --> j2
+  j2 --> Old
+  j2 --> wide
+}
+Placed --> end3
+@enduml

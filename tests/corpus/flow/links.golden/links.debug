@@ -7,24 +7,6 @@ hoverPathColorRGB: null
 preserveAspectRatio: none
 
 RECTANGLE:
-  pt1: [ 58.1628 ; 18.0000 ]
-  pt2: [ 141.8372 ; 52.0000 ]
-  xCorner: 25
-  yCorner: 25
-  stroke: 0.0-0.0-1.5
-  shadow: 0
-  color: ffa80036
-  backcolor: fffefece
-
-TEXT:
-  text: Draft
-  position: [ 68.1628 ; 38.8889 ]
-  orientation: 0
-  font: Serif.plain/14 []
-  color: ff000000
-  extendedColor: NULL_COLOR
-
-RECTANGLE:
   pt1: [ 447.3991 ; 88.0000 ]
   pt2: [ 552.6009 ; 122.0000 ]
   xCorner: 25
@@ -37,6 +19,24 @@ RECTANGLE:
 TEXT:
   text: Archive
   position: [ 457.3991 ; 108.8889 ]
+  orientation: 0
+  font: Serif.plain/14 []
+  color: ff000000
+  extendedColor: NULL_COLOR
+
+RECTANGLE:
+  pt1: [ 58.1628 ; 18.0000 ]
+  pt2: [ 141.8372 ; 52.0000 ]
+  xCorner: 25
+  yCorner: 25
+  stroke: 0.0-0.0-1.5
+  shadow: 0
+  color: ffa80036
+  backcolor: fffefece
+
+TEXT:
+  text: Draft
+  position: [ 68.1628 ; 38.8889 ]
   orientation: 0
   font: Serif.plain/14 []
   color: ff000000

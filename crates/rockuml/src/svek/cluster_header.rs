@@ -7,8 +7,9 @@ use crate::creole::{CreoleMode, Display};
 use crate::decoration::symbol::{Block, USymbol};
 use crate::diagram::cuca::CucaDiagram;
 use crate::diagram::entity_image_legend;
-use crate::klimt::blocks::{DecorateEntityImage, Decoration};
+use crate::klimt::blocks::{DecorateEntityImage, Decoration, TextBlockHorizontal, TextBlockMarged};
 use crate::klimt::font::StringBounder;
+use crate::klimt::geom::ClockwiseTopRightBottomLeft;
 use crate::klimt::{HorizontalAlignment, TextBlock};
 use crate::skin::component::TextBlockEmpty;
 use crate::style::{SName, Style, StyleSignature};
@@ -115,12 +116,29 @@ fn get_signature(g: &Entity, diagram: &CucaDiagram) -> StyleSignature {
 }
 
 fn get_title_block(g: &Entity, diagram: &CucaDiagram, style: &Style) -> Block {
+    let skin = diagram.skin();
     let font = style.font_configuration_with(&g.colors);
     let alignment = style.horizontal_alignment().unwrap_or_default();
-    Rc::new(
-        g.display
-            .create0(&font, alignment, diagram.skin(), 0.0, CreoleMode::Full),
-    )
+    let title = g
+        .display
+        .create0(&font, alignment, skin, style.wrap_width(), CreoleMode::Full);
+    let Some(modifier) = g.visibility_modifier else {
+        return Rc::new(title);
+    };
+    let icon = modifier.get_u_block(
+        skin.class_attribute_icon_size(),
+        modifier.get_foreground().get(skin),
+        modifier.get_background().map(|color| color.get(skin)),
+        false,
+    );
+    let icon = TextBlockMarged::new(
+        icon,
+        ClockwiseTopRightBottomLeft::top_right_bottom_left(4.0, 0.0, 0.0, 0.0),
+    );
+    Rc::new(TextBlockHorizontal::merge_lr(
+        Box::new(icon),
+        Box::new(title),
+    ))
 }
 
 /// The stereotype, with the legend written inside the group above or below it.

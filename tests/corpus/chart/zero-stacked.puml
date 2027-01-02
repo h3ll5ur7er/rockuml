@@ -1,0 +1,8 @@
+@startchart
+h-axis [A, B, C, D]
+v-axis -10 --> 40
+stackMode stacked
+bar "First" [0, 12, , -5] #4472C4 labels
+bar "Second" [8, 0, 6, 0] #ED7D31 labels
+line "Flat" [0, 0, 0, 0] #000080
+@endchart

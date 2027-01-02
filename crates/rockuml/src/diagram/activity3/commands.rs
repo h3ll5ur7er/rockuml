@@ -16,7 +16,6 @@ use crate::command::{
 use crate::creole::Display;
 use crate::decoration::Rainbow;
 use crate::decoration::symbol::USymbols;
-use crate::diagram::chrome::Warning;
 use crate::diagram::description::style_colors_multiples;
 use crate::diagram::sequence::model::NotePosition;
 use crate::ftile::BoxStyle;
@@ -26,6 +25,7 @@ use crate::pattern::{RegexResult, RegexTree, plantuml_regex};
 use crate::stereo::{Stereogroup, Stereotype};
 use crate::style::{PName, ValueReading};
 use crate::text::{LineLocation, without_quotes_or_brackets};
+use crate::warning::Warning;
 use crate::{color, stereo};
 
 type Apply = fn(&mut ActivityDiagram3, &LineLocation, &RegexResult) -> CommandResult;
@@ -106,19 +106,16 @@ fn back_rendering(
     Ok(rendering.with_display(display(arg.get(name, 0))))
 }
 
-const DEPRECATED_COLOR: (&str, &str) = (
-    "This syntax is deprecated, you must add <<",
-    ">> at the end of the line, after the ';'",
-);
-
 fn warn(diagram: &mut ActivityDiagram3, message: String) {
-    diagram.titled.add_warning(Warning(message));
+    diagram.titled.add_warning(Warning::new([message]));
 }
 
 fn warn_deprecated_color(diagram: &mut ActivityDiagram3, color: Option<&str>) {
     if let Some(color) = color {
-        let (before, after) = DEPRECATED_COLOR;
-        warn(diagram, format!("{before}{color}{after}"));
+        warn(
+            diagram,
+            format!("This syntax is deprecated, you must add <<{color}>> at the end of the line"),
+        );
     }
 }
 
@@ -220,7 +217,10 @@ fn execute_partition3(
     if arg.get("BRACKET", 0).unwrap_or_default().is_empty() {
         warn(
             diagram,
-            format!("You should use a bracket ({{) when defining your container '{type_}' {name}"),
+            format!(
+                "Missing '{{': write '{}' and close it with '}}'",
+                rebuild_with_bracket(arg)
+            ),
         );
     }
     let style_partition = FtileGroup::get_style_signature(symbol).get_merged_style_with(
@@ -238,6 +238,21 @@ fn execute_partition3(
         style_partition,
     );
     Ok(())
+}
+
+fn rebuild_with_bracket(arg: &RegexResult) -> String {
+    let mut line = arg.get("TYPE", 0).unwrap_or_default().to_owned();
+    if let Some(back) = arg.get("BACK1", 0) {
+        line.extend([" ", back]);
+    }
+    line.extend([" ", arg.get("NAME", 0).unwrap_or_default()]);
+    for part in ["BACK2", "STEREO"]
+        .iter()
+        .filter_map(|name| arg.get(name, 0))
+    {
+        line.extend([" ", part]);
+    }
+    line + " {"
 }
 
 /// PlantUML's `CommandCloseGroup3`.
@@ -265,7 +280,7 @@ pub(super) fn close_group_legacy3() -> Box<dyn Command<ActivityDiagram3>> {
             let written = arg.get("CMD", 0).unwrap_or_default();
             warn(
                 diagram,
-                format!("You should use a bracket (}}) instead of '{written}'"),
+                format!("'{written}' is deprecated: close the group with '}}' instead"),
             );
             diagram.close_group()
         },
@@ -375,7 +390,17 @@ pub(super) fn repeat3() -> Box<dyn Command<ActivityDiagram3>> {
             let label = display(arg.get("LABEL", 0));
             let stereogroup = stereogroup(arg);
             let box_style = stereogroup.get_box_style();
-            warn_deprecated_color(diagram, arg.get("COLOR", 0));
+            if let Some(color) = arg.get("COLOR", 0) {
+                let repeat = arg
+                    .get("LABEL", 0)
+                    .map_or_else(|| "repeat".to_owned(), |label| format!("repeat :{label};"));
+                warn(
+                    diagram,
+                    format!(
+                        "This syntax is deprecated and the color is ignored: write '{repeat} <<{color}>>' instead of '{color}:{repeat}'"
+                    ),
+                );
+            }
             stereogroup.get_inner_colors()?;
             diagram.start_repeat(label, box_style, stereogroup);
             Ok(())
@@ -388,6 +413,7 @@ pub(super) fn activity3() -> Box<dyn Command<ActivityDiagram3>> {
     command(
         RegexTree::concat(vec![
             RegexTree::start(),
+            color::optional_pattern("COLOR"),
             stereo::optional_pattern("IGNORED"),
             RegexTree::leaf(r":"),
             RegexTree::named(1, "LABEL", r"(.*?)"),
@@ -400,13 +426,24 @@ pub(super) fn activity3() -> Box<dyn Command<ActivityDiagram3>> {
         ]),
         |diagram, _, arg| {
             let stereogroup = stereogroup(arg);
-            if arg.get("IGNORED", 0).is_some() {
+            let label = arg.get("LABEL", 0).unwrap_or_default();
+            if let Some(ignored) = arg.get("IGNORED", 0) {
                 warn(
                     diagram,
-                    "You must use stereotype at the end of the line after the ';'".to_owned(),
+                    format!(
+                        "The stereotype {ignored} before the ':' is ignored: write ':{label}; {ignored}' instead"
+                    ),
                 );
             }
-            let label = Display::with_newlines(arg.get("LABEL", 0).unwrap_or_default());
+            if let Some(color) = arg.get("COLOR", 0) {
+                warn(
+                    diagram,
+                    format!(
+                        "This syntax is deprecated and the color is ignored: write ':{label}; <<{color}>>' instead of '{color}:{label};'"
+                    ),
+                );
+            }
+            let label = Display::with_newlines(label);
             diagram.add_activity(label, stereogroup.get_box_style(), url(arg), &stereogroup)
         },
     )
@@ -438,9 +475,17 @@ pub(super) fn if4() -> Box<dyn Command<ActivityDiagram3>> {
             RegexTree::end(),
         ]),
         |diagram, _, arg| {
-            let color = optional_color(arg, "COLOR")?;
             let test = display(non_empty(arg.get("TEST", 0)));
-            diagram.start_if(test, display(arg.get("WHEN", 0)), color, None, None);
+            warn_deprecated_color(diagram, arg.get("COLOR", 0));
+            let stereogroup = stereogroup(arg);
+            let colors = stereogroup.get_inner_colors()?;
+            diagram.start_if(
+                test,
+                display(arg.get("WHEN", 0)),
+                colors.get(ColorType::Back).cloned(),
+                None,
+                stereogroup.build_stereotype(),
+            );
             Ok(())
         },
     )
@@ -475,6 +520,7 @@ fn execute_if2(
     _: &LineLocation,
     arg: &RegexResult,
 ) -> CommandResult {
+    warn_deprecated_color(diagram, arg.get("COLOR", 0));
     let test = display(non_empty(arg.get("TEST", 0)));
     let stereogroup = stereogroup(arg);
     let colors = stereogroup.get_inner_colors()?;
@@ -579,14 +625,17 @@ pub(super) fn else_if3() -> Box<dyn Command<ActivityDiagram3>> {
                 ])),
             ])),
             RegexTree::leaf(r";?"),
+            RegexTree::spaces_zero_or_more(),
+            Stereogroup::optional_pattern(),
             RegexTree::end(),
         ]),
         |diagram, _, arg| {
-            let color = optional_color(arg, "COLOR")?;
+            warn_deprecated_color(diagram, arg.get("COLOR", 0));
+            let colors = stereogroup(arg).get_inner_colors()?;
             let test = display(non_empty(arg.get("TEST", 0)));
             let incoming = back_rendering(diagram, arg, "INCOMING")?;
             let when = back_rendering(diagram, arg, "WHEN")?;
-            diagram.else_if(incoming, test, when, color)
+            diagram.else_if(incoming, test, when, colors.get(ColorType::Back).cloned())
         },
     )
 }
@@ -631,6 +680,7 @@ fn execute_else_if2(
     _: &LineLocation,
     arg: &RegexResult,
 ) -> CommandResult {
+    warn_deprecated_color(diagram, arg.get("COLOR", 0));
     let colors = stereogroup(arg).get_inner_colors()?;
     let test = display(non_empty(arg.get("TEST", 0)));
     let incoming = back_rendering(diagram, arg, "INCOMING")?;
@@ -749,6 +799,7 @@ pub(super) fn switch() -> Box<dyn Command<ActivityDiagram3>> {
             RegexTree::end(),
         ]),
         |diagram, _, arg| {
+            warn_deprecated_color(diagram, arg.get("COLOR", 0));
             let colors = stereogroup(arg).get_inner_colors()?;
             diagram.start_switch(display(non_empty(arg.get("TEST", 0))), colors);
             Ok(())
@@ -1046,6 +1097,7 @@ pub(super) fn while3() -> Box<dyn Command<ActivityDiagram3>> {
             RegexTree::end(),
         ]),
         |diagram, _, arg| {
+            warn_deprecated_color(diagram, arg.get("COLOR", 0));
             let colors = stereogroup(arg).get_inner_colors()?;
             diagram.do_while(
                 Display::with_newlines(arg.get("TEST", 0).unwrap_or_default()),
@@ -1364,7 +1416,14 @@ pub(super) fn activity_long3() -> Box<dyn Command<ActivityDiagram3>> {
                 let lines = lines.without_empty_columns();
                 let first = matched_first_line(&first_line, &lines);
                 let last = matched_last_line(&last_line, &lines);
-                warn_deprecated_color(diagram, first.get("COLOR", 0));
+                if let Some(color) = first.get("COLOR", 0) {
+                    warn(
+                        diagram,
+                        format!(
+                            "This syntax is deprecated, you must add <<{color}>> at the end of the line, after the ';'"
+                        ),
+                    );
+                }
                 let stereogroup = stereogroup(&last);
                 let label = long_activity_text(&lines, first.get("DATA", 0), &last);
                 diagram.add_activity(label, stereogroup.get_box_style(), url(&last), &stereogroup)

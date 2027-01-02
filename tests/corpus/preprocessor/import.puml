@@ -1,0 +1,15 @@
+@startuml
+!import fragments/library.zip
+!include top.iuml
+!include last.iuml
+!includesub fragments/with-sub.iuml!PIECE
+@enduml
+
+@startuml
+!include last.iuml
+@enduml
+
+@startuml
+A -> B
+!import fragments/missing.zip
+@enduml

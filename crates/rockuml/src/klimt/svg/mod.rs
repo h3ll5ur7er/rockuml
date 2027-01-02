@@ -280,6 +280,7 @@ impl UGraphicBackend for UGraphicSvg {
     /// Clips as PlantUML's SVG drivers do: straight lines and rectangles are cut to the clip, other shapes
     /// are dropped unless inside.
     fn draw(&mut self, shape: &UShape, at: UTranslate, param: &UParam) {
+        self.svg().set_hidden(param.hidden);
         let clip = param.clip.as_ref();
         let inside = |x: f64, y: f64| clip.is_none_or(|clip| clip.is_inside(x, y));
         match shape {

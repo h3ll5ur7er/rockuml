@@ -317,9 +317,13 @@ fn check_error(files: &[PathBuf], settings: &Settings, status: &ExitStatus) -> b
         match SourceFileReader::new(file, settings) {
             Ok(reader) => {
                 status.goes_has_files();
+                if reader.has_blocks() {
+                    status.goes_has_blocks();
+                }
                 if reader.has_error() {
                     has_error.store(true, Ordering::SeqCst);
                     status.goes_has_errors();
+                    reader.report_error_line(console);
                 }
             }
             Err(error) => {

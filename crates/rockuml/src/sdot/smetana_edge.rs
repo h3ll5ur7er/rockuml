@@ -12,12 +12,13 @@ use crate::decoration::{LinkDecor, Rainbow};
 use crate::diagram::cuca::CucaDiagram;
 use crate::klimt::TextBlock;
 use crate::klimt::dot_path::DotPath;
-use crate::klimt::geom::{UTranslate, XCubicCurve2D, XPoint2D};
+use crate::klimt::geom::{RectangleArea, UTranslate, XCubicCurve2D, XPoint2D};
 use crate::klimt::group::{UGroup, UGroupType};
 use crate::klimt::ugraphic::UGraphic;
 use crate::stereo::Stereotype;
 use crate::style::Style;
-use crate::svek::{Bibliotekon, Cluster};
+use crate::svek::role_labels::RolePlacement;
+use crate::svek::{Bibliotekon, Cluster, SvekNode};
 
 pub(crate) struct SmetanaEdge {
     link: LinkId,
@@ -76,8 +77,9 @@ impl SmetanaEdge {
 
         // Labels are drawn in the line's colours once there is a line.
         let mut ug = ug.clone();
-        let dot_path = self.get_dot_path_internal().map(|dot_path| {
-            let dot_path = self.ymirror.get_mirrored_path(&dot_path);
+        let route = self.get_dot_path_internal();
+        if let Some(route) = &route {
+            let dot_path = self.ymirror.get_mirrored_path(route);
             let cluster_area = |entity: &crate::abel::Entity| {
                 entity.is_group().then(|| {
                     bibliotekon
@@ -108,8 +110,7 @@ impl SmetanaEdge {
                 dot_path.move_end_point(force);
             }
             ug = self.draw_line(&ug, &mut dot_path, diagram);
-            dot_path
-        });
+        }
 
         for (label, text) in [
             (self.edge.label.as_ref(), Some(&self.label)),
@@ -122,39 +123,58 @@ impl SmetanaEdge {
             }
         }
 
-        if let Some(dot_path) = dot_path {
-            // PlantUML mirrors the already mirrored path once more to place the roles.
-            let path_for_roles = self.ymirror.get_mirrored_path(&dot_path);
-            if let (Some(tail_role), Some(tail_label), Some(tail_tr)) = (
-                &self.tail_role,
-                &self.tail_label,
-                self.get_label_rectangle_translate(self.edge.tail_label.as_ref()),
-            ) {
-                draw_role_label(
-                    &ug,
-                    tail_role.as_ref(),
-                    tail_label.as_ref(),
-                    XPoint2D::new(tail_tr.dx, tail_tr.dy),
-                    path_for_roles.get_start_point(),
-                    path_for_roles.get_end_point(),
-                );
-            }
-            if let (Some(head_role), Some(head_label), Some(head_tr)) = (
-                &self.head_role,
-                &self.head_label,
-                self.get_label_rectangle_translate(self.edge.head_label.as_ref()),
-            ) {
-                draw_role_label(
-                    &ug,
-                    head_role.as_ref(),
-                    head_label.as_ref(),
-                    XPoint2D::new(head_tr.dx, head_tr.dy),
-                    path_for_roles.get_end_point(),
-                    path_for_roles.get_start_point(),
-                );
-            }
+        if let Some(route) = route {
+            let areas = [entity1, entity2]
+                .into_iter()
+                .filter_map(|entity| bibliotekon.get_node(entity.id()))
+                .map(SvekNode::get_rectangle_area)
+                .collect::<Vec<_>>();
+            self.draw_roles(&ug, &route, &areas);
         }
         ug.close_group();
+    }
+
+    /// The roles beside the quantifiers at the ends of `route`, clear of `node_areas`, the nodes it links.
+    fn draw_roles(&self, ug: &UGraphic, route: &DotPath, node_areas: &[RectangleArea]) {
+        // The decorations moved the ends of the path drawn; the roles are placed along the whole route.
+        let path_for_roles = self.ymirror.get_mirrored_path(route);
+        let samples = path_for_roles.sample();
+        if let (Some(tail_role), Some(tail_label), Some(tail_tr)) = (
+            &self.tail_role,
+            &self.tail_label,
+            self.get_label_rectangle_translate(self.edge.tail_label.as_ref()),
+        ) {
+            draw_role_label(
+                ug,
+                tail_role.as_ref(),
+                tail_label.as_ref(),
+                XPoint2D::new(tail_tr.dx, tail_tr.dy),
+                (
+                    path_for_roles.get_start_point(),
+                    path_for_roles.get_end_point(),
+                ),
+                &samples,
+                node_areas,
+            );
+        }
+        if let (Some(head_role), Some(head_label), Some(head_tr)) = (
+            &self.head_role,
+            &self.head_label,
+            self.get_label_rectangle_translate(self.edge.head_label.as_ref()),
+        ) {
+            draw_role_label(
+                ug,
+                head_role.as_ref(),
+                head_label.as_ref(),
+                XPoint2D::new(head_tr.dx, head_tr.dy),
+                (
+                    path_for_roles.get_end_point(),
+                    path_for_roles.get_start_point(),
+                ),
+                &samples,
+                node_areas,
+            );
+        }
     }
 
     /// The line and the decorations at its ends, which move its ends back by their length; the surface in the
@@ -287,44 +307,25 @@ fn print_extremity_at_end(
     extremity.draw_u(ug);
 }
 
-/// A role beside the quantifier at the same end, on the side of the line away from it.
+/// A role beside the quantifier at the same end, `(this_endpoint, other_endpoint)` being the ends of the line.
 fn draw_role_label(
     ug: &UGraphic,
     role: &dyn TextBlock,
     quantifier: &dyn TextBlock,
     quantifier_pos: XPoint2D,
-    this_endpoint: XPoint2D,
-    other_endpoint: XPoint2D,
+    (this_endpoint, other_endpoint): (XPoint2D, XPoint2D),
+    samples: &[XPoint2D],
+    node_areas: &[RectangleArea],
 ) {
     let string_bounder = ug.string_bounder();
-    let q_dim = quantifier.calculate_dimension(string_bounder);
-    let r_dim = role.calculate_dimension(string_bounder);
-    let dir_x = other_endpoint.x - this_endpoint.x;
-    let dir_y = other_endpoint.y - this_endpoint.y;
-    if dir_x.abs() + dir_y.abs() < 0.001 {
-        role.draw_u(&ug.translated(quantifier_pos.x, quantifier_pos.y + q_dim.height));
-        return;
-    }
-    let gap = 2.0;
-    let (role_x, role_y);
-    if dir_y.abs() >= dir_x.abs() {
-        let q_center_x = quantifier_pos.x + q_dim.width / 2.0;
-        let line_x = this_endpoint.x;
-        role_x = if q_center_x < line_x {
-            line_x + gap
-        } else {
-            line_x - r_dim.width - gap
-        };
-        role_y = quantifier_pos.y;
-    } else {
-        let q_center_y = quantifier_pos.y + q_dim.height / 2.0;
-        let line_y = this_endpoint.y;
-        role_y = if q_center_y < line_y {
-            line_y + gap
-        } else {
-            line_y - r_dim.height - gap
-        };
-        role_x = quantifier_pos.x;
-    }
-    role.draw_u(&ug.translated(role_x, role_y));
+    let placement = RolePlacement {
+        q_dim: quantifier.calculate_dimension(string_bounder),
+        r_dim: role.calculate_dimension(string_bounder),
+        quantifier_pos,
+        this_endpoint,
+        other_endpoint,
+        samples,
+    };
+    let pos = placement.get_position(node_areas);
+    role.draw_u(&ug.translated(pos.x, pos.y));
 }

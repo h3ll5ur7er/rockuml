@@ -13,45 +13,28 @@ impl StyleSignature {
             .expect("the default skin styles every element")
     }
 
-    /// The style of an element with a stereotype: the stereotype's rules for each of its labels, merged
-    /// (`withTOBECHANGED(stereotype).getMergedStyle(builder)`).
+    /// The style of an element with a stereotype (`withStereotype(stereotype)`).
     pub(crate) fn get_merged_style_with(
         &self,
         builder: &StyleBuilder,
         stereotype: Option<&Stereotype>,
     ) -> Style {
-        self.merged_for_labels(builder, stereotype, None)
+        self.with_stereotype_labels(stereotype)
+            .get_merged_style(builder)
     }
 
-    /// The style of the stereotype's own text (`forStereotypeItself(stereotype).getMergedStyle(builder)`).
+    /// The style of the stereotype's own text (`forStereotypeItself(stereotype)`).
     pub(crate) fn get_merged_style_for_stereotype_itself(
         &self,
         builder: &StyleBuilder,
         stereotype: Option<&Stereotype>,
     ) -> Style {
-        self.merged_for_labels(builder, stereotype, Some(SName::Stereotype))
-    }
-
-    fn merged_for_labels(
-        &self,
-        builder: &StyleBuilder,
-        stereotype: Option<&Stereotype>,
-        extra: Option<SName>,
-    ) -> Style {
-        let labels = stereotype.map(Stereotype::style_names).unwrap_or_default();
-        if labels.is_empty() {
+        let labelled = self.with_stereotype_labels(stereotype);
+        if labelled == *self {
             return self.get_merged_style(builder);
         }
-        labels
-            .iter()
-            .map(|label| {
-                let mut labelled = self.with_stereotype(label);
-                if let Some(extra) = extra {
-                    labelled = labelled.with_name(extra);
-                }
-                labelled.get_merged_style(builder)
-            })
-            .reduce(|result, style| result.merge_keeping_stereotype_values(&style))
-            .expect("at least one label")
+        labelled
+            .with_name(SName::Stereotype)
+            .get_merged_style(builder)
     }
 }

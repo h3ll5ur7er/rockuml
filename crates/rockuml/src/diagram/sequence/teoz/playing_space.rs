@@ -111,6 +111,8 @@ impl<'a> PlayingSpace<'a> {
         match self.arguments.diagram.event(tile.event()) {
             Event::Message(message) => return Some(message.participant1),
             Event::MessageExo(exo) => return Some(exo.participant),
+            Event::Note(note) => return note.participant,
+            Event::Notes(notes) => return notes.first()?.participant,
             _ => {}
         }
         tile.as_grouping()?

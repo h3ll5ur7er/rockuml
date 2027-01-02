@@ -92,20 +92,15 @@ impl StyleSignature {
         stereotype: Option<&crate::stereo::Stereotype>,
     ) -> Self {
         stereotype
-            .map(crate::stereo::Stereotype::labels_without_guillemets)
-            .unwrap_or_default()
+            .map_or_default(crate::stereo::Stereotype::labels_without_guillemets)
             .iter()
             .fold(self.clone(), |signature, label| {
                 signature.with_stereotype(label)
             })
     }
 
-    pub(crate) fn has_stereotypes(&self) -> bool {
-        !self.stereotypes.is_empty()
-    }
-
-    pub(crate) fn is_empty(&self) -> bool {
-        self.names.is_empty() && self.stereotypes.is_empty()
+    pub(super) fn stereotype_count(&self) -> usize {
+        self.stereotypes.len()
     }
 
     /// The signature of `self` and `other` merged into one rule.

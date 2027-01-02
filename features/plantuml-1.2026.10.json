@@ -1,0 +1,6087 @@
+{
+ "plantuml": "1.2026.10",
+ "diagrams": [
+  {
+   "factory": "PSystemWelcomeFactory",
+   "file": "eggs/PSystemWelcomeFactory.java",
+   "hash": "b6083120ee51d861",
+   "commands": []
+  },
+  {
+   "factory": "PSystemColorsFactory",
+   "file": "eggs/PSystemColorsFactory.java",
+   "hash": "13afcfa18d1573a5",
+   "commands": []
+  },
+  {
+   "factory": "SequenceDiagramFactory",
+   "file": "sequencediagram/SequenceDiagramFactory.java",
+   "hash": "1badb0d682be66d0",
+   "commands": [
+    {
+     "id": "CommandTitle",
+     "hash": "293d9ac287b95a14"
+    },
+    {
+     "id": "CommandMainframe",
+     "hash": "7d1ee3127a1fc60a"
+    },
+    {
+     "id": "CommandCaption",
+     "hash": "f75065d60d43263a"
+    },
+    {
+     "id": "CommandMultilinesCaption",
+     "hash": "949e8dd500846445"
+    },
+    {
+     "id": "CommandMultilinesTitle",
+     "hash": "2e6680ccd48b805e"
+    },
+    {
+     "id": "CommandMultilinesLegend",
+     "hash": "49f65aee855878ac"
+    },
+    {
+     "id": "CommandLegend",
+     "hash": "f63e96dda81d9b6a"
+    },
+    {
+     "id": "CommandFooter",
+     "hash": "91ab6e4e31284c30"
+    },
+    {
+     "id": "CommandMultilinesFooter",
+     "hash": "017d1defd4dfdf27"
+    },
+    {
+     "id": "CommandHeader",
+     "hash": "46937d3f2c63a189"
+    },
+    {
+     "id": "CommandMultilinesHeader",
+     "hash": "a451b5874ed1eed9"
+    },
+    {
+     "id": "CommandNamespaceSeparator",
+     "hash": "bdca03501763746f"
+    },
+    {
+     "id": "CommandNope",
+     "hash": "fb6de99880115675"
+    },
+    {
+     "id": "CommandPragma",
+     "hash": "a8358b5a56a9341f"
+    },
+    {
+     "id": "CommandAssumeTransparent",
+     "hash": "5c98730476a8eaae"
+    },
+    {
+     "id": "CommandSkinParam",
+     "hash": "d93b81911c1aec6d"
+    },
+    {
+     "id": "CommandSkinParamJaws",
+     "hash": "5785ed5967479031"
+    },
+    {
+     "id": "CommandSkinParamMultilines",
+     "hash": "78dbfebb46515405"
+    },
+    {
+     "id": "CommandSkin",
+     "hash": "22bcc81e46e1c71b"
+    },
+    {
+     "id": "CommandMinwidth",
+     "hash": "1c59edd5c4463bec"
+    },
+    {
+     "id": "CommandPage",
+     "hash": "b5b51f2ec50aecc4"
+    },
+    {
+     "id": "CommandRotate",
+     "hash": "c342cd2b924471a8"
+    },
+    {
+     "id": "CommandFactorySprite.createMultiLine",
+     "hash": "2aab910415bc16ce"
+    },
+    {
+     "id": "CommandFactorySprite.createSingleLine",
+     "hash": "2aab910415bc16ce"
+    },
+    {
+     "id": "CommandSpriteBase64",
+     "hash": "dc527171bb06f4ff"
+    },
+    {
+     "id": "CommandSpriteMd5",
+     "hash": "62bfd33530828907"
+    },
+    {
+     "id": "CommandSpriteSvg",
+     "hash": "6b49f8d6f884e8fe"
+    },
+    {
+     "id": "CommandSpriteStdlib",
+     "hash": "9d5850930a199592"
+    },
+    {
+     "id": "CommandSpriteStdlibSvg",
+     "hash": "901b7b9f21790933"
+    },
+    {
+     "id": "CommandSpriteSvgMultiline",
+     "hash": "825ec8d0b205a386"
+    },
+    {
+     "id": "CommandSpriteFile",
+     "hash": "e743034807ab227d"
+    },
+    {
+     "id": "CommandStyleSingleLineCSS",
+     "hash": "683178f825313f35"
+    },
+    {
+     "id": "CommandStyleMultilinesCSS",
+     "hash": "e0d3e15b51d2d7e4"
+    },
+    {
+     "id": "CommandStyleImport",
+     "hash": "bf928b89ce16b4a5"
+    },
+    {
+     "id": "CommandScale",
+     "hash": "d37cc9ebb2077953"
+    },
+    {
+     "id": "CommandScaleWidthAndHeight",
+     "hash": "25cdb0d8666efd8a"
+    },
+    {
+     "id": "CommandScaleWidthOrHeight",
+     "hash": "f7f399b4141334b3"
+    },
+    {
+     "id": "CommandScaleMaxWidth",
+     "hash": "cdac560d860e0a32"
+    },
+    {
+     "id": "CommandScaleMaxHeight",
+     "hash": "2d7ffcbbeae0cf48"
+    },
+    {
+     "id": "CommandScaleMaxWidthAndHeight",
+     "hash": "3b3674c8c3a12033"
+    },
+    {
+     "id": "CommandHideEmptyDescription",
+     "hash": "9aad0ff4f5e917d5"
+    },
+    {
+     "id": "CommandHideShowByVisibility",
+     "hash": "c8a37b1fb371ab1b"
+    },
+    {
+     "id": "CommandHideShowByGender",
+     "hash": "2882da268bbf7baf"
+    },
+    {
+     "id": "CommandHideUnlinked",
+     "hash": "26c7fe7e37fc1831"
+    },
+    {
+     "id": "CommandActivate",
+     "hash": "a35c4b0fa2b1e804"
+    },
+    {
+     "id": "CommandDeactivateShort",
+     "hash": "e7d1201fd532ebc8"
+    },
+    {
+     "id": "CommandParticipantA",
+     "hash": "c91c8b9dcdf5a332"
+    },
+    {
+     "id": "CommandParticipantA2",
+     "hash": "b8d3f36643499dcc"
+    },
+    {
+     "id": "CommandParticipantA3",
+     "hash": "85be7bc6e1e6af57"
+    },
+    {
+     "id": "CommandParticipantA4",
+     "hash": "33d1091516666b4a"
+    },
+    {
+     "id": "CommandParticipantMultilines",
+     "hash": "49deeea4b3d12146"
+    },
+    {
+     "id": "CommandArrow",
+     "hash": "298271ca5a0e0c1b"
+    },
+    {
+     "id": "CommandExoArrowLeft",
+     "hash": "48d2dc3c5a617ea9"
+    },
+    {
+     "id": "CommandExoArrowRight",
+     "hash": "8dd93cadeca279b2"
+    },
+    {
+     "id": "FactorySequenceNoteCommand.createSingleLine",
+     "hash": "ee15fd040c122347"
+    },
+    {
+     "id": "FactorySequenceNoteOverSeveralCommand.createSingleLine",
+     "hash": "64df9e86c5292941"
+    },
+    {
+     "id": "FactorySequenceNoteAcrossCommand.createSingleLine",
+     "hash": "200f15c2c8cf88d2"
+    },
+    {
+     "id": "CommandBoxStart",
+     "hash": "1e7838991b7d6df7"
+    },
+    {
+     "id": "CommandBoxEnd",
+     "hash": "7b74553dd2360833"
+    },
+    {
+     "id": "CommandGrouping",
+     "hash": "bc5258ddbcaa48c2"
+    },
+    {
+     "id": "CommandActivate2",
+     "hash": "7475c817190f699a"
+    },
+    {
+     "id": "CommandReturn",
+     "hash": "2f4ea7f50f75cfc2"
+    },
+    {
+     "id": "FactorySequenceNoteOnArrowCommand.createSingleLine",
+     "hash": "9b6d98a65074a5a2"
+    },
+    {
+     "id": "FactorySequenceNoteCommand.createMultiLine",
+     "hash": "ee15fd040c122347"
+    },
+    {
+     "id": "FactorySequenceNoteOverSeveralCommand.createMultiLine",
+     "hash": "64df9e86c5292941"
+    },
+    {
+     "id": "FactorySequenceNoteOnArrowCommand.createMultiLine",
+     "hash": "9b6d98a65074a5a2"
+    },
+    {
+     "id": "FactorySequenceNoteAcrossCommand.createMultiLine",
+     "hash": "200f15c2c8cf88d2"
+    },
+    {
+     "id": "CommandNewpage",
+     "hash": "77155c8ef9a2ebec"
+    },
+    {
+     "id": "CommandIgnoreNewpage",
+     "hash": "9c64c2f22acaae76"
+    },
+    {
+     "id": "CommandAutoNewpage",
+     "hash": "e71fcbb708601b0c"
+    },
+    {
+     "id": "CommandDivider",
+     "hash": "8f1a5a1dde7068bf"
+    },
+    {
+     "id": "CommandHSpace",
+     "hash": "a15b44a6c5f8c733"
+    },
+    {
+     "id": "CommandReferenceOverSeveral",
+     "hash": "3547a4b70620caf3"
+    },
+    {
+     "id": "CommandReferenceMultilinesOverSeveral",
+     "hash": "9c01c81591d3ee68"
+    },
+    {
+     "id": "CommandAutonumber",
+     "hash": "275c793358039404"
+    },
+    {
+     "id": "CommandAutonumberStop",
+     "hash": "c60b99b45f05ed4f"
+    },
+    {
+     "id": "CommandAutonumberResume",
+     "hash": "66bd608710de6c90"
+    },
+    {
+     "id": "CommandAutonumberIncrement",
+     "hash": "3fc4549160f94caf"
+    },
+    {
+     "id": "CommandAutoactivate",
+     "hash": "b1ad6ff2a320d6c0"
+    },
+    {
+     "id": "CommandFootbox",
+     "hash": "7cfe72acc006bb76"
+    },
+    {
+     "id": "CommandDelay",
+     "hash": "b5c1244dd36b72cc"
+    },
+    {
+     "id": "CommandFootboxOld",
+     "hash": "39db8d9b6937ce20"
+    },
+    {
+     "id": "CommandUrl",
+     "hash": "aa2c5cd4cb49cd95"
+    },
+    {
+     "id": "CommandLinkAnchor",
+     "hash": "029d1bf70a92f6f7"
+    }
+   ]
+  },
+  {
+   "factory": "ClassDiagramFactory",
+   "file": "classdiagram/ClassDiagramFactory.java",
+   "hash": "1e1f49019a2f4f2c",
+   "commands": [
+    {
+     "id": "CommandFootboxIgnored",
+     "hash": "239aec35d06e8bc5"
+    },
+    {
+     "id": "CommandRankDir",
+     "hash": "f83b11a182818fc4"
+    },
+    {
+     "id": "CommandNewpage",
+     "hash": "77155c8ef9a2ebec"
+    },
+    {
+     "id": "CommandScale",
+     "hash": "d37cc9ebb2077953"
+    },
+    {
+     "id": "CommandScaleWidthAndHeight",
+     "hash": "25cdb0d8666efd8a"
+    },
+    {
+     "id": "CommandScaleWidthOrHeight",
+     "hash": "f7f399b4141334b3"
+    },
+    {
+     "id": "CommandScaleMaxWidth",
+     "hash": "cdac560d860e0a32"
+    },
+    {
+     "id": "CommandScaleMaxHeight",
+     "hash": "2d7ffcbbeae0cf48"
+    },
+    {
+     "id": "CommandScaleMaxWidthAndHeight",
+     "hash": "3b3674c8c3a12033"
+    },
+    {
+     "id": "CommandAddMethod",
+     "hash": "d208caf6f07bb720"
+    },
+    {
+     "id": "CommandHideEmptyDescription",
+     "hash": "9aad0ff4f5e917d5"
+    },
+    {
+     "id": "CommandHideShowByVisibility",
+     "hash": "c8a37b1fb371ab1b"
+    },
+    {
+     "id": "CommandHideShowByGender",
+     "hash": "2882da268bbf7baf"
+    },
+    {
+     "id": "CommandHideShow2",
+     "hash": "f705115e5183b20f"
+    },
+    {
+     "id": "CommandRemoveRestore",
+     "hash": "750544b47de38e88"
+    },
+    {
+     "id": "CommandCreateClassMultilines",
+     "hash": "973ba7f2201c70b0"
+    },
+    {
+     "id": "CommandCreateEntityObjectMultilines",
+     "hash": "3dc694e477072043"
+    },
+    {
+     "id": "CommandCreateMap",
+     "hash": "1a8b60f1caefdc0a"
+    },
+    {
+     "id": "CommandCreateJson",
+     "hash": "3e74c6d8e445cfd4"
+    },
+    {
+     "id": "CommandCreateJsonSingleLine",
+     "hash": "684c994ff8a9582c"
+    },
+    {
+     "id": "CommandCreateClass",
+     "hash": "93628a510b7c3703"
+    },
+    {
+     "id": "CommandCreateEntityObject",
+     "hash": "65a7ea9ef5907c03"
+    },
+    {
+     "id": "CommandAllowMixing",
+     "hash": "c93409b8cde054e3"
+    },
+    {
+     "id": "CommandCreateElementParenthesis",
+     "hash": "6b4287ea38a0ada1"
+    },
+    {
+     "id": "CommandLayoutNewLine",
+     "hash": "999ffd95a34bd78f"
+    },
+    {
+     "id": "CommandPackage",
+     "hash": "7ee0e6a321977d4c"
+    },
+    {
+     "id": "CommandEndPackage",
+     "hash": "a28b77bbf25398a8"
+    },
+    {
+     "id": "CommandPackageEmpty",
+     "hash": "5771feac3a30e51e"
+    },
+    {
+     "id": "CommandPackageWithUSymbol",
+     "hash": "126c1d010d62d48f"
+    },
+    {
+     "id": "CommandTogether",
+     "hash": "855cea570a7fff7c"
+    },
+    {
+     "id": "CommandCreateElementFull2",
+     "hash": "a7ebf0e8578a1cfa"
+    },
+    {
+     "id": "CommandFactoryNote.createSingleLine",
+     "hash": "28931dcdecbef1a6"
+    },
+    {
+     "id": "CommandNamespace",
+     "hash": "517310127db08d18"
+    },
+    {
+     "id": "CommandNamespace2",
+     "hash": "fa4e22c9d152471e"
+    },
+    {
+     "id": "CommandNamespaceEmpty",
+     "hash": "ceab31a8f9ffae40"
+    },
+    {
+     "id": "CommandStereotype",
+     "hash": "ca765ba081c0b74c"
+    },
+    {
+     "id": "CommandLinkClass",
+     "hash": "fe93ea9fcee5172f"
+    },
+    {
+     "id": "CommandLinkLollipop",
+     "hash": "154c7b92f806b166"
+    },
+    {
+     "id": "CommandFactoryTipOnEntity.createMultiLine",
+     "hash": "64e6826b4aa6d370"
+    },
+    {
+     "id": "CommandFactoryNoteOnEntity.createSingleLine",
+     "hash": "bde5d88345ddcbc8"
+    },
+    {
+     "id": "CommandUrl",
+     "hash": "aa2c5cd4cb49cd95"
+    },
+    {
+     "id": "CommandFactoryNoteOnEntity.createMultiLine",
+     "hash": "bde5d88345ddcbc8"
+    },
+    {
+     "id": "CommandFactoryNote.createMultiLine",
+     "hash": "28931dcdecbef1a6"
+    },
+    {
+     "id": "CommandFactoryNoteOnLink.createSingleLine",
+     "hash": "2d1c5eef0b9962e2"
+    },
+    {
+     "id": "CommandFactoryNoteOnLink.createMultiLine",
+     "hash": "2d1c5eef0b9962e2"
+    },
+    {
+     "id": "CommandConstraintOnLinks",
+     "hash": "b9b1754d021d9046"
+    },
+    {
+     "id": "CommandDiamondAssociation",
+     "hash": "1716fdeff9c76a26"
+    },
+    {
+     "id": "CommandCreateElementMultilines",
+     "hash": "a8d0f792c846d51b"
+    },
+    {
+     "id": "CommandTitle",
+     "hash": "293d9ac287b95a14"
+    },
+    {
+     "id": "CommandMainframe",
+     "hash": "7d1ee3127a1fc60a"
+    },
+    {
+     "id": "CommandCaption",
+     "hash": "f75065d60d43263a"
+    },
+    {
+     "id": "CommandMultilinesCaption",
+     "hash": "949e8dd500846445"
+    },
+    {
+     "id": "CommandMultilinesTitle",
+     "hash": "2e6680ccd48b805e"
+    },
+    {
+     "id": "CommandMultilinesLegend",
+     "hash": "49f65aee855878ac"
+    },
+    {
+     "id": "CommandLegend",
+     "hash": "f63e96dda81d9b6a"
+    },
+    {
+     "id": "CommandFooter",
+     "hash": "91ab6e4e31284c30"
+    },
+    {
+     "id": "CommandMultilinesFooter",
+     "hash": "017d1defd4dfdf27"
+    },
+    {
+     "id": "CommandHeader",
+     "hash": "46937d3f2c63a189"
+    },
+    {
+     "id": "CommandMultilinesHeader",
+     "hash": "a451b5874ed1eed9"
+    },
+    {
+     "id": "CommandNamespaceSeparator",
+     "hash": "bdca03501763746f"
+    },
+    {
+     "id": "CommandNope",
+     "hash": "fb6de99880115675"
+    },
+    {
+     "id": "CommandPragma",
+     "hash": "a8358b5a56a9341f"
+    },
+    {
+     "id": "CommandAssumeTransparent",
+     "hash": "5c98730476a8eaae"
+    },
+    {
+     "id": "CommandSkinParam",
+     "hash": "d93b81911c1aec6d"
+    },
+    {
+     "id": "CommandSkinParamJaws",
+     "hash": "5785ed5967479031"
+    },
+    {
+     "id": "CommandSkinParamMultilines",
+     "hash": "78dbfebb46515405"
+    },
+    {
+     "id": "CommandSkin",
+     "hash": "22bcc81e46e1c71b"
+    },
+    {
+     "id": "CommandMinwidth",
+     "hash": "1c59edd5c4463bec"
+    },
+    {
+     "id": "CommandPage",
+     "hash": "b5b51f2ec50aecc4"
+    },
+    {
+     "id": "CommandRotate",
+     "hash": "c342cd2b924471a8"
+    },
+    {
+     "id": "CommandFactorySprite.createMultiLine",
+     "hash": "2aab910415bc16ce"
+    },
+    {
+     "id": "CommandFactorySprite.createSingleLine",
+     "hash": "2aab910415bc16ce"
+    },
+    {
+     "id": "CommandSpriteBase64",
+     "hash": "dc527171bb06f4ff"
+    },
+    {
+     "id": "CommandSpriteMd5",
+     "hash": "62bfd33530828907"
+    },
+    {
+     "id": "CommandSpriteSvg",
+     "hash": "6b49f8d6f884e8fe"
+    },
+    {
+     "id": "CommandSpriteStdlib",
+     "hash": "9d5850930a199592"
+    },
+    {
+     "id": "CommandSpriteStdlibSvg",
+     "hash": "901b7b9f21790933"
+    },
+    {
+     "id": "CommandSpriteSvgMultiline",
+     "hash": "825ec8d0b205a386"
+    },
+    {
+     "id": "CommandSpriteFile",
+     "hash": "e743034807ab227d"
+    },
+    {
+     "id": "CommandStyleSingleLineCSS",
+     "hash": "683178f825313f35"
+    },
+    {
+     "id": "CommandStyleMultilinesCSS",
+     "hash": "e0d3e15b51d2d7e4"
+    },
+    {
+     "id": "CommandStyleImport",
+     "hash": "bf928b89ce16b4a5"
+    }
+   ]
+  },
+  {
+   "factory": "ActivityDiagramFactory",
+   "file": "activitydiagram/ActivityDiagramFactory.java",
+   "hash": "c670382a1463de0f",
+   "commands": [
+    {
+     "id": "UBrexCommandFootboxIgnored",
+     "hash": "217b54891bd01e84"
+    },
+    {
+     "id": "CommandTitle",
+     "hash": "293d9ac287b95a14"
+    },
+    {
+     "id": "CommandMainframe",
+     "hash": "7d1ee3127a1fc60a"
+    },
+    {
+     "id": "CommandCaption",
+     "hash": "f75065d60d43263a"
+    },
+    {
+     "id": "CommandMultilinesCaption",
+     "hash": "949e8dd500846445"
+    },
+    {
+     "id": "CommandMultilinesTitle",
+     "hash": "2e6680ccd48b805e"
+    },
+    {
+     "id": "CommandMultilinesLegend",
+     "hash": "49f65aee855878ac"
+    },
+    {
+     "id": "CommandLegend",
+     "hash": "f63e96dda81d9b6a"
+    },
+    {
+     "id": "CommandFooter",
+     "hash": "91ab6e4e31284c30"
+    },
+    {
+     "id": "CommandMultilinesFooter",
+     "hash": "017d1defd4dfdf27"
+    },
+    {
+     "id": "CommandHeader",
+     "hash": "46937d3f2c63a189"
+    },
+    {
+     "id": "CommandMultilinesHeader",
+     "hash": "a451b5874ed1eed9"
+    },
+    {
+     "id": "CommandNamespaceSeparator",
+     "hash": "bdca03501763746f"
+    },
+    {
+     "id": "CommandNope",
+     "hash": "fb6de99880115675"
+    },
+    {
+     "id": "CommandPragma",
+     "hash": "a8358b5a56a9341f"
+    },
+    {
+     "id": "CommandAssumeTransparent",
+     "hash": "5c98730476a8eaae"
+    },
+    {
+     "id": "CommandSkinParam",
+     "hash": "d93b81911c1aec6d"
+    },
+    {
+     "id": "CommandSkinParamJaws",
+     "hash": "5785ed5967479031"
+    },
+    {
+     "id": "CommandSkinParamMultilines",
+     "hash": "78dbfebb46515405"
+    },
+    {
+     "id": "CommandSkin",
+     "hash": "22bcc81e46e1c71b"
+    },
+    {
+     "id": "CommandMinwidth",
+     "hash": "1c59edd5c4463bec"
+    },
+    {
+     "id": "CommandPage",
+     "hash": "b5b51f2ec50aecc4"
+    },
+    {
+     "id": "CommandRotate",
+     "hash": "c342cd2b924471a8"
+    },
+    {
+     "id": "CommandFactorySprite.createMultiLine",
+     "hash": "2aab910415bc16ce"
+    },
+    {
+     "id": "CommandFactorySprite.createSingleLine",
+     "hash": "2aab910415bc16ce"
+    },
+    {
+     "id": "CommandSpriteBase64",
+     "hash": "dc527171bb06f4ff"
+    },
+    {
+     "id": "CommandSpriteMd5",
+     "hash": "62bfd33530828907"
+    },
+    {
+     "id": "CommandSpriteSvg",
+     "hash": "6b49f8d6f884e8fe"
+    },
+    {
+     "id": "CommandSpriteStdlib",
+     "hash": "9d5850930a199592"
+    },
+    {
+     "id": "CommandSpriteStdlibSvg",
+     "hash": "901b7b9f21790933"
+    },
+    {
+     "id": "CommandSpriteSvgMultiline",
+     "hash": "825ec8d0b205a386"
+    },
+    {
+     "id": "CommandSpriteFile",
+     "hash": "e743034807ab227d"
+    },
+    {
+     "id": "CommandStyleSingleLineCSS",
+     "hash": "683178f825313f35"
+    },
+    {
+     "id": "CommandStyleMultilinesCSS",
+     "hash": "e0d3e15b51d2d7e4"
+    },
+    {
+     "id": "CommandStyleImport",
+     "hash": "bf928b89ce16b4a5"
+    },
+    {
+     "id": "CommandScale",
+     "hash": "d37cc9ebb2077953"
+    },
+    {
+     "id": "CommandScaleWidthAndHeight",
+     "hash": "25cdb0d8666efd8a"
+    },
+    {
+     "id": "CommandScaleWidthOrHeight",
+     "hash": "f7f399b4141334b3"
+    },
+    {
+     "id": "CommandScaleMaxWidth",
+     "hash": "cdac560d860e0a32"
+    },
+    {
+     "id": "CommandScaleMaxHeight",
+     "hash": "2d7ffcbbeae0cf48"
+    },
+    {
+     "id": "CommandScaleMaxWidthAndHeight",
+     "hash": "3b3674c8c3a12033"
+    },
+    {
+     "id": "CommandHideEmptyDescription",
+     "hash": "9aad0ff4f5e917d5"
+    },
+    {
+     "id": "CommandHideShowByVisibility",
+     "hash": "c8a37b1fb371ab1b"
+    },
+    {
+     "id": "CommandHideShowByGender",
+     "hash": "2882da268bbf7baf"
+    },
+    {
+     "id": "UBrexCommandRankDir",
+     "hash": "995d31248fbc162a"
+    },
+    {
+     "id": "UBrexCommandPartition",
+     "hash": "831e72d20048d8c1"
+    },
+    {
+     "id": "UBrexCommandEndPartition",
+     "hash": "17c33cc799078009"
+    },
+    {
+     "id": "CommandLinkLongActivity",
+     "hash": "8d720ad1258ed1aa"
+    },
+    {
+     "id": "CommandFactoryNoteActivity.createSingleLine",
+     "hash": "e9d827e000206c4a"
+    },
+    {
+     "id": "CommandFactoryNoteActivity.createMultiLine",
+     "hash": "e9d827e000206c4a"
+    },
+    {
+     "id": "CommandFactoryNoteOnLink.createSingleLine",
+     "hash": "2d1c5eef0b9962e2"
+    },
+    {
+     "id": "CommandFactoryNoteOnLink.createMultiLine",
+     "hash": "2d1c5eef0b9962e2"
+    },
+    {
+     "id": "UBrexCommandIf",
+     "hash": "72e49872c7df0f42"
+    },
+    {
+     "id": "UBrexCommandElse",
+     "hash": "20c03e69dff06e4c"
+    },
+    {
+     "id": "UBrexCommandEndif",
+     "hash": "68fb2f04f6c4d5cd"
+    },
+    {
+     "id": "CommandLinkActivity",
+     "hash": "9a9084a9d84240a7"
+    },
+    {
+     "id": "UBrexCommandHideShow2",
+     "hash": "00bf4774846fb7b8"
+    }
+   ]
+  },
+  {
+   "factory": "DescriptionDiagramFactory",
+   "file": "descdiagram/DescriptionDiagramFactory.java",
+   "hash": "125590b03ff689c8",
+   "commands": [
+    {
+     "id": "CommandFootboxIgnored",
+     "hash": "239aec35d06e8bc5"
+    },
+    {
+     "id": "CommandRankDir",
+     "hash": "f83b11a182818fc4"
+    },
+    {
+     "id": "CommandNewpage",
+     "hash": "77155c8ef9a2ebec"
+    },
+    {
+     "id": "CommandTitle",
+     "hash": "293d9ac287b95a14"
+    },
+    {
+     "id": "CommandMainframe",
+     "hash": "7d1ee3127a1fc60a"
+    },
+    {
+     "id": "CommandCaption",
+     "hash": "f75065d60d43263a"
+    },
+    {
+     "id": "CommandMultilinesCaption",
+     "hash": "949e8dd500846445"
+    },
+    {
+     "id": "CommandMultilinesTitle",
+     "hash": "2e6680ccd48b805e"
+    },
+    {
+     "id": "CommandMultilinesLegend",
+     "hash": "49f65aee855878ac"
+    },
+    {
+     "id": "CommandLegend",
+     "hash": "f63e96dda81d9b6a"
+    },
+    {
+     "id": "CommandFooter",
+     "hash": "91ab6e4e31284c30"
+    },
+    {
+     "id": "CommandMultilinesFooter",
+     "hash": "017d1defd4dfdf27"
+    },
+    {
+     "id": "CommandHeader",
+     "hash": "46937d3f2c63a189"
+    },
+    {
+     "id": "CommandMultilinesHeader",
+     "hash": "a451b5874ed1eed9"
+    },
+    {
+     "id": "CommandNamespaceSeparator",
+     "hash": "bdca03501763746f"
+    },
+    {
+     "id": "CommandNope",
+     "hash": "fb6de99880115675"
+    },
+    {
+     "id": "CommandPragma",
+     "hash": "a8358b5a56a9341f"
+    },
+    {
+     "id": "CommandAssumeTransparent",
+     "hash": "5c98730476a8eaae"
+    },
+    {
+     "id": "CommandSkinParam",
+     "hash": "d93b81911c1aec6d"
+    },
+    {
+     "id": "CommandSkinParamJaws",
+     "hash": "5785ed5967479031"
+    },
+    {
+     "id": "CommandSkinParamMultilines",
+     "hash": "78dbfebb46515405"
+    },
+    {
+     "id": "CommandSkin",
+     "hash": "22bcc81e46e1c71b"
+    },
+    {
+     "id": "CommandMinwidth",
+     "hash": "1c59edd5c4463bec"
+    },
+    {
+     "id": "CommandPage",
+     "hash": "b5b51f2ec50aecc4"
+    },
+    {
+     "id": "CommandRotate",
+     "hash": "c342cd2b924471a8"
+    },
+    {
+     "id": "CommandFactorySprite.createMultiLine",
+     "hash": "2aab910415bc16ce"
+    },
+    {
+     "id": "CommandFactorySprite.createSingleLine",
+     "hash": "2aab910415bc16ce"
+    },
+    {
+     "id": "CommandSpriteBase64",
+     "hash": "dc527171bb06f4ff"
+    },
+    {
+     "id": "CommandSpriteMd5",
+     "hash": "62bfd33530828907"
+    },
+    {
+     "id": "CommandSpriteSvg",
+     "hash": "6b49f8d6f884e8fe"
+    },
+    {
+     "id": "CommandSpriteStdlib",
+     "hash": "9d5850930a199592"
+    },
+    {
+     "id": "CommandSpriteStdlibSvg",
+     "hash": "901b7b9f21790933"
+    },
+    {
+     "id": "CommandSpriteSvgMultiline",
+     "hash": "825ec8d0b205a386"
+    },
+    {
+     "id": "CommandSpriteFile",
+     "hash": "e743034807ab227d"
+    },
+    {
+     "id": "CommandStyleSingleLineCSS",
+     "hash": "683178f825313f35"
+    },
+    {
+     "id": "CommandStyleMultilinesCSS",
+     "hash": "e0d3e15b51d2d7e4"
+    },
+    {
+     "id": "CommandStyleImport",
+     "hash": "bf928b89ce16b4a5"
+    },
+    {
+     "id": "CommandScale",
+     "hash": "d37cc9ebb2077953"
+    },
+    {
+     "id": "CommandScaleWidthAndHeight",
+     "hash": "25cdb0d8666efd8a"
+    },
+    {
+     "id": "CommandScaleWidthOrHeight",
+     "hash": "f7f399b4141334b3"
+    },
+    {
+     "id": "CommandScaleMaxWidth",
+     "hash": "cdac560d860e0a32"
+    },
+    {
+     "id": "CommandScaleMaxHeight",
+     "hash": "2d7ffcbbeae0cf48"
+    },
+    {
+     "id": "CommandScaleMaxWidthAndHeight",
+     "hash": "3b3674c8c3a12033"
+    },
+    {
+     "id": "CommandHideEmptyDescription",
+     "hash": "9aad0ff4f5e917d5"
+    },
+    {
+     "id": "CommandHideShowByVisibility",
+     "hash": "c8a37b1fb371ab1b"
+    },
+    {
+     "id": "CommandHideShowByGender",
+     "hash": "2882da268bbf7baf"
+    },
+    {
+     "id": "CommandLinkElement",
+     "hash": "6bc679bbd0dcf847"
+    },
+    {
+     "id": "CommandHideShow2",
+     "hash": "f705115e5183b20f"
+    },
+    {
+     "id": "CommandRemoveRestore",
+     "hash": "750544b47de38e88"
+    },
+    {
+     "id": "CommandPackageWithUSymbol",
+     "hash": "126c1d010d62d48f"
+    },
+    {
+     "id": "CommandTogether",
+     "hash": "855cea570a7fff7c"
+    },
+    {
+     "id": "CommandEndPackage",
+     "hash": "a28b77bbf25398a8"
+    },
+    {
+     "id": "CommandFactoryNote.createMultiLine",
+     "hash": "28931dcdecbef1a6"
+    },
+    {
+     "id": "CommandFactoryNoteOnLink.createSingleLine",
+     "hash": "2d1c5eef0b9962e2"
+    },
+    {
+     "id": "CommandFactoryNoteOnLink.createMultiLine",
+     "hash": "2d1c5eef0b9962e2"
+    },
+    {
+     "id": "CommandFactoryNoteOnEntity.createSingleLine",
+     "hash": "bde5d88345ddcbc8"
+    },
+    {
+     "id": "CommandFactoryNote.createSingleLine",
+     "hash": "28931dcdecbef1a6"
+    },
+    {
+     "id": "CommandUrl",
+     "hash": "aa2c5cd4cb49cd95"
+    },
+    {
+     "id": "CommandCreateElementFull",
+     "hash": "7f9f838d6b0a6a0c"
+    },
+    {
+     "id": "CommandCreateElementMultilines",
+     "hash": "a8d0f792c846d51b"
+    },
+    {
+     "id": "CommandFactoryNoteOnEntity.createMultiLine",
+     "hash": "bde5d88345ddcbc8"
+    },
+    {
+     "id": "CommandCreateMap",
+     "hash": "1a8b60f1caefdc0a"
+    },
+    {
+     "id": "CommandCreateJson",
+     "hash": "3e74c6d8e445cfd4"
+    },
+    {
+     "id": "CommandCreateJsonSingleLine",
+     "hash": "684c994ff8a9582c"
+    },
+    {
+     "id": "CommandArchimate",
+     "hash": "a5d5d9c9c45f156f"
+    },
+    {
+     "id": "CommandArchimateMultilines",
+     "hash": "73057de7158fb10c"
+    },
+    {
+     "id": "CommandArchimatePackage",
+     "hash": "ac1bad86d5f02708"
+    },
+    {
+     "id": "CommandCreateDomain",
+     "hash": "843ddc6f9d08485a"
+    }
+   ]
+  },
+  {
+   "factory": "StateDiagramFactory",
+   "file": "statediagram/StateDiagramFactory.java",
+   "hash": "d80933d6b1844081",
+   "commands": [
+    {
+     "id": "CommandFootboxIgnored",
+     "hash": "239aec35d06e8bc5"
+    },
+    {
+     "id": "CommandRankDir",
+     "hash": "f83b11a182818fc4"
+    },
+    {
+     "id": "CommandRemoveRestore",
+     "hash": "750544b47de38e88"
+    },
+    {
+     "id": "CommandCreateState",
+     "hash": "c7f384cc9cd68e30"
+    },
+    {
+     "id": "CommandLinkState",
+     "hash": "111ffb18dfa43100"
+    },
+    {
+     "id": "CommandLinkStateReverse",
+     "hash": "4a51481ee4053e1c"
+    },
+    {
+     "id": "CommandCreatePackageState",
+     "hash": "812f386bef57c8a2"
+    },
+    {
+     "id": "CommandCreatePackage2",
+     "hash": "1776b1fcf448ae1c"
+    },
+    {
+     "id": "CommandEndState",
+     "hash": "006a86f0a983d461"
+    },
+    {
+     "id": "CommandAddField",
+     "hash": "04c32b10f5d952a4"
+    },
+    {
+     "id": "CommandConcurrentState",
+     "hash": "510113fd1c4442b8"
+    },
+    {
+     "id": "CommandFactoryNoteOnEntity.createMultiLine",
+     "hash": "bde5d88345ddcbc8"
+    },
+    {
+     "id": "CommandFactoryNoteOnEntity.createSingleLine",
+     "hash": "bde5d88345ddcbc8"
+    },
+    {
+     "id": "CommandFactoryNoteOnLink.createSingleLine",
+     "hash": "2d1c5eef0b9962e2"
+    },
+    {
+     "id": "CommandFactoryNoteOnLink.createMultiLine",
+     "hash": "2d1c5eef0b9962e2"
+    },
+    {
+     "id": "CommandUrl",
+     "hash": "aa2c5cd4cb49cd95"
+    },
+    {
+     "id": "CommandFactoryNote.createSingleLine",
+     "hash": "28931dcdecbef1a6"
+    },
+    {
+     "id": "CommandFactoryNote.createMultiLine",
+     "hash": "28931dcdecbef1a6"
+    },
+    {
+     "id": "CommandCreateMap",
+     "hash": "1a8b60f1caefdc0a"
+    },
+    {
+     "id": "CommandCreateJson",
+     "hash": "3e74c6d8e445cfd4"
+    },
+    {
+     "id": "CommandCreateJsonSingleLine",
+     "hash": "684c994ff8a9582c"
+    },
+    {
+     "id": "CommandTitle",
+     "hash": "293d9ac287b95a14"
+    },
+    {
+     "id": "CommandMainframe",
+     "hash": "7d1ee3127a1fc60a"
+    },
+    {
+     "id": "CommandCaption",
+     "hash": "f75065d60d43263a"
+    },
+    {
+     "id": "CommandMultilinesCaption",
+     "hash": "949e8dd500846445"
+    },
+    {
+     "id": "CommandMultilinesTitle",
+     "hash": "2e6680ccd48b805e"
+    },
+    {
+     "id": "CommandMultilinesLegend",
+     "hash": "49f65aee855878ac"
+    },
+    {
+     "id": "CommandLegend",
+     "hash": "f63e96dda81d9b6a"
+    },
+    {
+     "id": "CommandFooter",
+     "hash": "91ab6e4e31284c30"
+    },
+    {
+     "id": "CommandMultilinesFooter",
+     "hash": "017d1defd4dfdf27"
+    },
+    {
+     "id": "CommandHeader",
+     "hash": "46937d3f2c63a189"
+    },
+    {
+     "id": "CommandMultilinesHeader",
+     "hash": "a451b5874ed1eed9"
+    },
+    {
+     "id": "CommandNamespaceSeparator",
+     "hash": "bdca03501763746f"
+    },
+    {
+     "id": "CommandNope",
+     "hash": "fb6de99880115675"
+    },
+    {
+     "id": "CommandPragma",
+     "hash": "a8358b5a56a9341f"
+    },
+    {
+     "id": "CommandAssumeTransparent",
+     "hash": "5c98730476a8eaae"
+    },
+    {
+     "id": "CommandSkinParam",
+     "hash": "d93b81911c1aec6d"
+    },
+    {
+     "id": "CommandSkinParamJaws",
+     "hash": "5785ed5967479031"
+    },
+    {
+     "id": "CommandSkinParamMultilines",
+     "hash": "78dbfebb46515405"
+    },
+    {
+     "id": "CommandSkin",
+     "hash": "22bcc81e46e1c71b"
+    },
+    {
+     "id": "CommandMinwidth",
+     "hash": "1c59edd5c4463bec"
+    },
+    {
+     "id": "CommandPage",
+     "hash": "b5b51f2ec50aecc4"
+    },
+    {
+     "id": "CommandRotate",
+     "hash": "c342cd2b924471a8"
+    },
+    {
+     "id": "CommandFactorySprite.createMultiLine",
+     "hash": "2aab910415bc16ce"
+    },
+    {
+     "id": "CommandFactorySprite.createSingleLine",
+     "hash": "2aab910415bc16ce"
+    },
+    {
+     "id": "CommandSpriteBase64",
+     "hash": "dc527171bb06f4ff"
+    },
+    {
+     "id": "CommandSpriteMd5",
+     "hash": "62bfd33530828907"
+    },
+    {
+     "id": "CommandSpriteSvg",
+     "hash": "6b49f8d6f884e8fe"
+    },
+    {
+     "id": "CommandSpriteStdlib",
+     "hash": "9d5850930a199592"
+    },
+    {
+     "id": "CommandSpriteStdlibSvg",
+     "hash": "901b7b9f21790933"
+    },
+    {
+     "id": "CommandSpriteSvgMultiline",
+     "hash": "825ec8d0b205a386"
+    },
+    {
+     "id": "CommandSpriteFile",
+     "hash": "e743034807ab227d"
+    },
+    {
+     "id": "CommandStyleSingleLineCSS",
+     "hash": "683178f825313f35"
+    },
+    {
+     "id": "CommandStyleMultilinesCSS",
+     "hash": "e0d3e15b51d2d7e4"
+    },
+    {
+     "id": "CommandStyleImport",
+     "hash": "bf928b89ce16b4a5"
+    },
+    {
+     "id": "CommandScale",
+     "hash": "d37cc9ebb2077953"
+    },
+    {
+     "id": "CommandScaleWidthAndHeight",
+     "hash": "25cdb0d8666efd8a"
+    },
+    {
+     "id": "CommandScaleWidthOrHeight",
+     "hash": "f7f399b4141334b3"
+    },
+    {
+     "id": "CommandScaleMaxWidth",
+     "hash": "cdac560d860e0a32"
+    },
+    {
+     "id": "CommandScaleMaxHeight",
+     "hash": "2d7ffcbbeae0cf48"
+    },
+    {
+     "id": "CommandScaleMaxWidthAndHeight",
+     "hash": "3b3674c8c3a12033"
+    },
+    {
+     "id": "CommandHideEmptyDescription",
+     "hash": "9aad0ff4f5e917d5"
+    },
+    {
+     "id": "CommandHideShowByVisibility",
+     "hash": "c8a37b1fb371ab1b"
+    },
+    {
+     "id": "CommandHideShowByGender",
+     "hash": "2882da268bbf7baf"
+    },
+    {
+     "id": "CommandHideShow2",
+     "hash": "f705115e5183b20f"
+    }
+   ]
+  },
+  {
+   "factory": "ActivityDiagramFactory3",
+   "file": "activitydiagram3/ActivityDiagramFactory3.java",
+   "hash": "ec596ce8c3bfb74c",
+   "commands": [
+    {
+     "id": "CommandFootboxIgnored",
+     "hash": "239aec35d06e8bc5"
+    },
+    {
+     "id": "CommandTitle",
+     "hash": "293d9ac287b95a14"
+    },
+    {
+     "id": "CommandMainframe",
+     "hash": "7d1ee3127a1fc60a"
+    },
+    {
+     "id": "CommandCaption",
+     "hash": "f75065d60d43263a"
+    },
+    {
+     "id": "CommandMultilinesCaption",
+     "hash": "949e8dd500846445"
+    },
+    {
+     "id": "CommandMultilinesTitle",
+     "hash": "2e6680ccd48b805e"
+    },
+    {
+     "id": "CommandMultilinesLegend",
+     "hash": "49f65aee855878ac"
+    },
+    {
+     "id": "CommandLegend",
+     "hash": "f63e96dda81d9b6a"
+    },
+    {
+     "id": "CommandFooter",
+     "hash": "91ab6e4e31284c30"
+    },
+    {
+     "id": "CommandMultilinesFooter",
+     "hash": "017d1defd4dfdf27"
+    },
+    {
+     "id": "CommandHeader",
+     "hash": "46937d3f2c63a189"
+    },
+    {
+     "id": "CommandMultilinesHeader",
+     "hash": "a451b5874ed1eed9"
+    },
+    {
+     "id": "CommandNamespaceSeparator",
+     "hash": "bdca03501763746f"
+    },
+    {
+     "id": "CommandNope",
+     "hash": "fb6de99880115675"
+    },
+    {
+     "id": "CommandPragma",
+     "hash": "a8358b5a56a9341f"
+    },
+    {
+     "id": "CommandAssumeTransparent",
+     "hash": "5c98730476a8eaae"
+    },
+    {
+     "id": "CommandSkinParam",
+     "hash": "d93b81911c1aec6d"
+    },
+    {
+     "id": "CommandSkinParamJaws",
+     "hash": "5785ed5967479031"
+    },
+    {
+     "id": "CommandSkinParamMultilines",
+     "hash": "78dbfebb46515405"
+    },
+    {
+     "id": "CommandSkin",
+     "hash": "22bcc81e46e1c71b"
+    },
+    {
+     "id": "CommandMinwidth",
+     "hash": "1c59edd5c4463bec"
+    },
+    {
+     "id": "CommandPage",
+     "hash": "b5b51f2ec50aecc4"
+    },
+    {
+     "id": "CommandRotate",
+     "hash": "c342cd2b924471a8"
+    },
+    {
+     "id": "CommandFactorySprite.createMultiLine",
+     "hash": "2aab910415bc16ce"
+    },
+    {
+     "id": "CommandFactorySprite.createSingleLine",
+     "hash": "2aab910415bc16ce"
+    },
+    {
+     "id": "CommandSpriteBase64",
+     "hash": "dc527171bb06f4ff"
+    },
+    {
+     "id": "CommandSpriteMd5",
+     "hash": "62bfd33530828907"
+    },
+    {
+     "id": "CommandSpriteSvg",
+     "hash": "6b49f8d6f884e8fe"
+    },
+    {
+     "id": "CommandSpriteStdlib",
+     "hash": "9d5850930a199592"
+    },
+    {
+     "id": "CommandSpriteStdlibSvg",
+     "hash": "901b7b9f21790933"
+    },
+    {
+     "id": "CommandSpriteSvgMultiline",
+     "hash": "825ec8d0b205a386"
+    },
+    {
+     "id": "CommandSpriteFile",
+     "hash": "e743034807ab227d"
+    },
+    {
+     "id": "CommandStyleSingleLineCSS",
+     "hash": "683178f825313f35"
+    },
+    {
+     "id": "CommandStyleMultilinesCSS",
+     "hash": "e0d3e15b51d2d7e4"
+    },
+    {
+     "id": "CommandStyleImport",
+     "hash": "bf928b89ce16b4a5"
+    },
+    {
+     "id": "CommandScale",
+     "hash": "d37cc9ebb2077953"
+    },
+    {
+     "id": "CommandScaleWidthAndHeight",
+     "hash": "25cdb0d8666efd8a"
+    },
+    {
+     "id": "CommandScaleWidthOrHeight",
+     "hash": "f7f399b4141334b3"
+    },
+    {
+     "id": "CommandScaleMaxWidth",
+     "hash": "cdac560d860e0a32"
+    },
+    {
+     "id": "CommandScaleMaxHeight",
+     "hash": "2d7ffcbbeae0cf48"
+    },
+    {
+     "id": "CommandScaleMaxWidthAndHeight",
+     "hash": "3b3674c8c3a12033"
+    },
+    {
+     "id": "CommandHideEmptyDescription",
+     "hash": "9aad0ff4f5e917d5"
+    },
+    {
+     "id": "CommandHideShowByVisibility",
+     "hash": "c8a37b1fb371ab1b"
+    },
+    {
+     "id": "CommandHideShowByGender",
+     "hash": "2882da268bbf7baf"
+    },
+    {
+     "id": "CommandSwimlane",
+     "hash": "6662a8b3a5dd5b3e"
+    },
+    {
+     "id": "CommandSwimlane2",
+     "hash": "de0b03f87df1a862"
+    },
+    {
+     "id": "CommandPartition3",
+     "hash": "7a3abee537af7453"
+    },
+    {
+     "id": "CommandCloseGroup3",
+     "hash": "59d1c49da0e16c48"
+    },
+    {
+     "id": "CommandCloseGroupLegacy3",
+     "hash": "a723edaa617ef230"
+    },
+    {
+     "id": "CommandArrow3",
+     "hash": "09c2a9d387b8e199"
+    },
+    {
+     "id": "CommandArrowLong3",
+     "hash": "f2b919f3170058ae"
+    },
+    {
+     "id": "CommandRepeat3",
+     "hash": "c2de34d550e6b8ff"
+    },
+    {
+     "id": "CommandActivity3",
+     "hash": "c02985ed0d6ef867"
+    },
+    {
+     "id": "CommandIf4",
+     "hash": "d02e88ab80ca3a6d"
+    },
+    {
+     "id": "CommandIf2",
+     "hash": "82c7be646a1aa8e3"
+    },
+    {
+     "id": "CommandIfLegacy1",
+     "hash": "e20e61fe52e37929"
+    },
+    {
+     "id": "CommandElseIf3",
+     "hash": "53a1e6bf277e05f2"
+    },
+    {
+     "id": "CommandElseIf2",
+     "hash": "3c06d4b9b0952405"
+    },
+    {
+     "id": "CommandElse3",
+     "hash": "21884471d9428584"
+    },
+    {
+     "id": "CommandElseLegacy1",
+     "hash": "7f96d83e87cbbece"
+    },
+    {
+     "id": "CommandEndif3",
+     "hash": "2fc66a919ab64680"
+    },
+    {
+     "id": "CommandSwitch",
+     "hash": "c494a3f1f2612d47"
+    },
+    {
+     "id": "CommandCase",
+     "hash": "231906e7150bd831"
+    },
+    {
+     "id": "CommandEndSwitch",
+     "hash": "a7bcfe6bc389043a"
+    },
+    {
+     "id": "CommandRepeatWhile3",
+     "hash": "2ee3c4d542cb4db7"
+    },
+    {
+     "id": "CommandRepeatWhile3Multilines",
+     "hash": "607f6fefb45fc5cc"
+    },
+    {
+     "id": "CommandBackward3",
+     "hash": "ed1d1532b198a301"
+    },
+    {
+     "id": "CommandBackwardLong3",
+     "hash": "a98deb561cff7c48"
+    },
+    {
+     "id": "CommandWhile3",
+     "hash": "a4e1f98fb8b342a4"
+    },
+    {
+     "id": "CommandWhileEnd3",
+     "hash": "2f584659e566dd16"
+    },
+    {
+     "id": "CommandFork3",
+     "hash": "858f27cd272d5e29"
+    },
+    {
+     "id": "CommandForkAgain3",
+     "hash": "25fcf87c438178eb"
+    },
+    {
+     "id": "CommandForkEnd3",
+     "hash": "db7053b0ec04b7da"
+    },
+    {
+     "id": "CommandSplit3",
+     "hash": "7c8850d50bd55a55"
+    },
+    {
+     "id": "CommandSplitAgain3",
+     "hash": "f84e2d1fbdce3895"
+    },
+    {
+     "id": "CommandSplitEnd3",
+     "hash": "358eed540690e780"
+    },
+    {
+     "id": "CommandStart3",
+     "hash": "7df13c6b9cb44913"
+    },
+    {
+     "id": "CommandStop3",
+     "hash": "97b8d1aa95826b53"
+    },
+    {
+     "id": "CommandCircleSpot3",
+     "hash": "a220a10e15a577a7"
+    },
+    {
+     "id": "CommandBreak",
+     "hash": "3fb1dc3494b43804"
+    },
+    {
+     "id": "CommandEnd3",
+     "hash": "ba719aae1e0193d7"
+    },
+    {
+     "id": "CommandKill3",
+     "hash": "468bda5213630dde"
+    },
+    {
+     "id": "CommandLink3",
+     "hash": "ce66b23991a9e23b"
+    },
+    {
+     "id": "CommandNote3",
+     "hash": "00bcd44d1664603e"
+    },
+    {
+     "id": "CommandNoteLong3",
+     "hash": "291638c10a88e2e9"
+    },
+    {
+     "id": "CommandActivityLong3",
+     "hash": "98b8f66950b85e6b"
+    },
+    {
+     "id": "CommandActivityList",
+     "hash": "72bdb2fe8ed4a8d4"
+    },
+    {
+     "id": "CommandLabel",
+     "hash": "f7e7620eedf286d8"
+    },
+    {
+     "id": "CommandGoto",
+     "hash": "2a038129eee1adb7"
+    }
+   ]
+  },
+  {
+   "factory": "BpmDiagramFactory",
+   "file": "bpm/BpmDiagramFactory.java",
+   "hash": "5af72073b3f52797",
+   "commands": [
+    {
+     "id": "CommandDockedEvent",
+     "hash": "8c200fee7c89fde9"
+    },
+    {
+     "id": "CommandMerge",
+     "hash": "f35de7addd58a475"
+    },
+    {
+     "id": "CommandResume",
+     "hash": "a665796c9aa0212e"
+    },
+    {
+     "id": "CommandGoto",
+     "hash": "2a038129eee1adb7"
+    },
+    {
+     "id": "CommandNewBranch",
+     "hash": "ab1db16e77bff047"
+    },
+    {
+     "id": "CommandElseBranch",
+     "hash": "b0730ed91555ff2b"
+    },
+    {
+     "id": "CommandEndBranch",
+     "hash": "2788d8932162f0fb"
+    }
+   ]
+  },
+  {
+   "factory": "PSystemLicenseFactory",
+   "file": "version/PSystemLicenseFactory.java",
+   "hash": "5b9a4616270dcf46",
+   "commands": []
+  },
+  {
+   "factory": "PSystemVersionFactory",
+   "file": "version/PSystemVersionFactory.java",
+   "hash": "ef7cde35cfea7423",
+   "commands": []
+  },
+  {
+   "factory": "PSystemDonorsFactory",
+   "file": "donors/PSystemDonorsFactory.java",
+   "hash": "a1f087af166c5f66",
+   "commands": []
+  },
+  {
+   "factory": "PSystemSkinparameterListFactory",
+   "file": "donors/PSystemSkinparameterListFactory.java",
+   "hash": "07b73440fe94b937",
+   "commands": []
+  },
+  {
+   "factory": "PSystemListFontsFactory",
+   "file": "font/PSystemListFontsFactory.java",
+   "hash": "3fdb977e16d06641",
+   "commands": []
+  },
+  {
+   "factory": "PSystemListEmojiFactory",
+   "file": "emoji/PSystemListEmojiFactory.java",
+   "hash": "4aa02c7ec70eae5c",
+   "commands": []
+  },
+  {
+   "factory": "PSystemOpenIconicFactory",
+   "file": "openiconic/PSystemOpenIconicFactory.java",
+   "hash": "55460fbb48693a56",
+   "commands": []
+  },
+  {
+   "factory": "PSystemListOpenIconicFactory",
+   "file": "openiconic/PSystemListOpenIconicFactory.java",
+   "hash": "8aa7f0c98bd5e0e8",
+   "commands": []
+  },
+  {
+   "factory": "PSystemListArchimateSpritesFactory",
+   "file": "klimt/sprite/PSystemListArchimateSpritesFactory.java",
+   "hash": "b0e0f3e092dba00c",
+   "commands": []
+  },
+  {
+   "factory": "PSystemSaltFactory",
+   "file": "salt/PSystemSaltFactory.java",
+   "hash": "5c241dd643f6432a",
+   "commands": [
+    {
+     "id": "CommandNope",
+     "hash": "fb6de99880115675"
+    },
+    {
+     "id": "CommandPragma",
+     "hash": "a8358b5a56a9341f"
+    },
+    {
+     "id": "CommandAssumeTransparent",
+     "hash": "5c98730476a8eaae"
+    },
+    {
+     "id": "CommandSkinParam",
+     "hash": "d93b81911c1aec6d"
+    },
+    {
+     "id": "CommandSkinParamJaws",
+     "hash": "5785ed5967479031"
+    },
+    {
+     "id": "CommandSkinParamMultilines",
+     "hash": "78dbfebb46515405"
+    },
+    {
+     "id": "CommandSkin",
+     "hash": "22bcc81e46e1c71b"
+    },
+    {
+     "id": "CommandMinwidth",
+     "hash": "1c59edd5c4463bec"
+    },
+    {
+     "id": "CommandPage",
+     "hash": "b5b51f2ec50aecc4"
+    },
+    {
+     "id": "CommandRotate",
+     "hash": "c342cd2b924471a8"
+    },
+    {
+     "id": "CommandFactorySprite.createMultiLine",
+     "hash": "2aab910415bc16ce"
+    },
+    {
+     "id": "CommandFactorySprite.createSingleLine",
+     "hash": "2aab910415bc16ce"
+    },
+    {
+     "id": "CommandSpriteBase64",
+     "hash": "dc527171bb06f4ff"
+    },
+    {
+     "id": "CommandSpriteMd5",
+     "hash": "62bfd33530828907"
+    },
+    {
+     "id": "CommandSpriteSvg",
+     "hash": "6b49f8d6f884e8fe"
+    },
+    {
+     "id": "CommandSpriteStdlib",
+     "hash": "9d5850930a199592"
+    },
+    {
+     "id": "CommandSpriteStdlibSvg",
+     "hash": "901b7b9f21790933"
+    },
+    {
+     "id": "CommandSpriteSvgMultiline",
+     "hash": "825ec8d0b205a386"
+    },
+    {
+     "id": "CommandSpriteFile",
+     "hash": "e743034807ab227d"
+    },
+    {
+     "id": "CommandStyleSingleLineCSS",
+     "hash": "683178f825313f35"
+    },
+    {
+     "id": "CommandStyleMultilinesCSS",
+     "hash": "e0d3e15b51d2d7e4"
+    },
+    {
+     "id": "CommandStyleImport",
+     "hash": "bf928b89ce16b4a5"
+    },
+    {
+     "id": "CommandScale",
+     "hash": "d37cc9ebb2077953"
+    },
+    {
+     "id": "CommandScaleWidthAndHeight",
+     "hash": "25cdb0d8666efd8a"
+    },
+    {
+     "id": "CommandScaleWidthOrHeight",
+     "hash": "f7f399b4141334b3"
+    },
+    {
+     "id": "CommandScaleMaxWidth",
+     "hash": "cdac560d860e0a32"
+    },
+    {
+     "id": "CommandScaleMaxHeight",
+     "hash": "2d7ffcbbeae0cf48"
+    },
+    {
+     "id": "CommandScaleMaxWidthAndHeight",
+     "hash": "3b3674c8c3a12033"
+    },
+    {
+     "id": "CommandTitle",
+     "hash": "293d9ac287b95a14"
+    },
+    {
+     "id": "CommandMainframe",
+     "hash": "7d1ee3127a1fc60a"
+    },
+    {
+     "id": "CommandCaption",
+     "hash": "f75065d60d43263a"
+    },
+    {
+     "id": "CommandMultilinesCaption",
+     "hash": "949e8dd500846445"
+    },
+    {
+     "id": "CommandMultilinesTitle",
+     "hash": "2e6680ccd48b805e"
+    },
+    {
+     "id": "CommandMultilinesLegend",
+     "hash": "49f65aee855878ac"
+    },
+    {
+     "id": "CommandLegend",
+     "hash": "f63e96dda81d9b6a"
+    },
+    {
+     "id": "CommandFooter",
+     "hash": "91ab6e4e31284c30"
+    },
+    {
+     "id": "CommandMultilinesFooter",
+     "hash": "017d1defd4dfdf27"
+    },
+    {
+     "id": "CommandHeader",
+     "hash": "46937d3f2c63a189"
+    },
+    {
+     "id": "CommandMultilinesHeader",
+     "hash": "a451b5874ed1eed9"
+    },
+    {
+     "id": "CommandNamespaceSeparator",
+     "hash": "bdca03501763746f"
+    },
+    {
+     "id": "CommandAnything",
+     "hash": "70dfc1a5e2b3e877"
+    }
+   ]
+  },
+  {
+   "factory": "PSystemDotFactory",
+   "file": "directdot/PSystemDotFactory.java",
+   "hash": "37018b33daa46e3a",
+   "commands": []
+  },
+  {
+   "factory": "NwDiagramFactory",
+   "file": "nwdiag/NwDiagramFactory.java",
+   "hash": "017381cd75832c6a",
+   "commands": [
+    {
+     "id": "CommandTitle",
+     "hash": "293d9ac287b95a14"
+    },
+    {
+     "id": "CommandMainframe",
+     "hash": "7d1ee3127a1fc60a"
+    },
+    {
+     "id": "CommandCaption",
+     "hash": "f75065d60d43263a"
+    },
+    {
+     "id": "CommandMultilinesCaption",
+     "hash": "949e8dd500846445"
+    },
+    {
+     "id": "CommandMultilinesTitle",
+     "hash": "2e6680ccd48b805e"
+    },
+    {
+     "id": "CommandMultilinesLegend",
+     "hash": "49f65aee855878ac"
+    },
+    {
+     "id": "CommandLegend",
+     "hash": "f63e96dda81d9b6a"
+    },
+    {
+     "id": "CommandFooter",
+     "hash": "91ab6e4e31284c30"
+    },
+    {
+     "id": "CommandMultilinesFooter",
+     "hash": "017d1defd4dfdf27"
+    },
+    {
+     "id": "CommandHeader",
+     "hash": "46937d3f2c63a189"
+    },
+    {
+     "id": "CommandMultilinesHeader",
+     "hash": "a451b5874ed1eed9"
+    },
+    {
+     "id": "CommandNamespaceSeparator",
+     "hash": "bdca03501763746f"
+    },
+    {
+     "id": "CommandNope",
+     "hash": "fb6de99880115675"
+    },
+    {
+     "id": "CommandPragma",
+     "hash": "a8358b5a56a9341f"
+    },
+    {
+     "id": "CommandAssumeTransparent",
+     "hash": "5c98730476a8eaae"
+    },
+    {
+     "id": "CommandSkinParam",
+     "hash": "d93b81911c1aec6d"
+    },
+    {
+     "id": "CommandSkinParamJaws",
+     "hash": "5785ed5967479031"
+    },
+    {
+     "id": "CommandSkinParamMultilines",
+     "hash": "78dbfebb46515405"
+    },
+    {
+     "id": "CommandSkin",
+     "hash": "22bcc81e46e1c71b"
+    },
+    {
+     "id": "CommandMinwidth",
+     "hash": "1c59edd5c4463bec"
+    },
+    {
+     "id": "CommandPage",
+     "hash": "b5b51f2ec50aecc4"
+    },
+    {
+     "id": "CommandRotate",
+     "hash": "c342cd2b924471a8"
+    },
+    {
+     "id": "CommandFactorySprite.createMultiLine",
+     "hash": "2aab910415bc16ce"
+    },
+    {
+     "id": "CommandFactorySprite.createSingleLine",
+     "hash": "2aab910415bc16ce"
+    },
+    {
+     "id": "CommandSpriteBase64",
+     "hash": "dc527171bb06f4ff"
+    },
+    {
+     "id": "CommandSpriteMd5",
+     "hash": "62bfd33530828907"
+    },
+    {
+     "id": "CommandSpriteSvg",
+     "hash": "6b49f8d6f884e8fe"
+    },
+    {
+     "id": "CommandSpriteStdlib",
+     "hash": "9d5850930a199592"
+    },
+    {
+     "id": "CommandSpriteStdlibSvg",
+     "hash": "901b7b9f21790933"
+    },
+    {
+     "id": "CommandSpriteSvgMultiline",
+     "hash": "825ec8d0b205a386"
+    },
+    {
+     "id": "CommandSpriteFile",
+     "hash": "e743034807ab227d"
+    },
+    {
+     "id": "CommandStyleSingleLineCSS",
+     "hash": "683178f825313f35"
+    },
+    {
+     "id": "CommandStyleMultilinesCSS",
+     "hash": "e0d3e15b51d2d7e4"
+    },
+    {
+     "id": "CommandStyleImport",
+     "hash": "bf928b89ce16b4a5"
+    },
+    {
+     "id": "CommandScale",
+     "hash": "d37cc9ebb2077953"
+    },
+    {
+     "id": "CommandScaleWidthAndHeight",
+     "hash": "25cdb0d8666efd8a"
+    },
+    {
+     "id": "CommandScaleWidthOrHeight",
+     "hash": "f7f399b4141334b3"
+    },
+    {
+     "id": "CommandScaleMaxWidth",
+     "hash": "cdac560d860e0a32"
+    },
+    {
+     "id": "CommandScaleMaxHeight",
+     "hash": "2d7ffcbbeae0cf48"
+    },
+    {
+     "id": "CommandScaleMaxWidthAndHeight",
+     "hash": "3b3674c8c3a12033"
+    },
+    {
+     "id": "CommandHideEmptyDescription",
+     "hash": "9aad0ff4f5e917d5"
+    },
+    {
+     "id": "CommandHideShowByVisibility",
+     "hash": "c8a37b1fb371ab1b"
+    },
+    {
+     "id": "CommandHideShowByGender",
+     "hash": "2882da268bbf7baf"
+    },
+    {
+     "id": "CommandNwDiagInit",
+     "hash": "570803b447aa2fe3"
+    },
+    {
+     "id": "CommandComment",
+     "hash": "c3ec6a3f134464e6"
+    },
+    {
+     "id": "CommandElement",
+     "hash": "3fed63c1c3b5a576"
+    },
+    {
+     "id": "CommandGroup",
+     "hash": "2117c8f684058327"
+    },
+    {
+     "id": "CommandNetwork",
+     "hash": "08a376428ef64258"
+    },
+    {
+     "id": "CommandLink",
+     "hash": "d8a42efc441d6a55"
+    },
+    {
+     "id": "CommandProperty",
+     "hash": "a2cc13fc92ea7409"
+    },
+    {
+     "id": "CommandEndSomething",
+     "hash": "f235d6724d9968ab"
+    },
+    {
+     "id": "CommandFootboxIgnored",
+     "hash": "239aec35d06e8bc5"
+    }
+   ]
+  },
+  {
+   "factory": "MindMapDiagramFactory",
+   "file": "mindmap/MindMapDiagramFactory.java",
+   "hash": "4c3120ffb75f2d7f",
+   "commands": [
+    {
+     "id": "CommandTitle",
+     "hash": "293d9ac287b95a14"
+    },
+    {
+     "id": "CommandMainframe",
+     "hash": "7d1ee3127a1fc60a"
+    },
+    {
+     "id": "CommandCaption",
+     "hash": "f75065d60d43263a"
+    },
+    {
+     "id": "CommandMultilinesCaption",
+     "hash": "949e8dd500846445"
+    },
+    {
+     "id": "CommandMultilinesTitle",
+     "hash": "2e6680ccd48b805e"
+    },
+    {
+     "id": "CommandMultilinesLegend",
+     "hash": "49f65aee855878ac"
+    },
+    {
+     "id": "CommandLegend",
+     "hash": "f63e96dda81d9b6a"
+    },
+    {
+     "id": "CommandFooter",
+     "hash": "91ab6e4e31284c30"
+    },
+    {
+     "id": "CommandMultilinesFooter",
+     "hash": "017d1defd4dfdf27"
+    },
+    {
+     "id": "CommandHeader",
+     "hash": "46937d3f2c63a189"
+    },
+    {
+     "id": "CommandMultilinesHeader",
+     "hash": "a451b5874ed1eed9"
+    },
+    {
+     "id": "CommandNamespaceSeparator",
+     "hash": "bdca03501763746f"
+    },
+    {
+     "id": "CommandNope",
+     "hash": "fb6de99880115675"
+    },
+    {
+     "id": "CommandPragma",
+     "hash": "a8358b5a56a9341f"
+    },
+    {
+     "id": "CommandAssumeTransparent",
+     "hash": "5c98730476a8eaae"
+    },
+    {
+     "id": "CommandSkinParam",
+     "hash": "d93b81911c1aec6d"
+    },
+    {
+     "id": "CommandSkinParamJaws",
+     "hash": "5785ed5967479031"
+    },
+    {
+     "id": "CommandSkinParamMultilines",
+     "hash": "78dbfebb46515405"
+    },
+    {
+     "id": "CommandSkin",
+     "hash": "22bcc81e46e1c71b"
+    },
+    {
+     "id": "CommandMinwidth",
+     "hash": "1c59edd5c4463bec"
+    },
+    {
+     "id": "CommandPage",
+     "hash": "b5b51f2ec50aecc4"
+    },
+    {
+     "id": "CommandRotate",
+     "hash": "c342cd2b924471a8"
+    },
+    {
+     "id": "CommandFactorySprite.createMultiLine",
+     "hash": "2aab910415bc16ce"
+    },
+    {
+     "id": "CommandFactorySprite.createSingleLine",
+     "hash": "2aab910415bc16ce"
+    },
+    {
+     "id": "CommandSpriteBase64",
+     "hash": "dc527171bb06f4ff"
+    },
+    {
+     "id": "CommandSpriteMd5",
+     "hash": "62bfd33530828907"
+    },
+    {
+     "id": "CommandSpriteSvg",
+     "hash": "6b49f8d6f884e8fe"
+    },
+    {
+     "id": "CommandSpriteStdlib",
+     "hash": "9d5850930a199592"
+    },
+    {
+     "id": "CommandSpriteStdlibSvg",
+     "hash": "901b7b9f21790933"
+    },
+    {
+     "id": "CommandSpriteSvgMultiline",
+     "hash": "825ec8d0b205a386"
+    },
+    {
+     "id": "CommandSpriteFile",
+     "hash": "e743034807ab227d"
+    },
+    {
+     "id": "CommandStyleSingleLineCSS",
+     "hash": "683178f825313f35"
+    },
+    {
+     "id": "CommandStyleMultilinesCSS",
+     "hash": "e0d3e15b51d2d7e4"
+    },
+    {
+     "id": "CommandStyleImport",
+     "hash": "bf928b89ce16b4a5"
+    },
+    {
+     "id": "CommandScale",
+     "hash": "d37cc9ebb2077953"
+    },
+    {
+     "id": "CommandScaleWidthAndHeight",
+     "hash": "25cdb0d8666efd8a"
+    },
+    {
+     "id": "CommandScaleWidthOrHeight",
+     "hash": "f7f399b4141334b3"
+    },
+    {
+     "id": "CommandScaleMaxWidth",
+     "hash": "cdac560d860e0a32"
+    },
+    {
+     "id": "CommandScaleMaxHeight",
+     "hash": "2d7ffcbbeae0cf48"
+    },
+    {
+     "id": "CommandScaleMaxWidthAndHeight",
+     "hash": "3b3674c8c3a12033"
+    },
+    {
+     "id": "CommandHideEmptyDescription",
+     "hash": "9aad0ff4f5e917d5"
+    },
+    {
+     "id": "CommandHideShowByVisibility",
+     "hash": "c8a37b1fb371ab1b"
+    },
+    {
+     "id": "CommandHideShowByGender",
+     "hash": "2882da268bbf7baf"
+    },
+    {
+     "id": "CommandRankDir",
+     "hash": "f83b11a182818fc4"
+    },
+    {
+     "id": "CommandMindMapOrgmodeMultiline",
+     "hash": "5c5f6e5fb9467cf1"
+    },
+    {
+     "id": "CommandMindMapOrgmode",
+     "hash": "38f0eb4231d58d0b"
+    },
+    {
+     "id": "CommandMindMapRoot",
+     "hash": "5763816722b51e2c"
+    },
+    {
+     "id": "CommandMindMapPlus",
+     "hash": "c44571b21afa4b40"
+    },
+    {
+     "id": "CommandMindMapDirection",
+     "hash": "68290ef723c08db5"
+    }
+   ]
+  },
+  {
+   "factory": "WBSDiagramFactory",
+   "file": "wbs/WBSDiagramFactory.java",
+   "hash": "96f226b2e545e99a",
+   "commands": [
+    {
+     "id": "CommandTitle",
+     "hash": "293d9ac287b95a14"
+    },
+    {
+     "id": "CommandMainframe",
+     "hash": "7d1ee3127a1fc60a"
+    },
+    {
+     "id": "CommandCaption",
+     "hash": "f75065d60d43263a"
+    },
+    {
+     "id": "CommandMultilinesCaption",
+     "hash": "949e8dd500846445"
+    },
+    {
+     "id": "CommandMultilinesTitle",
+     "hash": "2e6680ccd48b805e"
+    },
+    {
+     "id": "CommandMultilinesLegend",
+     "hash": "49f65aee855878ac"
+    },
+    {
+     "id": "CommandLegend",
+     "hash": "f63e96dda81d9b6a"
+    },
+    {
+     "id": "CommandFooter",
+     "hash": "91ab6e4e31284c30"
+    },
+    {
+     "id": "CommandMultilinesFooter",
+     "hash": "017d1defd4dfdf27"
+    },
+    {
+     "id": "CommandHeader",
+     "hash": "46937d3f2c63a189"
+    },
+    {
+     "id": "CommandMultilinesHeader",
+     "hash": "a451b5874ed1eed9"
+    },
+    {
+     "id": "CommandNamespaceSeparator",
+     "hash": "bdca03501763746f"
+    },
+    {
+     "id": "CommandNope",
+     "hash": "fb6de99880115675"
+    },
+    {
+     "id": "CommandPragma",
+     "hash": "a8358b5a56a9341f"
+    },
+    {
+     "id": "CommandAssumeTransparent",
+     "hash": "5c98730476a8eaae"
+    },
+    {
+     "id": "CommandSkinParam",
+     "hash": "d93b81911c1aec6d"
+    },
+    {
+     "id": "CommandSkinParamJaws",
+     "hash": "5785ed5967479031"
+    },
+    {
+     "id": "CommandSkinParamMultilines",
+     "hash": "78dbfebb46515405"
+    },
+    {
+     "id": "CommandSkin",
+     "hash": "22bcc81e46e1c71b"
+    },
+    {
+     "id": "CommandMinwidth",
+     "hash": "1c59edd5c4463bec"
+    },
+    {
+     "id": "CommandPage",
+     "hash": "b5b51f2ec50aecc4"
+    },
+    {
+     "id": "CommandRotate",
+     "hash": "c342cd2b924471a8"
+    },
+    {
+     "id": "CommandFactorySprite.createMultiLine",
+     "hash": "2aab910415bc16ce"
+    },
+    {
+     "id": "CommandFactorySprite.createSingleLine",
+     "hash": "2aab910415bc16ce"
+    },
+    {
+     "id": "CommandSpriteBase64",
+     "hash": "dc527171bb06f4ff"
+    },
+    {
+     "id": "CommandSpriteMd5",
+     "hash": "62bfd33530828907"
+    },
+    {
+     "id": "CommandSpriteSvg",
+     "hash": "6b49f8d6f884e8fe"
+    },
+    {
+     "id": "CommandSpriteStdlib",
+     "hash": "9d5850930a199592"
+    },
+    {
+     "id": "CommandSpriteStdlibSvg",
+     "hash": "901b7b9f21790933"
+    },
+    {
+     "id": "CommandSpriteSvgMultiline",
+     "hash": "825ec8d0b205a386"
+    },
+    {
+     "id": "CommandSpriteFile",
+     "hash": "e743034807ab227d"
+    },
+    {
+     "id": "CommandStyleSingleLineCSS",
+     "hash": "683178f825313f35"
+    },
+    {
+     "id": "CommandStyleMultilinesCSS",
+     "hash": "e0d3e15b51d2d7e4"
+    },
+    {
+     "id": "CommandStyleImport",
+     "hash": "bf928b89ce16b4a5"
+    },
+    {
+     "id": "CommandScale",
+     "hash": "d37cc9ebb2077953"
+    },
+    {
+     "id": "CommandScaleWidthAndHeight",
+     "hash": "25cdb0d8666efd8a"
+    },
+    {
+     "id": "CommandScaleWidthOrHeight",
+     "hash": "f7f399b4141334b3"
+    },
+    {
+     "id": "CommandScaleMaxWidth",
+     "hash": "cdac560d860e0a32"
+    },
+    {
+     "id": "CommandScaleMaxHeight",
+     "hash": "2d7ffcbbeae0cf48"
+    },
+    {
+     "id": "CommandScaleMaxWidthAndHeight",
+     "hash": "3b3674c8c3a12033"
+    },
+    {
+     "id": "CommandHideEmptyDescription",
+     "hash": "9aad0ff4f5e917d5"
+    },
+    {
+     "id": "CommandHideShowByVisibility",
+     "hash": "c8a37b1fb371ab1b"
+    },
+    {
+     "id": "CommandHideShowByGender",
+     "hash": "2882da268bbf7baf"
+    },
+    {
+     "id": "CommandWBSItemNew",
+     "hash": "73a456e6bd3bfacf"
+    },
+    {
+     "id": "CommandWBSItemMultilineNew",
+     "hash": "d214682a264234bb"
+    },
+    {
+     "id": "CommandWBSItemOld",
+     "hash": "9f6408f93ac82dd5"
+    },
+    {
+     "id": "CommandWBSItemMultilineOld",
+     "hash": "9cc1a1017555b9d3"
+    },
+    {
+     "id": "CommandWBSLink",
+     "hash": "010188e8a5794158"
+    }
+   ]
+  },
+  {
+   "factory": "ChartDiagramFactory",
+   "file": "chart/ChartDiagramFactory.java",
+   "hash": "def1afa0f2931885",
+   "commands": [
+    {
+     "id": "CommandChartHAxis",
+     "hash": "359f8dce507ed074"
+    },
+    {
+     "id": "CommandChartVAxis",
+     "hash": "854f0276b0198dbb"
+    },
+    {
+     "id": "CommandChartBar",
+     "hash": "98fb7666b7d23f78"
+    },
+    {
+     "id": "CommandChartLine",
+     "hash": "8d3ef3be03dfbdcb"
+    },
+    {
+     "id": "CommandChartArea",
+     "hash": "63dd21e146efd20b"
+    },
+    {
+     "id": "CommandChartScatter",
+     "hash": "8ebbcbc4ffce673d"
+    },
+    {
+     "id": "CommandChartLegend",
+     "hash": "e5be6601fe9aca6c"
+    },
+    {
+     "id": "CommandChartStackMode",
+     "hash": "66c4471e7b402c77"
+    },
+    {
+     "id": "CommandChartOrientation",
+     "hash": "2d72364faeb0d3b3"
+    },
+    {
+     "id": "CommandChartAnnotation",
+     "hash": "9fb98dcf99758c3b"
+    },
+    {
+     "id": "CommandTitle",
+     "hash": "293d9ac287b95a14"
+    },
+    {
+     "id": "CommandMainframe",
+     "hash": "7d1ee3127a1fc60a"
+    },
+    {
+     "id": "CommandCaption",
+     "hash": "f75065d60d43263a"
+    },
+    {
+     "id": "CommandMultilinesCaption",
+     "hash": "949e8dd500846445"
+    },
+    {
+     "id": "CommandMultilinesTitle",
+     "hash": "2e6680ccd48b805e"
+    },
+    {
+     "id": "CommandMultilinesLegend",
+     "hash": "49f65aee855878ac"
+    },
+    {
+     "id": "CommandLegend",
+     "hash": "f63e96dda81d9b6a"
+    },
+    {
+     "id": "CommandFooter",
+     "hash": "91ab6e4e31284c30"
+    },
+    {
+     "id": "CommandMultilinesFooter",
+     "hash": "017d1defd4dfdf27"
+    },
+    {
+     "id": "CommandHeader",
+     "hash": "46937d3f2c63a189"
+    },
+    {
+     "id": "CommandMultilinesHeader",
+     "hash": "a451b5874ed1eed9"
+    },
+    {
+     "id": "CommandNamespaceSeparator",
+     "hash": "bdca03501763746f"
+    },
+    {
+     "id": "CommandNope",
+     "hash": "fb6de99880115675"
+    },
+    {
+     "id": "CommandPragma",
+     "hash": "a8358b5a56a9341f"
+    },
+    {
+     "id": "CommandAssumeTransparent",
+     "hash": "5c98730476a8eaae"
+    },
+    {
+     "id": "CommandSkinParam",
+     "hash": "d93b81911c1aec6d"
+    },
+    {
+     "id": "CommandSkinParamJaws",
+     "hash": "5785ed5967479031"
+    },
+    {
+     "id": "CommandSkinParamMultilines",
+     "hash": "78dbfebb46515405"
+    },
+    {
+     "id": "CommandSkin",
+     "hash": "22bcc81e46e1c71b"
+    },
+    {
+     "id": "CommandMinwidth",
+     "hash": "1c59edd5c4463bec"
+    },
+    {
+     "id": "CommandPage",
+     "hash": "b5b51f2ec50aecc4"
+    },
+    {
+     "id": "CommandRotate",
+     "hash": "c342cd2b924471a8"
+    },
+    {
+     "id": "CommandFactorySprite.createMultiLine",
+     "hash": "2aab910415bc16ce"
+    },
+    {
+     "id": "CommandFactorySprite.createSingleLine",
+     "hash": "2aab910415bc16ce"
+    },
+    {
+     "id": "CommandSpriteBase64",
+     "hash": "dc527171bb06f4ff"
+    },
+    {
+     "id": "CommandSpriteMd5",
+     "hash": "62bfd33530828907"
+    },
+    {
+     "id": "CommandSpriteSvg",
+     "hash": "6b49f8d6f884e8fe"
+    },
+    {
+     "id": "CommandSpriteStdlib",
+     "hash": "9d5850930a199592"
+    },
+    {
+     "id": "CommandSpriteStdlibSvg",
+     "hash": "901b7b9f21790933"
+    },
+    {
+     "id": "CommandSpriteSvgMultiline",
+     "hash": "825ec8d0b205a386"
+    },
+    {
+     "id": "CommandSpriteFile",
+     "hash": "e743034807ab227d"
+    },
+    {
+     "id": "CommandStyleSingleLineCSS",
+     "hash": "683178f825313f35"
+    },
+    {
+     "id": "CommandStyleMultilinesCSS",
+     "hash": "e0d3e15b51d2d7e4"
+    },
+    {
+     "id": "CommandStyleImport",
+     "hash": "bf928b89ce16b4a5"
+    },
+    {
+     "id": "CommandScale",
+     "hash": "d37cc9ebb2077953"
+    },
+    {
+     "id": "CommandScaleWidthAndHeight",
+     "hash": "25cdb0d8666efd8a"
+    },
+    {
+     "id": "CommandScaleWidthOrHeight",
+     "hash": "f7f399b4141334b3"
+    },
+    {
+     "id": "CommandScaleMaxWidth",
+     "hash": "cdac560d860e0a32"
+    },
+    {
+     "id": "CommandScaleMaxHeight",
+     "hash": "2d7ffcbbeae0cf48"
+    },
+    {
+     "id": "CommandScaleMaxWidthAndHeight",
+     "hash": "3b3674c8c3a12033"
+    },
+    {
+     "id": "CommandHideEmptyDescription",
+     "hash": "9aad0ff4f5e917d5"
+    },
+    {
+     "id": "CommandHideShowByVisibility",
+     "hash": "c8a37b1fb371ab1b"
+    },
+    {
+     "id": "CommandHideShowByGender",
+     "hash": "2882da268bbf7baf"
+    }
+   ]
+  },
+  {
+   "factory": "PacketDiagramFactory",
+   "file": "packetdiag/PacketDiagramFactory.java",
+   "hash": "37b0c23bc9cd746f",
+   "commands": [
+    {
+     "id": "CommandTitle",
+     "hash": "293d9ac287b95a14"
+    },
+    {
+     "id": "CommandMainframe",
+     "hash": "7d1ee3127a1fc60a"
+    },
+    {
+     "id": "CommandCaption",
+     "hash": "f75065d60d43263a"
+    },
+    {
+     "id": "CommandMultilinesCaption",
+     "hash": "949e8dd500846445"
+    },
+    {
+     "id": "CommandMultilinesTitle",
+     "hash": "2e6680ccd48b805e"
+    },
+    {
+     "id": "CommandMultilinesLegend",
+     "hash": "49f65aee855878ac"
+    },
+    {
+     "id": "CommandLegend",
+     "hash": "f63e96dda81d9b6a"
+    },
+    {
+     "id": "CommandFooter",
+     "hash": "91ab6e4e31284c30"
+    },
+    {
+     "id": "CommandMultilinesFooter",
+     "hash": "017d1defd4dfdf27"
+    },
+    {
+     "id": "CommandHeader",
+     "hash": "46937d3f2c63a189"
+    },
+    {
+     "id": "CommandMultilinesHeader",
+     "hash": "a451b5874ed1eed9"
+    },
+    {
+     "id": "CommandNamespaceSeparator",
+     "hash": "bdca03501763746f"
+    },
+    {
+     "id": "CommandNope",
+     "hash": "fb6de99880115675"
+    },
+    {
+     "id": "CommandPragma",
+     "hash": "a8358b5a56a9341f"
+    },
+    {
+     "id": "CommandAssumeTransparent",
+     "hash": "5c98730476a8eaae"
+    },
+    {
+     "id": "CommandSkinParam",
+     "hash": "d93b81911c1aec6d"
+    },
+    {
+     "id": "CommandSkinParamJaws",
+     "hash": "5785ed5967479031"
+    },
+    {
+     "id": "CommandSkinParamMultilines",
+     "hash": "78dbfebb46515405"
+    },
+    {
+     "id": "CommandSkin",
+     "hash": "22bcc81e46e1c71b"
+    },
+    {
+     "id": "CommandMinwidth",
+     "hash": "1c59edd5c4463bec"
+    },
+    {
+     "id": "CommandPage",
+     "hash": "b5b51f2ec50aecc4"
+    },
+    {
+     "id": "CommandRotate",
+     "hash": "c342cd2b924471a8"
+    },
+    {
+     "id": "CommandFactorySprite.createMultiLine",
+     "hash": "2aab910415bc16ce"
+    },
+    {
+     "id": "CommandFactorySprite.createSingleLine",
+     "hash": "2aab910415bc16ce"
+    },
+    {
+     "id": "CommandSpriteBase64",
+     "hash": "dc527171bb06f4ff"
+    },
+    {
+     "id": "CommandSpriteMd5",
+     "hash": "62bfd33530828907"
+    },
+    {
+     "id": "CommandSpriteSvg",
+     "hash": "6b49f8d6f884e8fe"
+    },
+    {
+     "id": "CommandSpriteStdlib",
+     "hash": "9d5850930a199592"
+    },
+    {
+     "id": "CommandSpriteStdlibSvg",
+     "hash": "901b7b9f21790933"
+    },
+    {
+     "id": "CommandSpriteSvgMultiline",
+     "hash": "825ec8d0b205a386"
+    },
+    {
+     "id": "CommandSpriteFile",
+     "hash": "e743034807ab227d"
+    },
+    {
+     "id": "CommandStyleSingleLineCSS",
+     "hash": "683178f825313f35"
+    },
+    {
+     "id": "CommandStyleMultilinesCSS",
+     "hash": "e0d3e15b51d2d7e4"
+    },
+    {
+     "id": "CommandStyleImport",
+     "hash": "bf928b89ce16b4a5"
+    },
+    {
+     "id": "CommandScale",
+     "hash": "d37cc9ebb2077953"
+    },
+    {
+     "id": "CommandScaleWidthAndHeight",
+     "hash": "25cdb0d8666efd8a"
+    },
+    {
+     "id": "CommandScaleWidthOrHeight",
+     "hash": "f7f399b4141334b3"
+    },
+    {
+     "id": "CommandScaleMaxWidth",
+     "hash": "cdac560d860e0a32"
+    },
+    {
+     "id": "CommandScaleMaxHeight",
+     "hash": "2d7ffcbbeae0cf48"
+    },
+    {
+     "id": "CommandScaleMaxWidthAndHeight",
+     "hash": "3b3674c8c3a12033"
+    },
+    {
+     "id": "CommandHideEmptyDescription",
+     "hash": "9aad0ff4f5e917d5"
+    },
+    {
+     "id": "CommandHideShowByVisibility",
+     "hash": "c8a37b1fb371ab1b"
+    },
+    {
+     "id": "CommandHideShowByGender",
+     "hash": "2882da268bbf7baf"
+    },
+    {
+     "id": "CommandPacketDiagStart",
+     "hash": "00f2eb89de33ecec"
+    },
+    {
+     "id": "CommandColWidth",
+     "hash": "372d7c93686b7cee"
+    },
+    {
+     "id": "CommandNodeHeight",
+     "hash": "8265a03e9faf4218"
+    },
+    {
+     "id": "CommandScaleDirection",
+     "hash": "1031345aee5b76ae"
+    },
+    {
+     "id": "CommandScaleInterval",
+     "hash": "1d4832fffa90dd7e"
+    },
+    {
+     "id": "CommandSameHeight",
+     "hash": "22d47f69eae9f1cc"
+    },
+    {
+     "id": "CommandNumRange",
+     "hash": "ab41346420febe55"
+    },
+    {
+     "id": "CommandPacketDiagEnd",
+     "hash": "2d1faed995b6a1ca"
+    }
+   ]
+  },
+  {
+   "factory": "PSystemDitaaFactory",
+   "file": "ditaa/PSystemDitaaFactory.java",
+   "hash": "f4165e077de55b0b",
+   "commands": []
+  },
+  {
+   "factory": "PSystemDefinitionFactory",
+   "file": "definition/PSystemDefinitionFactory.java",
+   "hash": "54bda42e77f7aca2",
+   "commands": []
+  },
+  {
+   "factory": "ListSpriteDiagramFactory",
+   "file": "klimt/sprite/ListSpriteDiagramFactory.java",
+   "hash": "ac50d5dc3971b3dc",
+   "commands": [
+    {
+     "id": "CommandTitle",
+     "hash": "293d9ac287b95a14"
+    },
+    {
+     "id": "CommandMainframe",
+     "hash": "7d1ee3127a1fc60a"
+    },
+    {
+     "id": "CommandCaption",
+     "hash": "f75065d60d43263a"
+    },
+    {
+     "id": "CommandMultilinesCaption",
+     "hash": "949e8dd500846445"
+    },
+    {
+     "id": "CommandMultilinesTitle",
+     "hash": "2e6680ccd48b805e"
+    },
+    {
+     "id": "CommandMultilinesLegend",
+     "hash": "49f65aee855878ac"
+    },
+    {
+     "id": "CommandLegend",
+     "hash": "f63e96dda81d9b6a"
+    },
+    {
+     "id": "CommandFooter",
+     "hash": "91ab6e4e31284c30"
+    },
+    {
+     "id": "CommandMultilinesFooter",
+     "hash": "017d1defd4dfdf27"
+    },
+    {
+     "id": "CommandHeader",
+     "hash": "46937d3f2c63a189"
+    },
+    {
+     "id": "CommandMultilinesHeader",
+     "hash": "a451b5874ed1eed9"
+    },
+    {
+     "id": "CommandNamespaceSeparator",
+     "hash": "bdca03501763746f"
+    },
+    {
+     "id": "CommandNope",
+     "hash": "fb6de99880115675"
+    },
+    {
+     "id": "CommandPragma",
+     "hash": "a8358b5a56a9341f"
+    },
+    {
+     "id": "CommandAssumeTransparent",
+     "hash": "5c98730476a8eaae"
+    },
+    {
+     "id": "CommandSkinParam",
+     "hash": "d93b81911c1aec6d"
+    },
+    {
+     "id": "CommandSkinParamJaws",
+     "hash": "5785ed5967479031"
+    },
+    {
+     "id": "CommandSkinParamMultilines",
+     "hash": "78dbfebb46515405"
+    },
+    {
+     "id": "CommandSkin",
+     "hash": "22bcc81e46e1c71b"
+    },
+    {
+     "id": "CommandMinwidth",
+     "hash": "1c59edd5c4463bec"
+    },
+    {
+     "id": "CommandPage",
+     "hash": "b5b51f2ec50aecc4"
+    },
+    {
+     "id": "CommandRotate",
+     "hash": "c342cd2b924471a8"
+    },
+    {
+     "id": "CommandFactorySprite.createMultiLine",
+     "hash": "2aab910415bc16ce"
+    },
+    {
+     "id": "CommandFactorySprite.createSingleLine",
+     "hash": "2aab910415bc16ce"
+    },
+    {
+     "id": "CommandSpriteBase64",
+     "hash": "dc527171bb06f4ff"
+    },
+    {
+     "id": "CommandSpriteMd5",
+     "hash": "62bfd33530828907"
+    },
+    {
+     "id": "CommandSpriteSvg",
+     "hash": "6b49f8d6f884e8fe"
+    },
+    {
+     "id": "CommandSpriteStdlib",
+     "hash": "9d5850930a199592"
+    },
+    {
+     "id": "CommandSpriteStdlibSvg",
+     "hash": "901b7b9f21790933"
+    },
+    {
+     "id": "CommandSpriteSvgMultiline",
+     "hash": "825ec8d0b205a386"
+    },
+    {
+     "id": "CommandSpriteFile",
+     "hash": "e743034807ab227d"
+    },
+    {
+     "id": "CommandStyleSingleLineCSS",
+     "hash": "683178f825313f35"
+    },
+    {
+     "id": "CommandStyleMultilinesCSS",
+     "hash": "e0d3e15b51d2d7e4"
+    },
+    {
+     "id": "CommandStyleImport",
+     "hash": "bf928b89ce16b4a5"
+    },
+    {
+     "id": "CommandScale",
+     "hash": "d37cc9ebb2077953"
+    },
+    {
+     "id": "CommandScaleWidthAndHeight",
+     "hash": "25cdb0d8666efd8a"
+    },
+    {
+     "id": "CommandScaleWidthOrHeight",
+     "hash": "f7f399b4141334b3"
+    },
+    {
+     "id": "CommandScaleMaxWidth",
+     "hash": "cdac560d860e0a32"
+    },
+    {
+     "id": "CommandScaleMaxHeight",
+     "hash": "2d7ffcbbeae0cf48"
+    },
+    {
+     "id": "CommandScaleMaxWidthAndHeight",
+     "hash": "3b3674c8c3a12033"
+    },
+    {
+     "id": "CommandHideEmptyDescription",
+     "hash": "9aad0ff4f5e917d5"
+    },
+    {
+     "id": "CommandHideShowByVisibility",
+     "hash": "c8a37b1fb371ab1b"
+    },
+    {
+     "id": "CommandHideShowByGender",
+     "hash": "2882da268bbf7baf"
+    },
+    {
+     "id": "CommandListSprite",
+     "hash": "d77976ec5891cbc7"
+    }
+   ]
+  },
+  {
+   "factory": "PSystemMathFactory",
+   "file": "math/PSystemMathFactory.java",
+   "hash": "0ac9e3a8c91c182a",
+   "commands": []
+  },
+  {
+   "factory": "PSystemLatexFactory",
+   "file": "math/PSystemLatexFactory.java",
+   "hash": "854472555f2fd677",
+   "commands": []
+  },
+  {
+   "factory": "PSystemCreoleFactory",
+   "file": "klimt/creole/legacy/PSystemCreoleFactory.java",
+   "hash": "53bf9747d2f00787",
+   "commands": []
+  },
+  {
+   "factory": "PSystemPathFactory",
+   "file": "eggs/PSystemPathFactory.java",
+   "hash": "45dd678b154a8fff",
+   "commands": []
+  },
+  {
+   "factory": "GanttDiagramFactory",
+   "file": "gantt/GanttDiagramFactory.java",
+   "hash": "bcfe53cdb1659a62",
+   "commands": [
+    {
+     "id": "CommandTitle",
+     "hash": "293d9ac287b95a14"
+    },
+    {
+     "id": "CommandMainframe",
+     "hash": "7d1ee3127a1fc60a"
+    },
+    {
+     "id": "CommandCaption",
+     "hash": "f75065d60d43263a"
+    },
+    {
+     "id": "CommandMultilinesCaption",
+     "hash": "949e8dd500846445"
+    },
+    {
+     "id": "CommandMultilinesTitle",
+     "hash": "2e6680ccd48b805e"
+    },
+    {
+     "id": "CommandMultilinesLegend",
+     "hash": "49f65aee855878ac"
+    },
+    {
+     "id": "CommandLegend",
+     "hash": "f63e96dda81d9b6a"
+    },
+    {
+     "id": "CommandFooter",
+     "hash": "91ab6e4e31284c30"
+    },
+    {
+     "id": "CommandMultilinesFooter",
+     "hash": "017d1defd4dfdf27"
+    },
+    {
+     "id": "CommandHeader",
+     "hash": "46937d3f2c63a189"
+    },
+    {
+     "id": "CommandMultilinesHeader",
+     "hash": "a451b5874ed1eed9"
+    },
+    {
+     "id": "CommandNamespaceSeparator",
+     "hash": "bdca03501763746f"
+    },
+    {
+     "id": "CommandNope",
+     "hash": "fb6de99880115675"
+    },
+    {
+     "id": "CommandPragma",
+     "hash": "a8358b5a56a9341f"
+    },
+    {
+     "id": "CommandAssumeTransparent",
+     "hash": "5c98730476a8eaae"
+    },
+    {
+     "id": "CommandSkinParam",
+     "hash": "d93b81911c1aec6d"
+    },
+    {
+     "id": "CommandSkinParamJaws",
+     "hash": "5785ed5967479031"
+    },
+    {
+     "id": "CommandSkinParamMultilines",
+     "hash": "78dbfebb46515405"
+    },
+    {
+     "id": "CommandSkin",
+     "hash": "22bcc81e46e1c71b"
+    },
+    {
+     "id": "CommandMinwidth",
+     "hash": "1c59edd5c4463bec"
+    },
+    {
+     "id": "CommandPage",
+     "hash": "b5b51f2ec50aecc4"
+    },
+    {
+     "id": "CommandRotate",
+     "hash": "c342cd2b924471a8"
+    },
+    {
+     "id": "CommandFactorySprite.createMultiLine",
+     "hash": "2aab910415bc16ce"
+    },
+    {
+     "id": "CommandFactorySprite.createSingleLine",
+     "hash": "2aab910415bc16ce"
+    },
+    {
+     "id": "CommandSpriteBase64",
+     "hash": "dc527171bb06f4ff"
+    },
+    {
+     "id": "CommandSpriteMd5",
+     "hash": "62bfd33530828907"
+    },
+    {
+     "id": "CommandSpriteSvg",
+     "hash": "6b49f8d6f884e8fe"
+    },
+    {
+     "id": "CommandSpriteStdlib",
+     "hash": "9d5850930a199592"
+    },
+    {
+     "id": "CommandSpriteStdlibSvg",
+     "hash": "901b7b9f21790933"
+    },
+    {
+     "id": "CommandSpriteSvgMultiline",
+     "hash": "825ec8d0b205a386"
+    },
+    {
+     "id": "CommandSpriteFile",
+     "hash": "e743034807ab227d"
+    },
+    {
+     "id": "CommandStyleSingleLineCSS",
+     "hash": "683178f825313f35"
+    },
+    {
+     "id": "CommandStyleMultilinesCSS",
+     "hash": "e0d3e15b51d2d7e4"
+    },
+    {
+     "id": "CommandStyleImport",
+     "hash": "bf928b89ce16b4a5"
+    },
+    {
+     "id": "CommandScale",
+     "hash": "d37cc9ebb2077953"
+    },
+    {
+     "id": "CommandScaleWidthAndHeight",
+     "hash": "25cdb0d8666efd8a"
+    },
+    {
+     "id": "CommandScaleWidthOrHeight",
+     "hash": "f7f399b4141334b3"
+    },
+    {
+     "id": "CommandScaleMaxWidth",
+     "hash": "cdac560d860e0a32"
+    },
+    {
+     "id": "CommandScaleMaxHeight",
+     "hash": "2d7ffcbbeae0cf48"
+    },
+    {
+     "id": "CommandScaleMaxWidthAndHeight",
+     "hash": "3b3674c8c3a12033"
+    },
+    {
+     "id": "NaturalGanttCommand",
+     "hash": "5d0044ddfe8e4cf1"
+    },
+    {
+     "id": "CommandGanttArrow",
+     "hash": "c4a861fb19a22515"
+    },
+    {
+     "id": "CommandGanttArrow2",
+     "hash": "bb632f50f1b99223"
+    },
+    {
+     "id": "CommandColorTask",
+     "hash": "784054fbda6e007c"
+    },
+    {
+     "id": "CommandSeparator",
+     "hash": "32aa2dd8c599a048"
+    },
+    {
+     "id": "CommandWeekNumberStrategy",
+     "hash": "6e72c03ce929b16a"
+    },
+    {
+     "id": "CommandGroupStart",
+     "hash": "2679cd8b1bf90bae"
+    },
+    {
+     "id": "CommandGroupEnd",
+     "hash": "b33f4cb7e67cb13f"
+    },
+    {
+     "id": "CommandLanguage",
+     "hash": "b8bc85331b402053"
+    },
+    {
+     "id": "CommandPrintScale",
+     "hash": "508e9e851c20f536"
+    },
+    {
+     "id": "CommandPrintBetween",
+     "hash": "8c90131fb023b7a5"
+    },
+    {
+     "id": "CommandNoteBottom",
+     "hash": "e7bc41135be7fc09"
+    },
+    {
+     "id": "CommandFootboxGantt",
+     "hash": "d7095db727132af0"
+    },
+    {
+     "id": "CommandLabelOnColumn",
+     "hash": "e87c58e3933cbc83"
+    },
+    {
+     "id": "CommandHideResourceName",
+     "hash": "35410089c638a7c2"
+    },
+    {
+     "id": "CommandHideResourceFootbox",
+     "hash": "6beaf6a7ddda0894"
+    },
+    {
+     "id": "CommandHideShowColumns",
+     "hash": "de8826afa48dc554"
+    },
+    {
+     "id": "CommandHideClosed",
+     "hash": "d0d83122c24af2a1"
+    },
+    {
+     "id": "CommandTaskCompleteDefault",
+     "hash": "f9ffea95e5d66bae"
+    }
+   ]
+  },
+  {
+   "factory": "FlowDiagramFactory",
+   "file": "flowdiagram/FlowDiagramFactory.java",
+   "hash": "02c3e6e34b908393",
+   "commands": [
+    {
+     "id": "CommandLineSimple",
+     "hash": "cf30467278d65eb0"
+    },
+    {
+     "id": "CommandLink",
+     "hash": "d8a42efc441d6a55"
+    }
+   ]
+  },
+  {
+   "factory": "PSystemDedicationFactory",
+   "file": "dedication/PSystemDedicationFactory.java",
+   "hash": "0ef592cacf04d675",
+   "commands": []
+  },
+  {
+   "factory": "TimingDiagramFactory",
+   "file": "timingdiagram/TimingDiagramFactory.java",
+   "hash": "13ce50889beae8f6",
+   "commands": [
+    {
+     "id": "CommandTitle",
+     "hash": "293d9ac287b95a14"
+    },
+    {
+     "id": "CommandMainframe",
+     "hash": "7d1ee3127a1fc60a"
+    },
+    {
+     "id": "CommandCaption",
+     "hash": "f75065d60d43263a"
+    },
+    {
+     "id": "CommandMultilinesCaption",
+     "hash": "949e8dd500846445"
+    },
+    {
+     "id": "CommandMultilinesTitle",
+     "hash": "2e6680ccd48b805e"
+    },
+    {
+     "id": "CommandMultilinesLegend",
+     "hash": "49f65aee855878ac"
+    },
+    {
+     "id": "CommandLegend",
+     "hash": "f63e96dda81d9b6a"
+    },
+    {
+     "id": "CommandFooter",
+     "hash": "91ab6e4e31284c30"
+    },
+    {
+     "id": "CommandMultilinesFooter",
+     "hash": "017d1defd4dfdf27"
+    },
+    {
+     "id": "CommandHeader",
+     "hash": "46937d3f2c63a189"
+    },
+    {
+     "id": "CommandMultilinesHeader",
+     "hash": "a451b5874ed1eed9"
+    },
+    {
+     "id": "CommandNamespaceSeparator",
+     "hash": "bdca03501763746f"
+    },
+    {
+     "id": "CommandNope",
+     "hash": "fb6de99880115675"
+    },
+    {
+     "id": "CommandPragma",
+     "hash": "a8358b5a56a9341f"
+    },
+    {
+     "id": "CommandAssumeTransparent",
+     "hash": "5c98730476a8eaae"
+    },
+    {
+     "id": "CommandSkinParam",
+     "hash": "d93b81911c1aec6d"
+    },
+    {
+     "id": "CommandSkinParamJaws",
+     "hash": "5785ed5967479031"
+    },
+    {
+     "id": "CommandSkinParamMultilines",
+     "hash": "78dbfebb46515405"
+    },
+    {
+     "id": "CommandSkin",
+     "hash": "22bcc81e46e1c71b"
+    },
+    {
+     "id": "CommandMinwidth",
+     "hash": "1c59edd5c4463bec"
+    },
+    {
+     "id": "CommandPage",
+     "hash": "b5b51f2ec50aecc4"
+    },
+    {
+     "id": "CommandRotate",
+     "hash": "c342cd2b924471a8"
+    },
+    {
+     "id": "CommandFactorySprite.createMultiLine",
+     "hash": "2aab910415bc16ce"
+    },
+    {
+     "id": "CommandFactorySprite.createSingleLine",
+     "hash": "2aab910415bc16ce"
+    },
+    {
+     "id": "CommandSpriteBase64",
+     "hash": "dc527171bb06f4ff"
+    },
+    {
+     "id": "CommandSpriteMd5",
+     "hash": "62bfd33530828907"
+    },
+    {
+     "id": "CommandSpriteSvg",
+     "hash": "6b49f8d6f884e8fe"
+    },
+    {
+     "id": "CommandSpriteStdlib",
+     "hash": "9d5850930a199592"
+    },
+    {
+     "id": "CommandSpriteStdlibSvg",
+     "hash": "901b7b9f21790933"
+    },
+    {
+     "id": "CommandSpriteSvgMultiline",
+     "hash": "825ec8d0b205a386"
+    },
+    {
+     "id": "CommandSpriteFile",
+     "hash": "e743034807ab227d"
+    },
+    {
+     "id": "CommandStyleSingleLineCSS",
+     "hash": "683178f825313f35"
+    },
+    {
+     "id": "CommandStyleMultilinesCSS",
+     "hash": "e0d3e15b51d2d7e4"
+    },
+    {
+     "id": "CommandStyleImport",
+     "hash": "bf928b89ce16b4a5"
+    },
+    {
+     "id": "CommandScale",
+     "hash": "d37cc9ebb2077953"
+    },
+    {
+     "id": "CommandScaleWidthAndHeight",
+     "hash": "25cdb0d8666efd8a"
+    },
+    {
+     "id": "CommandScaleWidthOrHeight",
+     "hash": "f7f399b4141334b3"
+    },
+    {
+     "id": "CommandScaleMaxWidth",
+     "hash": "cdac560d860e0a32"
+    },
+    {
+     "id": "CommandScaleMaxHeight",
+     "hash": "2d7ffcbbeae0cf48"
+    },
+    {
+     "id": "CommandScaleMaxWidthAndHeight",
+     "hash": "3b3674c8c3a12033"
+    },
+    {
+     "id": "CommandHideEmptyDescription",
+     "hash": "9aad0ff4f5e917d5"
+    },
+    {
+     "id": "CommandHideShowByVisibility",
+     "hash": "c8a37b1fb371ab1b"
+    },
+    {
+     "id": "CommandHideShowByGender",
+     "hash": "2882da268bbf7baf"
+    },
+    {
+     "id": "CommandFootboxIgnored",
+     "hash": "239aec35d06e8bc5"
+    },
+    {
+     "id": "CommandRobust",
+     "hash": "af035ad077636762"
+    },
+    {
+     "id": "CommandConcise",
+     "hash": "856731ef9c259fce"
+    },
+    {
+     "id": "CommandRectangle",
+     "hash": "427c26c06cdaede3"
+    },
+    {
+     "id": "CommandClock",
+     "hash": "83df7479724b3ed8"
+    },
+    {
+     "id": "CommandAnalog",
+     "hash": "46c95588a9375c30"
+    },
+    {
+     "id": "CommandDigital",
+     "hash": "b7181f3e14b79cdd"
+    },
+    {
+     "id": "CommandBinary",
+     "hash": "f5d4d84aa36fb216"
+    },
+    {
+     "id": "CommandDefineStateShort",
+     "hash": "23a1027396b8d1f0"
+    },
+    {
+     "id": "CommandDefineStateLong",
+     "hash": "bfea4bb4db82f305"
+    },
+    {
+     "id": "CommandChangeStateByPlayerCode",
+     "hash": "50dacfb4d05f9f4e"
+    },
+    {
+     "id": "CommandChangeStateByTime",
+     "hash": "b09e99b117d80b05"
+    },
+    {
+     "id": "CommandAtTime",
+     "hash": "50dafcdb268a575c"
+    },
+    {
+     "id": "CommandAtPlayer",
+     "hash": "a5b822f50cc62277"
+    },
+    {
+     "id": "CommandTimeMessage",
+     "hash": "4a1f12cdf89e08f7"
+    },
+    {
+     "id": "CommandNote",
+     "hash": "f7c9239cd609d4f7"
+    },
+    {
+     "id": "CommandNoteLong",
+     "hash": "af9ec96a829423a6"
+    },
+    {
+     "id": "CommandConstraint",
+     "hash": "ee37a368245ad5ff"
+    },
+    {
+     "id": "CommandScalePixel",
+     "hash": "8afac629df6e176e"
+    },
+    {
+     "id": "CommandHideTimeAxis",
+     "hash": "2673f594ee79cc64"
+    },
+    {
+     "id": "CommandTimeAxisUnit",
+     "hash": "b2adbc444b4182d3"
+    },
+    {
+     "id": "CommandHighlight",
+     "hash": "2461a66fbd3bae59"
+    },
+    {
+     "id": "CommandBreak",
+     "hash": "3fb1dc3494b43804"
+    },
+    {
+     "id": "CommandModeCompact",
+     "hash": "2aafbd8cc1adfee3"
+    },
+    {
+     "id": "CommandTicks",
+     "hash": "f657979e2da83fad"
+    },
+    {
+     "id": "CommandPixelHeight",
+     "hash": "eed17f90bfb39f5b"
+    },
+    {
+     "id": "CommandUseDateFormat",
+     "hash": "058815bc2c9a216b"
+    }
+   ]
+  },
+  {
+   "factory": "HelpFactory",
+   "file": "help/HelpFactory.java",
+   "hash": "ed2f5ddba20ffada",
+   "commands": [
+    {
+     "id": "CommandHelpColor",
+     "hash": "4eb901690021e28e"
+    },
+    {
+     "id": "CommandHelpFont",
+     "hash": "e2c1ca0216584fce"
+    },
+    {
+     "id": "CommandHelpKeyword",
+     "hash": "7c66c9fcfabb63c4"
+    },
+    {
+     "id": "CommandHelpType",
+     "hash": "e7166c228bfb9052"
+    },
+    {
+     "id": "CommandHelpTheme",
+     "hash": "e3ccf131a051e665"
+    }
+   ]
+  },
+  {
+   "factory": "WireDiagramFactory",
+   "file": "wire/WireDiagramFactory.java",
+   "hash": "856237f81c7d83be",
+   "commands": [
+    {
+     "id": "CommandTitle",
+     "hash": "293d9ac287b95a14"
+    },
+    {
+     "id": "CommandMainframe",
+     "hash": "7d1ee3127a1fc60a"
+    },
+    {
+     "id": "CommandCaption",
+     "hash": "f75065d60d43263a"
+    },
+    {
+     "id": "CommandMultilinesCaption",
+     "hash": "949e8dd500846445"
+    },
+    {
+     "id": "CommandMultilinesTitle",
+     "hash": "2e6680ccd48b805e"
+    },
+    {
+     "id": "CommandMultilinesLegend",
+     "hash": "49f65aee855878ac"
+    },
+    {
+     "id": "CommandLegend",
+     "hash": "f63e96dda81d9b6a"
+    },
+    {
+     "id": "CommandFooter",
+     "hash": "91ab6e4e31284c30"
+    },
+    {
+     "id": "CommandMultilinesFooter",
+     "hash": "017d1defd4dfdf27"
+    },
+    {
+     "id": "CommandHeader",
+     "hash": "46937d3f2c63a189"
+    },
+    {
+     "id": "CommandMultilinesHeader",
+     "hash": "a451b5874ed1eed9"
+    },
+    {
+     "id": "CommandNamespaceSeparator",
+     "hash": "bdca03501763746f"
+    },
+    {
+     "id": "CommandNope",
+     "hash": "fb6de99880115675"
+    },
+    {
+     "id": "CommandPragma",
+     "hash": "a8358b5a56a9341f"
+    },
+    {
+     "id": "CommandAssumeTransparent",
+     "hash": "5c98730476a8eaae"
+    },
+    {
+     "id": "CommandSkinParam",
+     "hash": "d93b81911c1aec6d"
+    },
+    {
+     "id": "CommandSkinParamJaws",
+     "hash": "5785ed5967479031"
+    },
+    {
+     "id": "CommandSkinParamMultilines",
+     "hash": "78dbfebb46515405"
+    },
+    {
+     "id": "CommandSkin",
+     "hash": "22bcc81e46e1c71b"
+    },
+    {
+     "id": "CommandMinwidth",
+     "hash": "1c59edd5c4463bec"
+    },
+    {
+     "id": "CommandPage",
+     "hash": "b5b51f2ec50aecc4"
+    },
+    {
+     "id": "CommandRotate",
+     "hash": "c342cd2b924471a8"
+    },
+    {
+     "id": "CommandFactorySprite.createMultiLine",
+     "hash": "2aab910415bc16ce"
+    },
+    {
+     "id": "CommandFactorySprite.createSingleLine",
+     "hash": "2aab910415bc16ce"
+    },
+    {
+     "id": "CommandSpriteBase64",
+     "hash": "dc527171bb06f4ff"
+    },
+    {
+     "id": "CommandSpriteMd5",
+     "hash": "62bfd33530828907"
+    },
+    {
+     "id": "CommandSpriteSvg",
+     "hash": "6b49f8d6f884e8fe"
+    },
+    {
+     "id": "CommandSpriteStdlib",
+     "hash": "9d5850930a199592"
+    },
+    {
+     "id": "CommandSpriteStdlibSvg",
+     "hash": "901b7b9f21790933"
+    },
+    {
+     "id": "CommandSpriteSvgMultiline",
+     "hash": "825ec8d0b205a386"
+    },
+    {
+     "id": "CommandSpriteFile",
+     "hash": "e743034807ab227d"
+    },
+    {
+     "id": "CommandStyleSingleLineCSS",
+     "hash": "683178f825313f35"
+    },
+    {
+     "id": "CommandStyleMultilinesCSS",
+     "hash": "e0d3e15b51d2d7e4"
+    },
+    {
+     "id": "CommandStyleImport",
+     "hash": "bf928b89ce16b4a5"
+    },
+    {
+     "id": "CommandScale",
+     "hash": "d37cc9ebb2077953"
+    },
+    {
+     "id": "CommandScaleWidthAndHeight",
+     "hash": "25cdb0d8666efd8a"
+    },
+    {
+     "id": "CommandScaleWidthOrHeight",
+     "hash": "f7f399b4141334b3"
+    },
+    {
+     "id": "CommandScaleMaxWidth",
+     "hash": "cdac560d860e0a32"
+    },
+    {
+     "id": "CommandScaleMaxHeight",
+     "hash": "2d7ffcbbeae0cf48"
+    },
+    {
+     "id": "CommandScaleMaxWidthAndHeight",
+     "hash": "3b3674c8c3a12033"
+    },
+    {
+     "id": "CommandHideEmptyDescription",
+     "hash": "9aad0ff4f5e917d5"
+    },
+    {
+     "id": "CommandHideShowByVisibility",
+     "hash": "c8a37b1fb371ab1b"
+    },
+    {
+     "id": "CommandHideShowByGender",
+     "hash": "2882da268bbf7baf"
+    },
+    {
+     "id": "CommandComponent",
+     "hash": "4ac89cfde5b97b5d"
+    },
+    {
+     "id": "CommandSpot",
+     "hash": "3c5bc6311bf6fd3a"
+    },
+    {
+     "id": "CommandGoto",
+     "hash": "2a038129eee1adb7"
+    },
+    {
+     "id": "CommandMove",
+     "hash": "05ba5a55d9126b43"
+    },
+    {
+     "id": "CommandWLink",
+     "hash": "89ccd58783b9813a"
+    },
+    {
+     "id": "CommandNewColumn",
+     "hash": "4773b3587da19d38"
+    },
+    {
+     "id": "CommandPrint",
+     "hash": "a3c7d14fd581f0e5"
+    }
+   ]
+  },
+  {
+   "factory": "JsonDiagramFactory",
+   "file": "jsondiagram/JsonDiagramFactory.java",
+   "hash": "e7af5967d5053a75",
+   "commands": []
+  },
+  {
+   "factory": "GitDiagramFactory",
+   "file": "gitlog/GitDiagramFactory.java",
+   "hash": "e3ff587cf550cd01",
+   "commands": []
+  },
+  {
+   "factory": "FilesDiagramFactory",
+   "file": "filesdiagram/FilesDiagramFactory.java",
+   "hash": "d6666084c16a8be3",
+   "commands": []
+  },
+  {
+   "factory": "BoardDiagramFactory",
+   "file": "board/BoardDiagramFactory.java",
+   "hash": "2c3d0336459bfe06",
+   "commands": [
+    {
+     "id": "CommandTitle",
+     "hash": "293d9ac287b95a14"
+    },
+    {
+     "id": "CommandMainframe",
+     "hash": "7d1ee3127a1fc60a"
+    },
+    {
+     "id": "CommandCaption",
+     "hash": "f75065d60d43263a"
+    },
+    {
+     "id": "CommandMultilinesCaption",
+     "hash": "949e8dd500846445"
+    },
+    {
+     "id": "CommandMultilinesTitle",
+     "hash": "2e6680ccd48b805e"
+    },
+    {
+     "id": "CommandMultilinesLegend",
+     "hash": "49f65aee855878ac"
+    },
+    {
+     "id": "CommandLegend",
+     "hash": "f63e96dda81d9b6a"
+    },
+    {
+     "id": "CommandFooter",
+     "hash": "91ab6e4e31284c30"
+    },
+    {
+     "id": "CommandMultilinesFooter",
+     "hash": "017d1defd4dfdf27"
+    },
+    {
+     "id": "CommandHeader",
+     "hash": "46937d3f2c63a189"
+    },
+    {
+     "id": "CommandMultilinesHeader",
+     "hash": "a451b5874ed1eed9"
+    },
+    {
+     "id": "CommandNamespaceSeparator",
+     "hash": "bdca03501763746f"
+    },
+    {
+     "id": "CommandNope",
+     "hash": "fb6de99880115675"
+    },
+    {
+     "id": "CommandPragma",
+     "hash": "a8358b5a56a9341f"
+    },
+    {
+     "id": "CommandAssumeTransparent",
+     "hash": "5c98730476a8eaae"
+    },
+    {
+     "id": "CommandSkinParam",
+     "hash": "d93b81911c1aec6d"
+    },
+    {
+     "id": "CommandSkinParamJaws",
+     "hash": "5785ed5967479031"
+    },
+    {
+     "id": "CommandSkinParamMultilines",
+     "hash": "78dbfebb46515405"
+    },
+    {
+     "id": "CommandSkin",
+     "hash": "22bcc81e46e1c71b"
+    },
+    {
+     "id": "CommandMinwidth",
+     "hash": "1c59edd5c4463bec"
+    },
+    {
+     "id": "CommandPage",
+     "hash": "b5b51f2ec50aecc4"
+    },
+    {
+     "id": "CommandRotate",
+     "hash": "c342cd2b924471a8"
+    },
+    {
+     "id": "CommandFactorySprite.createMultiLine",
+     "hash": "2aab910415bc16ce"
+    },
+    {
+     "id": "CommandFactorySprite.createSingleLine",
+     "hash": "2aab910415bc16ce"
+    },
+    {
+     "id": "CommandSpriteBase64",
+     "hash": "dc527171bb06f4ff"
+    },
+    {
+     "id": "CommandSpriteMd5",
+     "hash": "62bfd33530828907"
+    },
+    {
+     "id": "CommandSpriteSvg",
+     "hash": "6b49f8d6f884e8fe"
+    },
+    {
+     "id": "CommandSpriteStdlib",
+     "hash": "9d5850930a199592"
+    },
+    {
+     "id": "CommandSpriteStdlibSvg",
+     "hash": "901b7b9f21790933"
+    },
+    {
+     "id": "CommandSpriteSvgMultiline",
+     "hash": "825ec8d0b205a386"
+    },
+    {
+     "id": "CommandSpriteFile",
+     "hash": "e743034807ab227d"
+    },
+    {
+     "id": "CommandStyleSingleLineCSS",
+     "hash": "683178f825313f35"
+    },
+    {
+     "id": "CommandStyleMultilinesCSS",
+     "hash": "e0d3e15b51d2d7e4"
+    },
+    {
+     "id": "CommandStyleImport",
+     "hash": "bf928b89ce16b4a5"
+    },
+    {
+     "id": "CommandScale",
+     "hash": "d37cc9ebb2077953"
+    },
+    {
+     "id": "CommandScaleWidthAndHeight",
+     "hash": "25cdb0d8666efd8a"
+    },
+    {
+     "id": "CommandScaleWidthOrHeight",
+     "hash": "f7f399b4141334b3"
+    },
+    {
+     "id": "CommandScaleMaxWidth",
+     "hash": "cdac560d860e0a32"
+    },
+    {
+     "id": "CommandScaleMaxHeight",
+     "hash": "2d7ffcbbeae0cf48"
+    },
+    {
+     "id": "CommandScaleMaxWidthAndHeight",
+     "hash": "3b3674c8c3a12033"
+    },
+    {
+     "id": "CommandHideEmptyDescription",
+     "hash": "9aad0ff4f5e917d5"
+    },
+    {
+     "id": "CommandHideShowByVisibility",
+     "hash": "c8a37b1fb371ab1b"
+    },
+    {
+     "id": "CommandHideShowByGender",
+     "hash": "2882da268bbf7baf"
+    },
+    {
+     "id": "CommandBoardPlus",
+     "hash": "8e22f3b5c9dfe153"
+    }
+   ]
+  },
+  {
+   "factory": "YamlDiagramFactory",
+   "file": "yaml/YamlDiagramFactory.java",
+   "hash": "0418880b77b916b1",
+   "commands": []
+  },
+  {
+   "factory": "HclDiagramFactory",
+   "file": "hcl/HclDiagramFactory.java",
+   "hash": "38c79a46b2b2b23a",
+   "commands": []
+  },
+  {
+   "factory": "PSystemEbnfFactory",
+   "file": "ebnf/PSystemEbnfFactory.java",
+   "hash": "e57dbf2614cb9ee8",
+   "commands": [
+    {
+     "id": "CommandTitle",
+     "hash": "293d9ac287b95a14"
+    },
+    {
+     "id": "CommandMainframe",
+     "hash": "7d1ee3127a1fc60a"
+    },
+    {
+     "id": "CommandCaption",
+     "hash": "f75065d60d43263a"
+    },
+    {
+     "id": "CommandMultilinesCaption",
+     "hash": "949e8dd500846445"
+    },
+    {
+     "id": "CommandMultilinesTitle",
+     "hash": "2e6680ccd48b805e"
+    },
+    {
+     "id": "CommandMultilinesLegend",
+     "hash": "49f65aee855878ac"
+    },
+    {
+     "id": "CommandLegend",
+     "hash": "f63e96dda81d9b6a"
+    },
+    {
+     "id": "CommandFooter",
+     "hash": "91ab6e4e31284c30"
+    },
+    {
+     "id": "CommandMultilinesFooter",
+     "hash": "017d1defd4dfdf27"
+    },
+    {
+     "id": "CommandHeader",
+     "hash": "46937d3f2c63a189"
+    },
+    {
+     "id": "CommandMultilinesHeader",
+     "hash": "a451b5874ed1eed9"
+    },
+    {
+     "id": "CommandNamespaceSeparator",
+     "hash": "bdca03501763746f"
+    },
+    {
+     "id": "CommandNope",
+     "hash": "fb6de99880115675"
+    },
+    {
+     "id": "CommandPragma",
+     "hash": "a8358b5a56a9341f"
+    },
+    {
+     "id": "CommandAssumeTransparent",
+     "hash": "5c98730476a8eaae"
+    },
+    {
+     "id": "CommandSkinParam",
+     "hash": "d93b81911c1aec6d"
+    },
+    {
+     "id": "CommandSkinParamJaws",
+     "hash": "5785ed5967479031"
+    },
+    {
+     "id": "CommandSkinParamMultilines",
+     "hash": "78dbfebb46515405"
+    },
+    {
+     "id": "CommandSkin",
+     "hash": "22bcc81e46e1c71b"
+    },
+    {
+     "id": "CommandMinwidth",
+     "hash": "1c59edd5c4463bec"
+    },
+    {
+     "id": "CommandPage",
+     "hash": "b5b51f2ec50aecc4"
+    },
+    {
+     "id": "CommandRotate",
+     "hash": "c342cd2b924471a8"
+    },
+    {
+     "id": "CommandFactorySprite.createMultiLine",
+     "hash": "2aab910415bc16ce"
+    },
+    {
+     "id": "CommandFactorySprite.createSingleLine",
+     "hash": "2aab910415bc16ce"
+    },
+    {
+     "id": "CommandSpriteBase64",
+     "hash": "dc527171bb06f4ff"
+    },
+    {
+     "id": "CommandSpriteMd5",
+     "hash": "62bfd33530828907"
+    },
+    {
+     "id": "CommandSpriteSvg",
+     "hash": "6b49f8d6f884e8fe"
+    },
+    {
+     "id": "CommandSpriteStdlib",
+     "hash": "9d5850930a199592"
+    },
+    {
+     "id": "CommandSpriteStdlibSvg",
+     "hash": "901b7b9f21790933"
+    },
+    {
+     "id": "CommandSpriteSvgMultiline",
+     "hash": "825ec8d0b205a386"
+    },
+    {
+     "id": "CommandSpriteFile",
+     "hash": "e743034807ab227d"
+    },
+    {
+     "id": "CommandStyleSingleLineCSS",
+     "hash": "683178f825313f35"
+    },
+    {
+     "id": "CommandStyleMultilinesCSS",
+     "hash": "e0d3e15b51d2d7e4"
+    },
+    {
+     "id": "CommandStyleImport",
+     "hash": "bf928b89ce16b4a5"
+    },
+    {
+     "id": "CommandScale",
+     "hash": "d37cc9ebb2077953"
+    },
+    {
+     "id": "CommandScaleWidthAndHeight",
+     "hash": "25cdb0d8666efd8a"
+    },
+    {
+     "id": "CommandScaleWidthOrHeight",
+     "hash": "f7f399b4141334b3"
+    },
+    {
+     "id": "CommandScaleMaxWidth",
+     "hash": "cdac560d860e0a32"
+    },
+    {
+     "id": "CommandScaleMaxHeight",
+     "hash": "2d7ffcbbeae0cf48"
+    },
+    {
+     "id": "CommandScaleMaxWidthAndHeight",
+     "hash": "3b3674c8c3a12033"
+    },
+    {
+     "id": "CommandHideEmptyDescription",
+     "hash": "9aad0ff4f5e917d5"
+    },
+    {
+     "id": "CommandHideShowByVisibility",
+     "hash": "c8a37b1fb371ab1b"
+    },
+    {
+     "id": "CommandHideShowByGender",
+     "hash": "2882da268bbf7baf"
+    },
+    {
+     "id": "UBrexCommandComment",
+     "hash": "af1ff5c6908ecafd"
+    },
+    {
+     "id": "CommandCommentMultilines2",
+     "hash": "fd760ab5f8aa84c3"
+    },
+    {
+     "id": "CommandCommentMultilines",
+     "hash": "dea247c79bc22068"
+    },
+    {
+     "id": "CommandEBnfSingleLine",
+     "hash": "4c7d1e9e2254c349"
+    },
+    {
+     "id": "UBrexCommandEbnfMultilines",
+     "hash": "240a384011e1d16c"
+    }
+   ]
+  },
+  {
+   "factory": "PSystemRegexFactory",
+   "file": "regexdiagram/PSystemRegexFactory.java",
+   "hash": "52852a88a371e322",
+   "commands": [
+    {
+     "id": "CommandTitle",
+     "hash": "293d9ac287b95a14"
+    },
+    {
+     "id": "CommandMainframe",
+     "hash": "7d1ee3127a1fc60a"
+    },
+    {
+     "id": "CommandCaption",
+     "hash": "f75065d60d43263a"
+    },
+    {
+     "id": "CommandMultilinesCaption",
+     "hash": "949e8dd500846445"
+    },
+    {
+     "id": "CommandMultilinesTitle",
+     "hash": "2e6680ccd48b805e"
+    },
+    {
+     "id": "CommandMultilinesLegend",
+     "hash": "49f65aee855878ac"
+    },
+    {
+     "id": "CommandLegend",
+     "hash": "f63e96dda81d9b6a"
+    },
+    {
+     "id": "CommandFooter",
+     "hash": "91ab6e4e31284c30"
+    },
+    {
+     "id": "CommandMultilinesFooter",
+     "hash": "017d1defd4dfdf27"
+    },
+    {
+     "id": "CommandHeader",
+     "hash": "46937d3f2c63a189"
+    },
+    {
+     "id": "CommandMultilinesHeader",
+     "hash": "a451b5874ed1eed9"
+    },
+    {
+     "id": "CommandNamespaceSeparator",
+     "hash": "bdca03501763746f"
+    },
+    {
+     "id": "CommandNope",
+     "hash": "fb6de99880115675"
+    },
+    {
+     "id": "CommandPragma",
+     "hash": "a8358b5a56a9341f"
+    },
+    {
+     "id": "CommandAssumeTransparent",
+     "hash": "5c98730476a8eaae"
+    },
+    {
+     "id": "CommandSkinParam",
+     "hash": "d93b81911c1aec6d"
+    },
+    {
+     "id": "CommandSkinParamJaws",
+     "hash": "5785ed5967479031"
+    },
+    {
+     "id": "CommandSkinParamMultilines",
+     "hash": "78dbfebb46515405"
+    },
+    {
+     "id": "CommandSkin",
+     "hash": "22bcc81e46e1c71b"
+    },
+    {
+     "id": "CommandMinwidth",
+     "hash": "1c59edd5c4463bec"
+    },
+    {
+     "id": "CommandPage",
+     "hash": "b5b51f2ec50aecc4"
+    },
+    {
+     "id": "CommandRotate",
+     "hash": "c342cd2b924471a8"
+    },
+    {
+     "id": "CommandFactorySprite.createMultiLine",
+     "hash": "2aab910415bc16ce"
+    },
+    {
+     "id": "CommandFactorySprite.createSingleLine",
+     "hash": "2aab910415bc16ce"
+    },
+    {
+     "id": "CommandSpriteBase64",
+     "hash": "dc527171bb06f4ff"
+    },
+    {
+     "id": "CommandSpriteMd5",
+     "hash": "62bfd33530828907"
+    },
+    {
+     "id": "CommandSpriteSvg",
+     "hash": "6b49f8d6f884e8fe"
+    },
+    {
+     "id": "CommandSpriteStdlib",
+     "hash": "9d5850930a199592"
+    },
+    {
+     "id": "CommandSpriteStdlibSvg",
+     "hash": "901b7b9f21790933"
+    },
+    {
+     "id": "CommandSpriteSvgMultiline",
+     "hash": "825ec8d0b205a386"
+    },
+    {
+     "id": "CommandSpriteFile",
+     "hash": "e743034807ab227d"
+    },
+    {
+     "id": "CommandStyleSingleLineCSS",
+     "hash": "683178f825313f35"
+    },
+    {
+     "id": "CommandStyleMultilinesCSS",
+     "hash": "e0d3e15b51d2d7e4"
+    },
+    {
+     "id": "CommandStyleImport",
+     "hash": "bf928b89ce16b4a5"
+    },
+    {
+     "id": "CommandScale",
+     "hash": "d37cc9ebb2077953"
+    },
+    {
+     "id": "CommandScaleWidthAndHeight",
+     "hash": "25cdb0d8666efd8a"
+    },
+    {
+     "id": "CommandScaleWidthOrHeight",
+     "hash": "f7f399b4141334b3"
+    },
+    {
+     "id": "CommandScaleMaxWidth",
+     "hash": "cdac560d860e0a32"
+    },
+    {
+     "id": "CommandScaleMaxHeight",
+     "hash": "2d7ffcbbeae0cf48"
+    },
+    {
+     "id": "CommandScaleMaxWidthAndHeight",
+     "hash": "3b3674c8c3a12033"
+    },
+    {
+     "id": "CommandHideEmptyDescription",
+     "hash": "9aad0ff4f5e917d5"
+    },
+    {
+     "id": "CommandHideShowByVisibility",
+     "hash": "c8a37b1fb371ab1b"
+    },
+    {
+     "id": "CommandHideShowByGender",
+     "hash": "2882da268bbf7baf"
+    },
+    {
+     "id": "CommandRegexfSingleLine",
+     "hash": "c53cd74e1518705a"
+    }
+   ]
+  },
+  {
+   "factory": "ChenEerDiagramFactory",
+   "file": "cheneer/ChenEerDiagramFactory.java",
+   "hash": "85ab806a689b2570",
+   "commands": [
+    {
+     "id": "CommandTitle",
+     "hash": "293d9ac287b95a14"
+    },
+    {
+     "id": "CommandMainframe",
+     "hash": "7d1ee3127a1fc60a"
+    },
+    {
+     "id": "CommandCaption",
+     "hash": "f75065d60d43263a"
+    },
+    {
+     "id": "CommandMultilinesCaption",
+     "hash": "949e8dd500846445"
+    },
+    {
+     "id": "CommandMultilinesTitle",
+     "hash": "2e6680ccd48b805e"
+    },
+    {
+     "id": "CommandMultilinesLegend",
+     "hash": "49f65aee855878ac"
+    },
+    {
+     "id": "CommandLegend",
+     "hash": "f63e96dda81d9b6a"
+    },
+    {
+     "id": "CommandFooter",
+     "hash": "91ab6e4e31284c30"
+    },
+    {
+     "id": "CommandMultilinesFooter",
+     "hash": "017d1defd4dfdf27"
+    },
+    {
+     "id": "CommandHeader",
+     "hash": "46937d3f2c63a189"
+    },
+    {
+     "id": "CommandMultilinesHeader",
+     "hash": "a451b5874ed1eed9"
+    },
+    {
+     "id": "CommandNamespaceSeparator",
+     "hash": "bdca03501763746f"
+    },
+    {
+     "id": "CommandNope",
+     "hash": "fb6de99880115675"
+    },
+    {
+     "id": "CommandPragma",
+     "hash": "a8358b5a56a9341f"
+    },
+    {
+     "id": "CommandAssumeTransparent",
+     "hash": "5c98730476a8eaae"
+    },
+    {
+     "id": "CommandSkinParam",
+     "hash": "d93b81911c1aec6d"
+    },
+    {
+     "id": "CommandSkinParamJaws",
+     "hash": "5785ed5967479031"
+    },
+    {
+     "id": "CommandSkinParamMultilines",
+     "hash": "78dbfebb46515405"
+    },
+    {
+     "id": "CommandSkin",
+     "hash": "22bcc81e46e1c71b"
+    },
+    {
+     "id": "CommandMinwidth",
+     "hash": "1c59edd5c4463bec"
+    },
+    {
+     "id": "CommandPage",
+     "hash": "b5b51f2ec50aecc4"
+    },
+    {
+     "id": "CommandRotate",
+     "hash": "c342cd2b924471a8"
+    },
+    {
+     "id": "CommandFactorySprite.createMultiLine",
+     "hash": "2aab910415bc16ce"
+    },
+    {
+     "id": "CommandFactorySprite.createSingleLine",
+     "hash": "2aab910415bc16ce"
+    },
+    {
+     "id": "CommandSpriteBase64",
+     "hash": "dc527171bb06f4ff"
+    },
+    {
+     "id": "CommandSpriteMd5",
+     "hash": "62bfd33530828907"
+    },
+    {
+     "id": "CommandSpriteSvg",
+     "hash": "6b49f8d6f884e8fe"
+    },
+    {
+     "id": "CommandSpriteStdlib",
+     "hash": "9d5850930a199592"
+    },
+    {
+     "id": "CommandSpriteStdlibSvg",
+     "hash": "901b7b9f21790933"
+    },
+    {
+     "id": "CommandSpriteSvgMultiline",
+     "hash": "825ec8d0b205a386"
+    },
+    {
+     "id": "CommandSpriteFile",
+     "hash": "e743034807ab227d"
+    },
+    {
+     "id": "CommandStyleSingleLineCSS",
+     "hash": "683178f825313f35"
+    },
+    {
+     "id": "CommandStyleMultilinesCSS",
+     "hash": "e0d3e15b51d2d7e4"
+    },
+    {
+     "id": "CommandStyleImport",
+     "hash": "bf928b89ce16b4a5"
+    },
+    {
+     "id": "CommandScale",
+     "hash": "d37cc9ebb2077953"
+    },
+    {
+     "id": "CommandScaleWidthAndHeight",
+     "hash": "25cdb0d8666efd8a"
+    },
+    {
+     "id": "CommandScaleWidthOrHeight",
+     "hash": "f7f399b4141334b3"
+    },
+    {
+     "id": "CommandScaleMaxWidth",
+     "hash": "cdac560d860e0a32"
+    },
+    {
+     "id": "CommandScaleMaxHeight",
+     "hash": "2d7ffcbbeae0cf48"
+    },
+    {
+     "id": "CommandScaleMaxWidthAndHeight",
+     "hash": "3b3674c8c3a12033"
+    },
+    {
+     "id": "CommandHideEmptyDescription",
+     "hash": "9aad0ff4f5e917d5"
+    },
+    {
+     "id": "CommandHideShowByVisibility",
+     "hash": "c8a37b1fb371ab1b"
+    },
+    {
+     "id": "CommandHideShowByGender",
+     "hash": "2882da268bbf7baf"
+    },
+    {
+     "id": "CommandRankDir",
+     "hash": "f83b11a182818fc4"
+    },
+    {
+     "id": "CommandCreateEntity",
+     "hash": "84d6519d6be034f4"
+    },
+    {
+     "id": "CommandCreateAttribute",
+     "hash": "6afb23c9d76ec50a"
+    },
+    {
+     "id": "CommandAssociate",
+     "hash": "6d83292ef54195d2"
+    },
+    {
+     "id": "CommandEndGroup",
+     "hash": "af3daa45c10051d4"
+    },
+    {
+     "id": "CommandSimpleSubclass",
+     "hash": "629ce35bfb44176e"
+    },
+    {
+     "id": "CommandMultiSubclass",
+     "hash": "6b5e3666e020f7cf"
+    }
+   ]
+  },
+  {
+   "factory": "CrashDiagramFactory",
+   "file": "crash/CrashDiagramFactory.java",
+   "hash": "a1bdbbfd87a7a22b",
+   "commands": [
+    {
+     "id": "CommandSelectCrash",
+     "hash": "20d631fd7f9313a9"
+    },
+    {
+     "id": "CommandCrashAny",
+     "hash": "8ff0f889d574b30e"
+    }
+   ]
+  }
+ ],
+ "diagramTypes": [
+  "SEQUENCE",
+  "STATE",
+  "CLASS",
+  "OBJECT",
+  "ACTIVITY",
+  "DESCRIPTION",
+  "COMPOSITE",
+  "TIMING",
+  "HELP",
+  "BPM",
+  "DITAA",
+  "DOT",
+  "JCCKIT",
+  "SALT",
+  "FLOW",
+  "CREOLE",
+  "MATH",
+  "LATEX",
+  "DEFINITION",
+  "GANTT",
+  "CHRONOLOGY",
+  "NWDIAG",
+  "MINDMAP",
+  "WBS",
+  "WIRE",
+  "JSON",
+  "GIT",
+  "BOARD",
+  "YAML",
+  "HCL",
+  "EBNF",
+  "REGEX",
+  "FILES",
+  "CHEN_EER",
+  "CHART",
+  "PACKET",
+  "SPRITES",
+  "CRASH",
+  "UNKNOWN"
+ ],
+ "builtins": [
+  {
+   "name": "%false",
+   "class": "AlwaysFalse",
+   "hash": "064ec820c017dd72"
+  },
+  {
+   "name": "%true",
+   "class": "AlwaysTrue",
+   "hash": "d7fa6c02e5febbad"
+  },
+  {
+   "name": "%backslash",
+   "class": "Backslash",
+   "hash": "b0f1b43b44f3c3d5"
+  },
+  {
+   "name": "%boolval",
+   "class": "BoolVal",
+   "hash": "da880f1d96b2bee7"
+  },
+  {
+   "name": "%breakline",
+   "class": "Breakline",
+   "hash": "482421575ff7f8fa"
+  },
+  {
+   "name": "%call_user_func",
+   "class": "CallUserFunction",
+   "hash": "25d78f0569c18925"
+  },
+  {
+   "name": "%chr",
+   "class": "Chr",
+   "hash": "1973061428c282ed"
+  },
+  {
+   "name": "%darken",
+   "class": "Darken",
+   "hash": "e616ed2b29d71562"
+  },
+  {
+   "name": "%date",
+   "class": "DateFunction",
+   "hash": "e13f67e935010100"
+  },
+  {
+   "name": "%dec2hex",
+   "class": "Dec2hex",
+   "hash": "2afb05958917dc73"
+  },
+  {
+   "name": "%dirpath",
+   "class": "Dirpath",
+   "hash": "3ec1b6cf2e46cdaf"
+  },
+  {
+   "name": "%dollar",
+   "class": "Dollar",
+   "hash": "92ddd01a9c95c259"
+  },
+  {
+   "name": "%eval",
+   "class": "Eval",
+   "hash": "66f4b81ad8ef3cae"
+  },
+  {
+   "name": "%feature",
+   "class": "Feature",
+   "hash": "ceba52f060c5feb6"
+  },
+  {
+   "name": "%filedate",
+   "class": "Filedate",
+   "hash": "dfff8bf7e75e8035"
+  },
+  {
+   "name": "%file_exists",
+   "class": "FileExists",
+   "hash": "4b656442c518bbc7"
+  },
+  {
+   "name": "%filename",
+   "class": "Filename",
+   "hash": "81857573fd6be059"
+  },
+  {
+   "name": "%filename_no_extension",
+   "class": "FilenameNoExtension",
+   "hash": "bbe0b715c826c7b3"
+  },
+  {
+   "name": "%function_exists",
+   "class": "FunctionExists",
+   "hash": "d748c6beeaec9f68"
+  },
+  {
+   "name": "%get_all_stdlib",
+   "class": "GetAllStdlib",
+   "hash": "2651ae541566cb50"
+  },
+  {
+   "name": "%get_all_theme",
+   "class": "GetAllTheme",
+   "hash": "239496d4c95adc46"
+  },
+  {
+   "name": "%get_current_theme",
+   "class": "GetCurrentTheme",
+   "hash": "ec0aa9d3280569bf"
+  },
+  {
+   "name": "%get_json_keys",
+   "class": "GetJsonKey",
+   "hash": "8045b12f5d2d6bc6"
+  },
+  {
+   "name": "%get_json_type",
+   "class": "GetJsonType",
+   "hash": "08fbdd4be2802c72"
+  },
+  {
+   "name": "%get_stdlib",
+   "class": "GetStdlib",
+   "hash": "0730d0b9bd5b5087"
+  },
+  {
+   "name": "%get_variable_value",
+   "class": "GetVariableValue",
+   "hash": "89c08a52de2503fe"
+  },
+  {
+   "name": "%version",
+   "class": "GetVersion",
+   "hash": "67929a76d215f75d"
+  },
+  {
+   "name": "%getenv",
+   "class": "Getenv",
+   "hash": "9fc55c67ac761ac3"
+  },
+  {
+   "name": "%hex2dec",
+   "class": "Hex2dec",
+   "hash": "40fd5c5f8fe92c7c"
+  },
+  {
+   "name": "%hsl_color",
+   "class": "HslColor",
+   "hash": "eecf121224dbd549"
+  },
+  {
+   "name": "%intval",
+   "class": "IntVal",
+   "hash": "e109a87b10ce7a11"
+  },
+  {
+   "name": "%invoke_procedure",
+   "class": "InvokeProcedure",
+   "hash": "b7a94b39798458ea"
+  },
+  {
+   "name": "%is_dark",
+   "class": "IsDark",
+   "hash": "a2f820c326154896"
+  },
+  {
+   "name": "%is_light",
+   "class": "IsLight",
+   "hash": "6ee8953bca4199ea"
+  },
+  {
+   "name": "%json_add",
+   "class": "JsonAdd",
+   "hash": "a017532e0d66d42f"
+  },
+  {
+   "name": "%json_key_exists",
+   "class": "JsonKeyExists",
+   "hash": "0d92ee4b3d6979c1"
+  },
+  {
+   "name": "%json_merge",
+   "class": "JsonMerge",
+   "hash": "758b13f736e98394"
+  },
+  {
+   "name": "%json_remove",
+   "class": "JsonRemove",
+   "hash": "db7a606aea594ece"
+  },
+  {
+   "name": "%json_set",
+   "class": "JsonSet",
+   "hash": "5f631bfc744eee3c"
+  },
+  {
+   "name": "%left_align",
+   "class": "LeftAlign",
+   "hash": "8f00b1e642d2a0ac"
+  },
+  {
+   "name": "%lighten",
+   "class": "Lighten",
+   "hash": "f84a0fd096a097f8"
+  },
+  {
+   "name": "%load_json",
+   "class": "LoadJson",
+   "hash": "bad65e3aa032b95e"
+  },
+  {
+   "name": "%and",
+   "class": "LogicalAnd",
+   "hash": "2903ddc8b23ed751"
+  },
+  {
+   "name": "%nand",
+   "class": "LogicalNand",
+   "hash": "24156cdfe0cf8ccb"
+  },
+  {
+   "name": "%nor",
+   "class": "LogicalNor",
+   "hash": "0d8ae33309aaa988"
+  },
+  {
+   "name": "%not",
+   "class": "LogicalNot",
+   "hash": "32e6ce0e21113fa1"
+  },
+  {
+   "name": "%nxor",
+   "class": "LogicalNxor",
+   "hash": "5a7fd9e4e44c02c2"
+  },
+  {
+   "name": "%or",
+   "class": "LogicalOr",
+   "hash": "a35ec5270501644b"
+  },
+  {
+   "name": "%xor",
+   "class": "LogicalXor",
+   "hash": "60f0b85296ad9337"
+  },
+  {
+   "name": "%lower",
+   "class": "Lower",
+   "hash": "8bea3a1361bde080"
+  },
+  {
+   "name": "%mod",
+   "class": "Modulo",
+   "hash": "e820a420050ad8cc"
+  },
+  {
+   "name": "%newline",
+   "class": "Newline",
+   "hash": "2c6030f7b169af8f"
+  },
+  {
+   "name": "%n",
+   "class": "NewlineShort",
+   "hash": "76751a3d443e23ce"
+  },
+  {
+   "name": "%now",
+   "class": "Now",
+   "hash": "32440186cba9d36f"
+  },
+  {
+   "name": "%ord",
+   "class": "Ord",
+   "hash": "7a0dba2b140799c4"
+  },
+  {
+   "name": "%percent",
+   "class": "Percent",
+   "hash": "9410ef5b3c290318"
+  },
+  {
+   "name": "%random",
+   "class": "RandomFunction",
+   "hash": "3bc8a84738d08dae"
+  },
+  {
+   "name": "%retrieve_procedure",
+   "class": "RetrieveProcedure",
+   "hash": "4662f2ad372ec8c0"
+  },
+  {
+   "name": "%reverse_color",
+   "class": "ReverseColor",
+   "hash": "cdfb8f18eb80c960"
+  },
+  {
+   "name": "%reverse_hsluv_color",
+   "class": "ReverseHsluvColor",
+   "hash": "068ad915a11bb92e"
+  },
+  {
+   "name": "%right_align",
+   "class": "RightAlign",
+   "hash": "020b9637b1b18ccf"
+  },
+  {
+   "name": "%set_variable_value",
+   "class": "SetVariableValue",
+   "hash": "19130e75428f2793"
+  },
+  {
+   "name": "%size",
+   "class": "Size",
+   "hash": "62a356b284c85da0"
+  },
+  {
+   "name": "%splitstr",
+   "class": "SplitStr",
+   "hash": "221818d5fdc0c39d"
+  },
+  {
+   "name": "%splitstr_regex",
+   "class": "SplitStrRegex",
+   "hash": "6ca0470a7ace842d"
+  },
+  {
+   "name": "%str2json",
+   "class": "Str2Json",
+   "hash": "2f9bf0f9864c2213"
+  },
+  {
+   "name": "%string",
+   "class": "StringFunction",
+   "hash": "ce0b949bbe3b5dd0"
+  },
+  {
+   "name": "%strlen",
+   "class": "Strlen",
+   "hash": "e522b15d997c2be1"
+  },
+  {
+   "name": "%strpos",
+   "class": "Strpos",
+   "hash": "875b10f39c2cffda"
+  },
+  {
+   "name": "%substr",
+   "class": "Substr",
+   "hash": "fde630deda3250b7"
+  },
+  {
+   "name": "%tab",
+   "class": "Tabulation",
+   "hash": "0af4fbd354bc9ea1"
+  },
+  {
+   "name": "%upper",
+   "class": "Upper",
+   "hash": "27f896be202b0014"
+  },
+  {
+   "name": "%variable_exists",
+   "class": "VariableExists",
+   "hash": "335a274d1a02c274"
+  },
+  {
+   "name": "%xargs",
+   "class": "Xargs",
+   "hash": "d0becf97e64dc68c"
+  }
+ ],
+ "cliFlags": [
+  {
+   "name": "HELP",
+   "flag": "--help",
+   "hash": "056584434eaed448"
+  },
+  {
+   "name": "HELP_MORE",
+   "flag": "--help-more",
+   "hash": "7da1111fef3eab2f"
+  },
+  {
+   "name": "VERSION",
+   "flag": "--version",
+   "hash": "2c0c89b3f9705a34"
+  },
+  {
+   "name": "AUTHOR",
+   "flag": "--author",
+   "hash": "bf03d20f31a2608a"
+  },
+  {
+   "name": "GUI",
+   "flag": "--gui",
+   "hash": "600ed994bc24821c"
+  },
+  {
+   "name": "DARK_MODE",
+   "flag": "--dark-mode",
+   "hash": "d2768e09fb2e1fa9"
+  },
+  {
+   "name": "VERBOSE",
+   "flag": "--verbose",
+   "hash": "a2ae145cb6974af0"
+  },
+  {
+   "name": "DURATION",
+   "flag": "--duration",
+   "hash": "130af5ca55c4c242"
+  },
+  {
+   "name": "PROGRESS",
+   "flag": "--progress-bar",
+   "hash": "9b03e316a19a4dc3"
+  },
+  {
+   "name": "SPLASH",
+   "flag": "--splash-screen",
+   "hash": "8f82477f67f8b8e5"
+  },
+  {
+   "name": "TEST_DOT",
+   "flag": "--check-graphviz",
+   "hash": "d76a1cad703be2d1"
+  },
+  {
+   "name": "PICOWEB",
+   "flag": "--http-server",
+   "hash": "0ae0956a579de920"
+  },
+  {
+   "name": "EXCLUDE",
+   "flag": "--exclude",
+   "hash": "c5cd2f2beec0e4b1"
+  },
+  {
+   "name": "PIPE",
+   "flag": "--pipe",
+   "hash": "a12f641088052ed8"
+  },
+  {
+   "name": "PIPEMAP",
+   "flag": "-pipemap",
+   "hash": "2c65ddbe6a06c719"
+  },
+  {
+   "name": "PIPEDELIMITOR",
+   "flag": "-pipedelimitor",
+   "hash": "3b7860138c0d8fdd"
+  },
+  {
+   "name": "PIPENOSTDERR",
+   "flag": "-pipenostderr",
+   "hash": "52682f5deb0d2e4c"
+  },
+  {
+   "name": "PIPE_IMAGE_INDEX",
+   "flag": "--pipe-image-index",
+   "hash": "a7f0ce5cc72f1193"
+  },
+  {
+   "name": "DEFINE",
+   "flag": "-D",
+   "hash": "6b492d618e820098"
+  },
+  {
+   "name": "DEFINE_LONG",
+   "flag": "--define",
+   "hash": "64a0a38e9db98093"
+  },
+  {
+   "name": "INCLUDE",
+   "flag": "-I",
+   "hash": "3de7557678a912ac"
+  },
+  {
+   "name": "INCLUDE_LONG",
+   "flag": "--include",
+   "hash": "096f56753f28b5d4"
+  },
+  {
+   "name": "PRAGMA",
+   "flag": "-P",
+   "hash": "7714d4a15512f6af"
+  },
+  {
+   "name": "PRAGMA_LONG",
+   "flag": "--pragma",
+   "hash": "0018f2149efea47c"
+  },
+  {
+   "name": "SKINPARAM",
+   "flag": "-S",
+   "hash": "b9e79c6ca7fb700e"
+  },
+  {
+   "name": "SKINPARAM_LONG",
+   "flag": "--skinparam",
+   "hash": "fe077a829904c676"
+  },
+  {
+   "name": "THEME",
+   "flag": "--theme",
+   "hash": "6bd3ab9b3048d6d4"
+  },
+  {
+   "name": "CONFIG",
+   "flag": "--config",
+   "hash": "45b5d5cf333866d2"
+  },
+  {
+   "name": "CHARSET",
+   "flag": "--charset",
+   "hash": "07fc99822687b93e"
+  },
+  {
+   "name": "CHECK_ONLY",
+   "flag": "--check-syntax",
+   "hash": "c6720e45503fb750"
+  },
+  {
+   "name": "FAIL_FAST",
+   "flag": "--stop-on-error",
+   "hash": "23b075c5b210e4ad"
+  },
+  {
+   "name": "FAIL_FAST2",
+   "flag": "--check-before-run",
+   "hash": "f0059bce11c4d59d"
+  },
+  {
+   "name": "NO_ERROR_IMAGE",
+   "flag": "--no-error-image",
+   "hash": "b1a3a05c1761738a"
+  },
+  {
+   "name": "TIMEOUT",
+   "flag": "--graphviz-timeout",
+   "hash": "865bd0c9b820881c"
+  },
+  {
+   "name": "IGNORE_STARTUML_FILENAME",
+   "flag": "--ignore-startuml-filename",
+   "hash": "a782e4d4005fae66"
+  },
+  {
+   "name": "NB_THREAD",
+   "flag": "--threads",
+   "hash": "0eef832d2fd6a44a"
+  },
+  {
+   "name": "LOOP",
+   "flag": "--loop",
+   "hash": "54a18c14c16b5076"
+  },
+  {
+   "name": "RETRIEVE_METADATA",
+   "flag": "--extract-source",
+   "hash": "c6412f232dd2d12e"
+  },
+  {
+   "name": "NO_METADATA",
+   "flag": "--disable-metadata",
+   "hash": "d90dd610ac7944da"
+  },
+  {
+   "name": "CHECK_METADATA",
+   "flag": "--skip-fresh",
+   "hash": "54ff4edcddc2f50c"
+  },
+  {
+   "name": "ENCODE_SPRITE",
+   "flag": "--encode-sprite",
+   "hash": "f7c8d399213ac5d9"
+  },
+  {
+   "name": "COMPUTE_URL",
+   "flag": "--encode-url",
+   "hash": "411f2da040411c74"
+  },
+  {
+   "name": "DECODE_URL",
+   "flag": "--decode-url",
+   "hash": "1df1f65b4fbfd1d4"
+  },
+  {
+   "name": "LANGUAGE",
+   "flag": "--list-keywords",
+   "hash": "d5716f96c5139056"
+  },
+  {
+   "name": "GRAPHVIZ_DOT",
+   "flag": "--dot-path",
+   "hash": "86ba521c9d1af3c4"
+  },
+  {
+   "name": "FTP",
+   "flag": "--ftp-server",
+   "hash": "e46f785e9141a6eb"
+  },
+  {
+   "name": "OUTPUT_DIR",
+   "flag": "--output-dir",
+   "hash": "1e705fb2a0787ef9"
+  },
+  {
+   "name": "OVERWRITE",
+   "flag": "--overwrite",
+   "hash": "d645583e184e83f9"
+  },
+  {
+   "name": "CLIPBOARD",
+   "flag": "--clipboard",
+   "hash": "620f45fe7d45bc94"
+  },
+  {
+   "name": "CLIPBOARDLOOP",
+   "flag": "--clipboardloop",
+   "hash": "98fd6458c2f3e2e3"
+  },
+  {
+   "name": "DEBUG_SVEK",
+   "flag": "-debugsvek",
+   "hash": "23faa214fc24cfd7"
+  },
+  {
+   "name": "FILE_DIR",
+   "flag": "-filedir",
+   "hash": "a81f909f9dcff7bd"
+  },
+  {
+   "name": "FILENAME",
+   "flag": "-filename",
+   "hash": "82d3f9b402acf1f3"
+  },
+  {
+   "name": "HEADLESS",
+   "flag": "-headless",
+   "hash": "c89b082aa2bca1a7"
+  },
+  {
+   "name": "PRINT_FONTS",
+   "flag": "-printfonts",
+   "hash": "f1f30cecb75def7a"
+  },
+  {
+   "name": "STD_LIB",
+   "flag": "-stdlib",
+   "hash": "ab1048f4f711505d"
+  },
+  {
+   "name": "STDRPT",
+   "flag": "-stdrpt",
+   "hash": "113680465d3b22e0"
+  },
+  {
+   "name": "SYNTAX",
+   "flag": "-syntax",
+   "hash": "189d10457bfcd5cf"
+  },
+  {
+   "name": "LICENSE",
+   "flag": "-license",
+   "hash": "1b26e1bc79689150"
+  },
+  {
+   "name": "WORD",
+   "flag": "-word",
+   "hash": "d33e8c457489827e"
+  },
+  {
+   "name": "USE_SEPARATOR_MINUS",
+   "flag": "-useseparatorminus",
+   "hash": "25d1d80fbf3fc460"
+  },
+  {
+   "name": "FORMAT",
+   "flag": "--format",
+   "hash": "d801ac5e0dc5311d"
+  },
+  {
+   "name": "T_EPS",
+   "flag": "--eps",
+   "hash": "a3c71889f1cce495"
+  },
+  {
+   "name": "T_EPS_TEXT",
+   "flag": "--teps:text",
+   "hash": "ff2ff07bd7dad4a9"
+  },
+  {
+   "name": "T_HTML",
+   "flag": "--html",
+   "hash": "c5dbcd4cbf8f743c"
+  },
+  {
+   "name": "T_LATEX",
+   "flag": "--latex",
+   "hash": "ca3add3d79a433c8"
+  },
+  {
+   "name": "T_LATEX_NOPREAMBLE",
+   "flag": "--latex-nopreamble",
+   "hash": "4c744872d63bf730"
+  },
+  {
+   "name": "OBFUSCATE",
+   "flag": "--obfuscate",
+   "hash": "edcc832918ebbba1"
+  },
+  {
+   "name": "T_PDF",
+   "flag": "--pdf",
+   "hash": "1c62be7e838cbe82"
+  },
+  {
+   "name": "T_PNG",
+   "flag": "--png",
+   "hash": "c62d84aae250dbdb"
+  },
+  {
+   "name": "PREPROCESS",
+   "flag": "--preproc",
+   "hash": "f4975cd05fee0d8a"
+  },
+  {
+   "name": "T_SCXML",
+   "flag": "--scxml",
+   "hash": "f7cc6bfa11cd0297"
+  },
+  {
+   "name": "T_SVG",
+   "flag": "--svg",
+   "hash": "c11fff51a54b55f0"
+  },
+  {
+   "name": "T_SVG_VEGA",
+   "flag": "--svg-vega",
+   "hash": "82855ec8ffa53d0d"
+  },
+  {
+   "name": "T_PDF_VEGA",
+   "flag": "--pdf-vega",
+   "hash": "2065daa52687834a"
+  },
+  {
+   "name": "DECIMAL",
+   "flag": "--decimal",
+   "hash": "21c5e02aab841250"
+  },
+  {
+   "name": "T_NULL",
+   "flag": "--null",
+   "hash": "0452338f0fd3cdce"
+  },
+  {
+   "name": "T_TXT",
+   "flag": "--txt",
+   "hash": "1256aaeae817952b"
+  },
+  {
+   "name": "T_UTXT",
+   "flag": "--utxt",
+   "hash": "e2db5afd63328534"
+  },
+  {
+   "name": "T_VDX",
+   "flag": "--vdx",
+   "hash": "50d9404a13fdbcbc"
+  },
+  {
+   "name": "T_XMI",
+   "flag": "--xmi",
+   "hash": "ca264bfc8b41d4f3"
+  },
+  {
+   "name": "T_XMI_ARGO",
+   "flag": "--xmi:argo",
+   "hash": "c5a6150a4f94c09f"
+  },
+  {
+   "name": "T_XMI_CUSTOM",
+   "flag": "--xmi:custom",
+   "hash": "b1af8a8cd861dcbb"
+  },
+  {
+   "name": "T_XMI_SCRIPT",
+   "flag": "--xmi:script",
+   "hash": "ebe20edf559d9ad2"
+  },
+  {
+   "name": "T_XMI_STAR",
+   "flag": "--xmi:star",
+   "hash": "3329f2c5b6d45279"
+  },
+  {
+   "name": "T_BASE64",
+   "flag": "--base64",
+   "hash": "9cd9c2cc2afea20b"
+  },
+  {
+   "name": "T_BRAILLE",
+   "flag": "--braille",
+   "hash": "ffb978df2c5fe767"
+  },
+  {
+   "name": "DISABLE_STATS",
+   "flag": "--disable-stats",
+   "hash": "8640713694746ce3"
+  },
+  {
+   "name": "ENABLE_STATS",
+   "flag": "--enable-stats",
+   "hash": "61845b235630f6dd"
+  },
+  {
+   "name": "DUMPHTMLSTATS",
+   "flag": "--export-stats-html",
+   "hash": "920dd2ca45d97ea6"
+  },
+  {
+   "name": "DUMPSTATS",
+   "flag": "--export-stats",
+   "hash": "68cf02efd361b4f7"
+  },
+  {
+   "name": "HTML_STATS",
+   "flag": "--html-stats",
+   "hash": "a398267a5cdf814d"
+  },
+  {
+   "name": "XML_STATS",
+   "flag": "--xml-stats",
+   "hash": "c71d1df3452b4b05"
+  },
+  {
+   "name": "REALTIME_STATS",
+   "flag": "--realtime-stats",
+   "hash": "472f1786c61b0f07"
+  },
+  {
+   "name": "LOOP_STATS",
+   "flag": "--loop-stats",
+   "hash": "a7f605aa34ae1ad2"
+  }
+ ],
+ "outputFormats": [
+  "EPS",
+  "EPS_TEXT",
+  "ATXT",
+  "UTXT",
+  "XMI_STANDARD",
+  "XMI_STAR",
+  "XMI_ARGO",
+  "XMI_CUSTOM",
+  "XMI_SCRIPT",
+  "SCXML",
+  "GRAPHML",
+  "PDF_DETERMINISTIC",
+  "PDF",
+  "HTML",
+  "HTML5",
+  "VDX",
+  "LATEX",
+  "LATEX_NO_PREAMBLE",
+  "LATEX_DETERMINISTIC",
+  "BASE64",
+  "BRAILLE_PNG",
+  "OBFUSCATE",
+  "DEBUG",
+  "NULL",
+  "PREPROC",
+  "PNG",
+  "PNG_EMPTY",
+  "RAW",
+  "SVG_DETERMINISTIC",
+  "SVG"
+ ],
+ "styleNames": [
+  "action",
+  "activationBox",
+  "activity",
+  "activityBar",
+  "activityDiagram",
+  "actor",
+  "agent",
+  "analog",
+  "archimate",
+  "arrow",
+  "artifact",
+  "binary",
+  "body",
+  "boundary",
+  "box",
+  "boxless",
+  "business",
+  "caption",
+  "card",
+  "cardinality",
+  "circle",
+  "classDiagram",
+  "class_",
+  "clickable",
+  "cloud",
+  "closed",
+  "collection",
+  "collections",
+  "component",
+  "composite",
+  "robust",
+  "chenAttribute",
+  "chenEerDiagram",
+  "chenEntity",
+  "chenRelationship",
+  "concise",
+  "clock",
+  "componentDiagram",
+  "constraintArrow",
+  "control",
+  "database",
+  "day",
+  "delay",
+  "description",
+  "destroy",
+  "diamond",
+  "digital",
+  "document",
+  "ebnf",
+  "element",
+  "entity",
+  "end",
+  "start",
+  "stop",
+  "file",
+  "filesDiagram",
+  "folder",
+  "footer",
+  "frame",
+  "ganttDiagram",
+  "generic",
+  "goto_",
+  "group",
+  "groupHeader",
+  "header",
+  "hexagon",
+  "highlight",
+  "hnote",
+  "interface_",
+  "json",
+  "jsonDiagram",
+  "gitDiagram",
+  "label",
+  "leafNode",
+  "legend",
+  "lifeLine",
+  "mainframe",
+  "map",
+  "milestone",
+  "mindmapDiagram",
+  "month",
+  "name",
+  "network",
+  "newpage",
+  "node",
+  "note",
+  "nwdiagDiagram",
+  "packetdiagDiagram",
+  "objectDiagram",
+  "object",
+  "package_",
+  "participant",
+  "partition",
+  "person",
+  "port",
+  "process",
+  "qualified",
+  "queue",
+  "rectangle",
+  "reference",
+  "referenceHeader",
+  "regex",
+  "requirement",
+  "rnote",
+  "root",
+  "rootNode",
+  "saltDiagram",
+  "separator",
+  "sequenceDiagram",
+  "server",
+  "stack",
+  "stateDiagram",
+  "state",
+  "stateBody",
+  "stereotype",
+  "storage",
+  "swimlane",
+  "task",
+  "timegrid",
+  "timeline",
+  "timingDiagram",
+  "title",
+  "undone",
+  "unstarted",
+  "usecase",
+  "verticalSeparator",
+  "year",
+  "visibilityIcon",
+  "private_",
+  "protected_",
+  "public_",
+  "IEMandatory",
+  "spot",
+  "spotAnnotation",
+  "spotInterface",
+  "spotEnum",
+  "spotProtocol",
+  "spotStruct",
+  "spotEntity",
+  "spotException",
+  "spotClass",
+  "spotAbstractClass",
+  "spotMetaClass",
+  "spotStereotype",
+  "spotDataClass",
+  "spotRecord",
+  "wbsDiagram",
+  "yamlDiagram",
+  "chartDiagram",
+  "bar",
+  "line",
+  "area",
+  "scatter",
+  "axis",
+  "hAxis",
+  "vAxis",
+  "grid",
+  "annotation"
+ ],
+ "styleProperties": [
+  "Shadowing",
+  "FontName",
+  "FontColor",
+  "FontSize",
+  "FontStyle",
+  "FontWeight",
+  "BackGroundColor",
+  "RoundCorner",
+  "LineThickness",
+  "DiagonalCorner",
+  "HyperLinkColor",
+  "HyperlinkUnderlineStyle",
+  "HyperlinkUnderlineThickness",
+  "HeadColor",
+  "LineColor",
+  "LineStyle",
+  "Padding",
+  "Margin",
+  "MaximumWidth",
+  "MinimumWidth",
+  "ExportedName",
+  "Image",
+  "HorizontalAlignment",
+  "ShowStereotype",
+  "ImagePosition",
+  "MarkerShape",
+  "MarkerSize",
+  "MarkerColor",
+  "BarWidth",
+  "Width"
+ ]
+}

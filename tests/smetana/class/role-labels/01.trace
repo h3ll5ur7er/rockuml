@@ -1,0 +1,146 @@
+smetana-trace 1
+agopen "g"
+agsafeset graph "g" "margin" "16" ""
+agsafeset graph "g" "nodesep" "1.250000" ""
+agsafeset graph "g" "ranksep" "1.388889" ""
+agnode graph "g" "sh0006"
+agsafeset node "sh0006" "shape" "box" ""
+agsafeset node "sh0006" "width" "2.1337730024796313" ""
+agsafeset node "sh0006" "height" "0.8611111111111112" ""
+agnode graph "g" "sh0007"
+agsafeset node "sh0007" "shape" "box" ""
+agsafeset node "sh0007" "width" "1.1971645628636678" ""
+agsafeset node "sh0007" "height" "0.6666666666666666" ""
+agnode graph "g" "sh0008"
+agsafeset node "sh0008" "shape" "box" ""
+agsafeset node "sh0008" "width" "1.9393269749946844" ""
+agsafeset node "sh0008" "height" "0.6666666666666666" ""
+agnode graph "g" "sh0009"
+agsafeset node "sh0009" "shape" "box" ""
+agsafeset node "sh0009" "width" "2.0558275635943115" ""
+agsafeset node "sh0009" "height" "0.6666666666666666" ""
+agnode graph "g" "sh0010"
+agsafeset node "sh0010" "shape" "box" ""
+agsafeset node "sh0010" "width" "1.8384341372674595" ""
+agsafeset node "sh0010" "height" "0.6666666666666666" ""
+agedge graph "g" node "sh0006" node "sh0007"
+agsafeset edge e1 "arrowtail" "none" ""
+agsafeset edge e1 "arrowhead" "none" ""
+agsafeset edge e1 "minlen" "1" ""
+agsafeset edge e1 "label" dim(87,17) ""
+agsafeset edge e1 "taillabel" dim(14,15) ""
+agsafeset edge e1 "headlabel" dim(55,15) ""
+agedge graph "g" node "sh0006" node "sh0008"
+agsafeset edge e2 "arrowtail" "none" ""
+agsafeset edge e2 "arrowhead" "none" ""
+agsafeset edge e2 "minlen" "0" ""
+agsafeset edge e2 "taillabel" dim(14,15) ""
+agsafeset edge e2 "headlabel" dim(14,15) ""
+agedge graph "g" node "sh0007" node "sh0009"
+agsafeset edge e3 "arrowtail" "none" ""
+agsafeset edge e3 "arrowhead" "none" ""
+agsafeset edge e3 "minlen" "1" ""
+agsafeset edge e3 "taillabel" dim(14,15) ""
+agsafeset edge e3 "headlabel" dim(14,15) ""
+agedge graph "g" node "sh0008" node "sh0009"
+agsafeset edge e4 "arrowtail" "none" ""
+agsafeset edge e4 "arrowhead" "none" ""
+agsafeset edge e4 "minlen" "1" ""
+agsafeset edge e4 "taillabel" dim(14,15) ""
+agsafeset edge e4 "headlabel" dim(14,15) ""
+agedge graph "g" node "sh0009" node "sh0009"
+agsafeset edge e5 "arrowtail" "none" ""
+agsafeset edge e5 "arrowhead" "none" ""
+agsafeset edge e5 "minlen" "1" ""
+agsafeset edge e5 "taillabel" dim(14,15) ""
+agsafeset edge e5 "headlabel" dim(14,15) ""
+agedge graph "g" node "sh0006" node "sh0010"
+agsafeset edge e6 "arrowtail" "none" ""
+agsafeset edge e6 "arrowhead" "none" ""
+agsafeset edge e6 "minlen" "1" ""
+agsafeset edge e6 "taillabel" dim(14,15) ""
+agsafeset edge e6 "headlabel" dim(14,15) ""
+agedge graph "g" node "sh0008" node "sh0010"
+agsafeset edge e7 "arrowtail" "none" ""
+agsafeset edge e7 "arrowhead" "none" ""
+agsafeset edge e7 "minlen" "1" ""
+agsafeset edge e7 "taillabel" dim(66,15) ""
+gvContext
+gvLayoutJobs graph "g"
+phase rank
+graph "g" minrank 0 maxrank 4
+node "sh0006" rank 0
+node "sh0007" rank 2
+node "sh0008" rank 0
+node "sh0009" rank 4
+node "sh0010" rank 2
+phase mincross
+rank 0 "sh0006" "sh0008"
+rank 1 v1 v2 v3 v4
+rank 2 "sh0007" "sh0010" v5
+rank 3 v6 v7
+rank 4 "sh0009"
+phase position
+node "sh0006" rank 0 coord 34.0 345.0 lw 77.0 rw 77.0 ht 62.0
+node "sh0008" rank 0 coord 271.0 345.0 lw 70.0 rw 70.0 ht 48.0
+node v1 rank 1 coord 0.0 255.5 lw 90.0 rw 87.0 ht 17.0
+node v2 rank 1 coord 138.0 255.5 lw 46.0 rw 46.0 ht 1.0
+node v3 rank 1 coord 270.0 255.5 lw 46.0 rw 46.0 ht 1.0
+node v4 rank 1 coord 384.0 255.5 lw 46.0 rw 46.0 ht 1.0
+node "sh0007" rank 2 coord -17.0 173.0 lw 43.0 rw 43.0 ht 48.0
+node "sh0010" rank 2 coord 182.0 173.0 lw 66.0 rw 66.0 ht 48.0
+node v5 rank 2 coord 384.0 173.0 lw 46.0 rw 46.0 ht 1.0
+node v6 rank 3 coord 135.0 98.5 lw 46.0 rw 46.0 ht 1.0
+node v7 rank 3 coord 384.0 98.5 lw 46.0 rw 46.0 ht 1.0
+node "sh0009" rank 4 coord 259.0 24.0 lw 74.0 rw 92.0 ht 48.0
+graph "g" bb -60.0 0.0 351.0 376.0
+phase splines
+edge e1 bezier 0 sflag 0 eflag 0 sp 0.0 0.0 ep 0.0 0.0 points 7 8.916021841126142 313.72682423168453 -1.2415141364470799 299.5490568381716 -11.78899243944214 281.86799318381793 -17.0 264.0 -23.430692203150535 241.94983731690763 -22.476136329245378 215.54746278353855 -20.497454257154764 197.06165749910795
+edge e1 label pos 26.5 255.5 dimen 87.0 17.0 set 1
+edge e1 head_label pos 0.0 0.0 dimen 55.0 15.0 set 0
+edge e1 tail_label pos 0.0 0.0 dimen 14.0 15.0 set 0
+edge e2 bezier 0 sflag 0 eflag 0 sp 0.0 0.0 ep 0.0 0.0 points 4 111.302734375 345.0 141.1420021057129 345.0 170.98126983642578 345.0 200.82053756713867 345.0
+edge e2 head_label pos 0.0 0.0 dimen 14.0 15.0 set 0
+edge e2 tail_label pos 0.0 0.0 dimen 14.0 15.0 set 0
+edge e3 bezier 0 sflag 0 eflag 0 sp 0.0 0.0 ep 0.0 0.0 points 4 26.125 149.03125 77.824462890625 121.49566650390625 163.95657587051392 75.62095415592194 215.7232900308445 48.04955204878934
+edge e3 head_label pos 0.0 0.0 dimen 14.0 15.0 set 0
+edge e3 tail_label pos 0.0 0.0 dimen 14.0 15.0 set 0
+edge e4 bezier 0 sflag 0 eflag 0 sp 0.0 0.0 ep 0.0 0.0 points 10 278.2054865807807 320.80611804575193 282.77445054261955 304.9738195574317 288.31339270550677 283.4285096920274 291.0 264.0 298.0021698254196 213.36300344407147 299.81972417814086 199.66189065365816 293.0 149.0 288.17562509858544 113.1610206889119 275.8417432364612 73.02474370904469 267.43450309926305 48.38171518587764
+edge e4 head_label pos 0.0 0.0 dimen 14.0 15.0 set 0
+edge e4 tail_label pos 0.0 0.0 dimen 14.0 15.0 set 0
+edge e5 bezier 0 sflag 0 eflag 0 sp 0.0 0.0 ep 0.0 0.0 points 7 333.2112293243408 36.896026611328125 379.21728515625 40.005706787109375 423.0 35.70703125 423.0 24.0 423.0 12.29296875 379.21728515625 7.994293212890625 333.2112293243408 11.103973388671875
+edge e5 head_label pos 0.0 0.0 dimen 14.0 15.0 set 0
+edge e5 tail_label pos 0.0 0.0 dimen 14.0 15.0 set 0
+edge e6 bezier 0 sflag 0 eflag 0 sp 0.0 0.0 ep 0.0 0.0 points 4 60.11874598264694 313.99873772263527 89.16318643535487 280.63688044587616 135.45359154441667 227.46546917195383 161.83901492809576 197.15788825826837
+edge e6 head_label pos 0.0 0.0 dimen 14.0 15.0 set 0
+edge e6 tail_label pos 0.0 0.0 dimen 14.0 15.0 set 0
+edge e7 bezier 0 sflag 0 eflag 0 sp 0.0 0.0 ep 0.0 0.0 points 4 258.81154273450375 320.71867713332176 241.7681815700489 288.1639423248125 211.00520558692529 229.403201682891 194.04125482986638 197.00014967502565
+edge e7 tail_label pos 0.0 0.0 dimen 66.0 15.0 set 0
+phase final
+graph "g" bb 0.0 0.0 498.4974542571548 376.0
+node "sh0006" coord 109.49745425715477 345.0 width 2.138888888888889 height 0.8611111111111112 lw 77.0 rw 77.0 ht 62.0
+node "sh0007" coord 58.49745425715477 173.0 width 1.1944444444444444 height 0.6666666666666666 lw 43.0 rw 43.0 ht 48.0
+node "sh0008" coord 346.4974542571548 345.0 width 1.9444444444444444 height 0.6666666666666666 lw 70.0 rw 70.0 ht 48.0
+node "sh0009" coord 334.4974542571548 24.0 width 2.0555555555555554 height 0.6666666666666666 lw 74.0 rw 74.0 ht 48.0
+node "sh0010" coord 257.4974542571548 173.0 width 1.8333333333333333 height 0.6666666666666666 lw 66.0 rw 66.0 ht 48.0
+edge e1 bezier 0 sflag 0 eflag 0 sp 0.0 0.0 ep 0.0 0.0 points 7 84.41347609828091 313.72682423168453 74.25594012070769 299.5490568381716 63.70846181771263 281.86799318381793 58.49745425715477 264.0 52.066762054004236 241.94983731690763 53.021317927909394 215.54746278353855 55.00000000000001 197.06165749910795
+edge e1 label pos 101.99745425715477 255.5 dimen 87.0 17.0 set 1
+edge e1 head_label pos 27.5 204.56165749910795 dimen 55.0 15.0 set 1
+edge e1 tail_label pos 77.41347609828091 306.22682423168453 dimen 14.0 15.0 set 1
+edge e2 bezier 0 sflag 0 eflag 0 sp 0.0 0.0 ep 0.0 0.0 points 4 186.80018863215477 345.0 216.63945636286766 345.0 246.47872409358055 345.0 276.3179918242935 345.0
+edge e2 head_label pos 269.3179918242935 352.5 dimen 14.0 15.0 set 1
+edge e2 tail_label pos 193.80018863215477 352.5 dimen 14.0 15.0 set 1
+edge e3 bezier 0 sflag 0 eflag 0 sp 0.0 0.0 ep 0.0 0.0 points 4 101.62245425715477 149.03125 153.32191714777977 121.49566650390625 239.4540301276687 75.62095415592194 291.2207442879993 48.04955204878934
+edge e3 head_label pos 284.2207442879993 55.54955204878934 dimen 14.0 15.0 set 1
+edge e3 tail_label pos 94.62245425715477 141.53125 dimen 14.0 15.0 set 1
+edge e4 bezier 0 sflag 0 eflag 0 sp 0.0 0.0 ep 0.0 0.0 points 10 353.70294083793544 320.80611804575193 358.27190479977435 304.9738195574317 363.81084696266157 283.4285096920274 366.4974542571548 264.0 373.4996240825744 213.36300344407147 375.31717843529566 199.66189065365816 368.4974542571548 149.0 363.67307935574024 113.1610206889119 351.339197493616 73.02474370904469 342.9319573564178 48.38171518587764
+edge e4 head_label pos 335.9319573564178 55.88171518587764 dimen 14.0 15.0 set 1
+edge e4 tail_label pos 346.70294083793544 313.30611804575193 dimen 14.0 15.0 set 1
+edge e5 bezier 0 sflag 0 eflag 0 sp 0.0 0.0 ep 0.0 0.0 points 7 408.7086835814956 36.896026611328125 454.7147394134048 40.005706787109375 498.4974542571548 35.70703125 498.4974542571548 24.0 498.4974542571548 12.29296875 454.7147394134048 7.994293212890625 408.7086835814956 11.103973388671875
+edge e5 head_label pos 415.7086835814956 18.603973388671875 dimen 14.0 15.0 set 1
+edge e5 tail_label pos 415.7086835814956 44.396026611328125 dimen 14.0 15.0 set 1
+edge e6 bezier 0 sflag 0 eflag 0 sp 0.0 0.0 ep 0.0 0.0 points 4 135.6162002398017 313.99873772263527 164.66064069250965 280.63688044587616 210.95104580157144 227.46546917195383 237.33646918525054 197.15788825826837
+edge e6 head_label pos 230.33646918525054 204.65788825826837 dimen 14.0 15.0 set 1
+edge e6 tail_label pos 128.6162002398017 306.49873772263527 dimen 14.0 15.0 set 1
+edge e7 bezier 0 sflag 0 eflag 0 sp 0.0 0.0 ep 0.0 0.0 points 4 334.30899699165855 320.71867713332176 317.2656358272037 288.1639423248125 286.5026598440801 229.403201682891 269.5387090870212 197.00014967502565
+edge e7 tail_label pos 301.30899699165855 313.21867713332176 dimen 66.0 15.0 set 1

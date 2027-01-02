@@ -17,7 +17,7 @@ use crate::klimt::geom::XDimension2D;
 use crate::klimt::sprite::{Sprite, SpriteContainer};
 use crate::klimt::ugraphic::UGraphic;
 use crate::pattern::{RegexTree, java_regex};
-use crate::style::{PName, StyleBuilder, StyleSignature, parse_single_line};
+use crate::style::{PName, StyleBuilder, StyleSignature, parse_declarations};
 
 /// The pattern stereotypes are written with, as an optional part of a command.
 pub(crate) fn optional_pattern(name: &'static str) -> RegexTree {
@@ -331,6 +331,7 @@ impl Stereogroup {
             "choice" => Some(LeafType::StateChoice),
             "fork" | "join" => Some(LeafType::StateForkJoin),
             "start" => Some(LeafType::CircleStart),
+            "junction" => Some(LeafType::Junction),
             "end" => Some(LeafType::CircleEnd),
             "history" => Some(LeafType::PseudoState),
             "history*" => Some(LeafType::DeepHistory),
@@ -378,7 +379,7 @@ impl Stereogroup {
                 colors = colors.merge_with(&Colors::parse(&label, ColorType::Back)?);
             } else if label.contains(':')
                 && label.contains(';')
-                && let Ok(style) = parse_single_line(&label)
+                && let Ok(Some(style)) = parse_declarations(&label)
             {
                 colors = colors.apply_style(&style);
             }

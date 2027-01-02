@@ -11,7 +11,6 @@ use crate::command::{
     ubrex_single_line,
 };
 use crate::decoration::WithLinkType;
-use crate::diagram::chrome::Warning;
 use crate::diagram::common_commands::{
     add_common_commands2, add_common_scale_commands, add_title_commands,
 };
@@ -21,6 +20,7 @@ use crate::stereo::{self, Stereotype};
 use crate::text::LineLocation;
 use crate::ubrex::UMatcher;
 use crate::ubrex::builder::UBrexPart;
+use crate::warning::Warning;
 
 /// The commands in PlantUML's order.
 pub(super) fn all() -> Vec<Box<dyn Command<GanttDiagram>>> {
@@ -423,10 +423,11 @@ fn label_on_column() -> Box<dyn Command<GanttDiagram>> {
                 RegexTree::leaf("aligned"),
             ])),
         ],
-        |diagram, _| {
-            diagram
-                .titled
-                .add_warning(Warning("This command is deprecated".to_owned()));
+        |diagram, arg| {
+            diagram.titled.add_warning(Warning::new([format!(
+                "'labels on {} column' is no longer supported: this line is ignored",
+                arg.get("POSITION", 0).unwrap_or_default()
+            )]));
             Ok(())
         },
     )

@@ -1,0 +1,8 @@
+@startuml
+set separator \ 
+class App\Model\User
+class App\Model\Role
+class App\Http\Controller
+App\Http\Controller --> App\Model\User
+App\Model\User "1" --> "*" App\Model\Role
+@enduml

@@ -3,7 +3,7 @@ each one understands, the preprocessor's built-in functions, the command line fl
 style names. Comparing the inventories of two releases (compare.py) shows what a new release changed.
 
 Usage: python tools/features/inventory.py SOURCES VERSION OUTPUT.json
-  SOURCES is the folder holding net/sourceforge/plantuml, such as reference/plantuml-lgpl-1.2026.8-sources.
+  SOURCES is the folder holding net/sourceforge/plantuml, such as reference/plantuml-lgpl-1.2026.10-sources.
 
 Each entry carries a hash of its Java source without comments and whitespace, so that a changed command, even
 one whose name stayed, shows up in a comparison.
@@ -171,7 +171,7 @@ def enum_constants(sources, class_name):
 
 def builtins(sources):
     result = []
-    for class_name in re.findall(r"addFunction\(new (\w+)\(", sources.code("TContext")):
+    for class_name in re.findall(r"addFunction\(new (\w+)\(", sources.code("StandardFunctions")):
         for name in sorted(set(re.findall(r'TFunctionSignature\("(%\w+)"', sources.code(class_name)))):
             result.append({"name": name, "class": class_name, "hash": sources.digest(class_name)})
     return result

@@ -14,11 +14,10 @@ use crate::decoration::{LinkDecor, LinkType, WithLinkType};
 use crate::diagram::cuca::EntityDiagram;
 use crate::diagram::cuca_commands::labels::Labels;
 use crate::diagram::cuca_commands::{
-    ALL_TYPES, add_tags, char_encoding, colors, display_with_generic, exists_with_bad_type3,
-    is_bare_name, unknown_symbol,
+    ALL_TYPES, add_tags, char_encoding, colors, contains_style_keyword, display_with_generic,
+    exists_with_bad_type3, is_bare_name, should_use_node_style, unknown_symbol,
 };
 use crate::direction::Direction;
-use crate::java;
 use crate::klimt::url::Url;
 use crate::pattern::{RegexResult, RegexTree, plantuml_regex};
 use crate::skin::SkinParam;
@@ -31,7 +30,7 @@ const LINK_END: &str = r"([%pLN_.]+|[%g][^%g]+[%g]|\(\)[%s]*[%pLN_.]+|\(\)[%s]*[
 
 /// The keys of the style an arrow may give in brackets, like `-[#red,dashed]->`
 /// (`CommandLinkElement.LINE_STYLE`).
-const LINE_STYLE: &str = r"(?:#\w+|dotted|dashed|plain|bold|hidden|norank|single|node|thickness=\d+)(?:,#\w+|,dotted|,dashed|,plain|,bold|,hidden|,norank|,single|,node|,thickness=\d+)*";
+const LINE_STYLE: &str = r"(?:#\w+|dotted|dashed|plain|bold|hidden|norank|single|node|nonode|thickness=\d+)(?:,#\w+|,dotted|,dashed|,plain|,bold|,hidden|,norank|,single|,node|,nonode|,thickness=\d+)*";
 
 /// Line styles for parallel lines, separated by `;` (`LINE_STYLE_MULTIPLES`).
 fn line_style_multiples() -> String {
@@ -108,7 +107,7 @@ fn execute_link_element(
     let length = if matches!(direction, Direction::Left | Direction::Right) {
         1
     } else {
-        queue.len()
+        i32::try_from(queue.len()).expect("an arrow fits a line")
     };
     let labels = Labels::new(arg);
     let link_colors = colors(arg, ColorType::Line)?;
@@ -129,33 +128,93 @@ fn execute_link_element(
             get_dummy(location, diagram, ent2)?,
         ),
     };
+    let label_link = labels.get_label_link().map(Display::with_newlines);
+    let arrow_style = arg.get_lazzy("ARROW_STYLE", 0);
+    let links = if let Some(label) = &label_link
+        && !contains_style_keyword(arrow_style, "hidden")
+        && should_use_node_style(
+            diagram.cuca.skin(),
+            arrow_style,
+            "componentdiagramedgelabelstyle",
+        ) {
+        let label_node = create_label_node(diagram, location, label.clone())?;
+        let mut half = |cl1, cl2, link_type, quantifier1, quantifier2| {
+            let link_arg = LinkArg::no_display(length).with_quantifier(quantifier1, quantifier2);
+            diagram
+                .cuca
+                .new_link(Some(location), cl1, cl2, link_type, link_arg)
+        };
+        vec![
+            half(
+                cl1,
+                label_node,
+                link_type.without_decors1(),
+                labels.get_first_label(),
+                None,
+            ),
+            half(
+                label_node,
+                cl2,
+                link_type.without_decors2(),
+                None,
+                labels.get_second_label(),
+            ),
+        ]
+    } else {
+        let cuca = &mut diagram.cuca;
+        let link_arg = LinkArg::build_managing(
+            label_link,
+            length,
+            cuca.skin().class_attribute_icon_size() > 0,
+        )
+        .with_quantifier(labels.get_first_label(), labels.get_second_label());
+        vec![cuca.new_link(Some(location), cl1, cl2, link_type, link_arg)]
+    };
     let cuca = &mut diagram.cuca;
-    let link_arg = LinkArg::build_managing(
-        labels.get_label_link().map(Display::with_newlines),
-        i32::try_from(length).expect("an arrow fits a line"),
-        cuca.skin().class_attribute_icon_size() > 0,
-    )
-    .with_quantifier(labels.get_first_label(), labels.get_second_label());
-    let mut link = cuca.new_link(Some(location), cl1, cl2, link_type, link_arg);
-    if matches!(direction, Direction::Left | Direction::Up) {
-        link = cuca.get_inv(link);
+    let links = if matches!(direction, Direction::Left | Direction::Up) {
+        links.into_iter().map(|link| cuca.get_inv(link)).collect()
+    } else {
+        links
+    };
+    for link in links {
+        let link_mut = cuca.link_mut(link);
+        link_mut.link_arrow = labels.get_link_arrow();
+        link_mut.set_colors(link_colors.clone());
+        link_mut.apply_style(arrow_style);
+        if let Some(stereotype) = arg.get("STEREOTYPE", 0) {
+            link_mut.stereotype = Some(Stereotype::new(stereotype));
+        }
+        cuca.add_link(link);
     }
-    let link_mut = cuca.link_mut(link);
-    link_mut.link_arrow = labels.get_link_arrow();
-    link_mut.set_colors(link_colors);
-    link_mut.apply_style(arg.get_lazzy("ARROW_STYLE", 0));
-    if let Some(stereotype) = arg.get("STEREOTYPE", 0) {
-        link_mut.stereotype = Some(Stereotype::new(stereotype));
-    }
-    cuca.add_link(link);
     Ok(())
+}
+
+/// The node showing the label of a link that `-[node]->` or `componentDiagramEdgeLabelStyle node` splits in
+/// two, under a name no element has.
+fn create_label_node(
+    diagram: &mut DescriptionDiagram,
+    location: &LineLocation,
+    label: Display,
+) -> Result<EntityId, CommandError> {
+    loop {
+        let name = diagram.cuca.get_unique_sequence("edge_label_");
+        let quark = diagram.cuca.quark_in_context(true, &name)?;
+        if diagram.cuca.quark(quark).get_data().is_none() {
+            return diagram.cuca.really_create_leaf(
+                Some(location),
+                quark,
+                label,
+                LeafType::StateTransitionLabel,
+            );
+        }
+    }
 }
 
 /// The decorations at both ends, and the line `.`, `~` or `=` in the body asks for.
 fn link_type(arg: &RegexResult, queue: &str) -> LinkType {
     let head = |key| {
         arg.get(key, 0)
-            .map(|head| java::trim(head).to_lowercase().replace('_', ""))
+            .map(|head| crate::text::trin(head).to_lowercase().replace('_', ""))
     };
     let decor1 = LinkDecor::lookup_decors1(head("HEAD1").as_deref());
     let decor2 = LinkDecor::lookup_decors2(head("HEAD2").as_deref());
@@ -352,7 +411,7 @@ impl SingleLineCommand<DescriptionDiagram> for CreateElementFull {
         let symbol_arg = arg.get("SYMBOL", 0);
         let business = symbol_arg.is_some_and(|symbol| symbol.ends_with('/'));
         let symbol = if let Some(interface) = code_raw.strip_prefix("()") {
-            code_raw = without_quotes_or_brackets(java::trim(interface));
+            code_raw = without_quotes_or_brackets(crate::text::trin(interface));
             Some("interface")
         } else if code_char == Some('(') || code_display == Some('(') {
             Some(business_variant(

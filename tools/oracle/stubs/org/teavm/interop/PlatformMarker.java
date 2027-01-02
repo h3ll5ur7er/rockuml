@@ -1,1 +1,2 @@
-package org.teavm.interop; public @interface PlatformMarker {}
+package org.teavm.interop;
+public @interface PlatformMarker { String[] value() default {}; }

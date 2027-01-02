@@ -315,7 +315,7 @@ fn is_method_at(i: usize, raw_body: &[String]) -> bool {
 fn remove_final_empty_members(result: &mut Vec<Member>) {
     while result
         .last()
-        .is_some_and(|member| java::trim(&member.get_display(false)).is_empty())
+        .is_some_and(|member| crate::text::trin(&member.get_display(false)).is_empty())
     {
         result.pop();
     }

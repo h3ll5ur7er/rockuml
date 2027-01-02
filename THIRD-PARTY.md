@@ -3,6 +3,9 @@
 rockuml's binaries and wasm module embed the content below, as PlantUML's distribution does. Each part
 remains under the license of its authors.
 
+Two parts of PlantUML's distribution are left out because they are under the GPL: the theme `sunlust` and the
+standard library `adaml`.
+
 ## Fonts
 
 The Liberation Sans, Serif and Mono fonts, Copyright (c) 2012 Red Hat, Inc., with digitized data
@@ -58,7 +61,6 @@ license in their own header, which rockuml keeps:
 | [Drakemor](https://github.com/Drakemor) | 8 | MIT |
 | [future-architect](https://github.com/future-architect) | 3 | Apache License, Version 2.0 |
 | KingPlus-lang | 1 | MIT |
-| Artem V. Ageev | `sunlust` | GPL 3+ |
 | Matthew Leather, Denis Bondarenko, Bharat Rajagopalan, The-Lum | 9 | as distributed with PlantUML |
 
 ## Standard library
@@ -68,7 +70,6 @@ The `<lib/...>` includes are the libraries of PlantUML's standard library
 
 | Library | Version | Project |
 |---|---|---|
-| `adaml` | 0.1.2 | https://github.com/rocher/AdaML |
 | `archimate` | 3.2.2 | https://github.com/plantuml-stdlib/Archimate-PlantUML |
 | `aws` | 18.02.22 | https://github.com/milo-minderbinder/AWS-PlantUML |
 | `awslib` | 14.0.0 | https://github.com/awslabs/aws-icons-for-plantuml |

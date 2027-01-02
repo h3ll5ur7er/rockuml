@@ -8,7 +8,7 @@ use super::image::{
     EntityImageDescription, EntityImageEmptyPackage, EntityImageJson, EntityImageLollipopInterface,
     EntityImageMap, EntityImageNote, EntityImageObject, EntityImagePort, EntityImagePseudoState,
     EntityImageState, EntityImageState2, EntityImageStateBorder, EntityImageStateEmptyDescription,
-    EntityImageSynchroBar, EntityImageTips,
+    EntityImageSynchroBar, EntityImageTips, EntityImageTransitionLabel,
 };
 use crate::abel::{Entity, EntityId, LeafType};
 use crate::diagram::NotYetPorted;
@@ -38,7 +38,9 @@ pub(crate) fn create_entity_image_block(
         LeafType::Activity => Ok(Box::new(EntityImageActivity::new(entity, diagram))),
         LeafType::Portin | LeafType::Portout => Ok(Box::new(EntityImagePort::new(entity, diagram))),
         LeafType::State => Ok(state_image(entity, diagram)),
-        LeafType::CircleStart => Ok(Box::new(EntityImageCircleStart::new(entity, diagram))),
+        LeafType::CircleStart | LeafType::Junction => {
+            Ok(Box::new(EntityImageCircleStart::new(entity, diagram)))
+        }
         LeafType::CircleEnd => Ok(Box::new(EntityImageCircleEnd::new(entity, diagram))),
         LeafType::Branch | LeafType::StateChoice => {
             Ok(Box::new(EntityImageBranch::new(entity, diagram)))
@@ -69,7 +71,9 @@ pub(crate) fn create_entity_image_block(
             }
         }
         LeafType::PseudoState => Ok(Box::new(EntityImagePseudoState::new(entity, diagram))),
-        LeafType::StateTransitionLabel => not_ported("EntityImageTransitionLabel"),
+        LeafType::StateTransitionLabel => {
+            Ok(Box::new(EntityImageTransitionLabel::new(entity, diagram)))
+        }
         LeafType::DeepHistory => Ok(Box::new(EntityImagePseudoState::deep_history(
             entity, diagram,
         ))),

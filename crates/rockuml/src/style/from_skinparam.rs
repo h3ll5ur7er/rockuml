@@ -3,10 +3,10 @@
 use std::collections::BTreeMap;
 use std::sync::LazyLock;
 
+use super::Style;
 use super::names::{PName, SName};
 use super::signature::StyleSignature;
-use super::value::Value;
-use super::{STEREOTYPE_PRIORITY, Style};
+use super::value::{Specificity, Value};
 
 /// One style property a skinparam sets.
 struct Target {
@@ -170,6 +170,26 @@ static KNOWLEDGE: LazyLock<Vec<(String, Target)>> = LazyLock::new(|| {
     knowledge.convert("classFontStyle", FontStyle, &[Element, Class, Header]);
     knowledge.convert("classFontColor", FontColor, &[Element, Class, Header]);
     knowledge.convert("classFontName", FontName, &[Element, Class, Header]);
+    knowledge.convert(
+        "classStereotypeFontSize",
+        FontSize,
+        &[Element, Class, Stereotype],
+    );
+    knowledge.convert(
+        "classStereotypeFontStyle",
+        FontStyle,
+        &[Element, Class, Stereotype],
+    );
+    knowledge.convert(
+        "classStereotypeFontColor",
+        FontColor,
+        &[Element, Class, Stereotype],
+    );
+    knowledge.convert(
+        "classStereotypeFontName",
+        FontName,
+        &[Element, Class, Stereotype],
+    );
     knowledge.convert("classAttributeFontSize", FontSize, &[Element, Class]);
     knowledge.convert("classAttributeFontStyle", FontStyle, &[Element, Class]);
     knowledge.convert("classAttributeFontColor", FontColor, &[Element, Class]);
@@ -446,17 +466,18 @@ impl Converter<'_> {
 
     fn next_value(&mut self, text: &str) -> Value {
         *self.counter += 1;
-        Value::regular(text, *self.counter)
+        Value::regular(text, Specificity::at_order(*self.counter))
     }
 
     fn add(&mut self, property: PName, value: Value, selector: &[SName]) {
         let mut signature = StyleSignature::of(selector);
         let value = match self.stereotype {
             Some(stereotypes) => {
-                for stereotype in crate::java::split(stereotypes, "&") {
-                    signature = signature.with_stereotype(&stereotype);
+                let names = crate::java::split(stereotypes, "&");
+                for stereotype in &names {
+                    signature = signature.with_stereotype(stereotype);
                 }
-                value.with_added_priority(STEREOTYPE_PRIORITY)
+                value.with_stereotype_count(names.len())
             }
             None => value,
         };
@@ -480,7 +501,7 @@ mod tests {
                     "{:?} {property:?}={}({})",
                     style.signature(),
                     Some(value).as_string(),
-                    value.priority()
+                    value.specificity().order()
                 )
             })
             .collect()
@@ -520,10 +541,13 @@ mod tests {
         let mut counter = 0;
         let styles = skinparam_styles("nodebackgroundcolor<<db&big>>", "red", &mut counter);
         assert_eq!(
-            styles[0].value(PName::BackGroundColor).unwrap().priority(),
-            1 + STEREOTYPE_PRIORITY
+            styles[0]
+                .value(PName::BackGroundColor)
+                .unwrap()
+                .specificity(),
+            Specificity::at_order(1).with_stereotype_count(2)
         );
-        assert!(styles[0].signature().has_stereotypes());
+        assert_eq!(styles[0].signature().stereotype_count(), 2);
     }
 
     #[test]

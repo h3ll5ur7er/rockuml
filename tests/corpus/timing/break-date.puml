@@ -1,0 +1,23 @@
+@startuml
+mode compact
+time-axis unit "day"
+concise "Website" as WS
+rectangle "Server" as S
+scale 86400 as 60 pixels
+
+@2019/07/02
+WS is Online
+S is Up
+
+@2019/07/04
+WS is Offline
+
+@2019/12/20
+WS is Online
+S is Down
+
+@2019/12/23
+WS is Offline
+
+break 2019/07/06 to 2019/12/18
+@enduml

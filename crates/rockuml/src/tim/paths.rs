@@ -1,7 +1,10 @@
 //! Resolves `!include`d names to files on disk or in the standard library, relative to the including file.
 
+use std::cell::RefCell;
 use std::path::{Component, Path, PathBuf};
+use std::rc::Rc;
 
+use super::zip;
 use crate::file_policy;
 use crate::host::Host;
 use crate::java::RuntimeException;
@@ -15,12 +18,17 @@ pub(crate) enum Folder {
         library: String,
         path: String,
     },
+    Zip {
+        archive: PathBuf,
+        directory: String,
+    },
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
 pub(super) enum InputFile {
     Local(PathBuf),
     Stdlib { library: String, path: String },
+    Zip { archive: PathBuf, entry: String },
 }
 
 impl InputFile {
@@ -31,34 +39,83 @@ impl InputFile {
                 let file = path.to_lowercase().replace(".puml", "");
                 Stdlib::retrieve(library)?.puml_resource(&file)
             }
+            InputFile::Zip { archive, entry } => zip::read_entry(&host.read_file(archive)?, entry),
         }
     }
 
     pub(super) fn parent_folder(&self) -> Folder {
         match self {
             InputFile::Local(path) => {
-                Folder::Regular(path.parent().map(Path::to_path_buf).unwrap_or_default())
+                Folder::Regular(path.parent().map_or_default(Path::to_path_buf))
             }
             InputFile::Stdlib { library, path } => Folder::Stdlib {
                 library: library.clone(),
                 path: path.clone(),
             },
+            InputFile::Zip { archive, entry } => Folder::Zip {
+                archive: archive.clone(),
+                directory: entry
+                    .rsplit_once('/')
+                    .map_or_else(String::new, |(parent, _)| parent.to_owned()),
+            },
+        }
+    }
+
+    /// What tells whether a file on disk was included before.
+    pub(super) fn identity(&self) -> Option<PathBuf> {
+        match self {
+            InputFile::Local(path) => Some(normalize(path)),
+            InputFile::Stdlib { .. } | InputFile::Zip { .. } => None,
         }
     }
 }
 
-#[derive(Clone, Debug)]
-pub(super) struct PathSystem {
+#[derive(Clone)]
+pub(crate) struct PathSystem {
     current: Folder,
+    /// The ZIP archives `!import` named. Clones share them, so that an archive one diagram of a file imports
+    /// is there for the next ones too.
+    imported: Rc<RefCell<Vec<PathBuf>>>,
 }
 
 impl PathSystem {
-    pub(super) fn new(current: Folder) -> Self {
-        Self { current }
+    pub(crate) fn new(current: Folder) -> Self {
+        Self {
+            current,
+            imported: Rc::default(),
+        }
     }
 
     pub(super) fn current_folder(&self) -> &Folder {
         &self.current
+    }
+
+    /// Makes `folder` the base for relative names and returns the previous one, to go back to later.
+    pub(super) fn enter(&mut self, folder: Folder) -> Folder {
+        std::mem::replace(&mut self.current, folder)
+    }
+
+    /// Looks for later files in the archive `name` too; `false` when there is no such file. It is looked for
+    /// like an included file, then in the working directory.
+    pub(super) fn import(&self, name: &str, host: &dyn Host) -> bool {
+        let is_special = name.starts_with('<') || is_url(name);
+        let found = if is_special {
+            None
+        } else {
+            self.input_file(name, host).ok().flatten()
+        };
+        let archive = match found {
+            Some(InputFile::Local(path)) => path,
+            _ => match existing(host, PathBuf::from(name)) {
+                Some(InputFile::Local(path)) => path,
+                _ => return false,
+            },
+        };
+        let mut imported = self.imported.borrow_mut();
+        if !imported.contains(&archive) {
+            imported.push(archive);
+        }
+        true
     }
 
     /// Fails for URLs, which rockuml does not fetch.
@@ -69,7 +126,7 @@ impl PathSystem {
         name: &str,
         host: &dyn Host,
     ) -> Result<Option<InputFile>, RuntimeException> {
-        if name.starts_with("http://") || name.starts_with("https://") {
+        if is_url(name) {
             return Err(RuntimeException);
         }
         if let Some(inner) = name
@@ -97,7 +154,7 @@ impl PathSystem {
             };
             return Ok(existing(host, normalize(&home.join(relative))));
         }
-        Ok(match &self.current {
+        let in_current_folder = match &self.current {
             Folder::Regular(directory) => {
                 let path = Path::new(name);
                 let path = if path.is_absolute() {
@@ -111,8 +168,41 @@ impl PathSystem {
                 library: library.clone(),
                 path: normalize_slashes(&format!("{path}/{name}")),
             }),
-        })
+            Folder::Zip { archive, directory } => {
+                let entry = if name.starts_with('/') {
+                    normalize_slashes(name)
+                } else {
+                    normalize_slashes(&format!("{directory}/{name}"))
+                };
+                Some(InputFile::Zip {
+                    archive: archive.clone(),
+                    entry,
+                })
+            }
+        };
+        let is_missing = match &in_current_folder {
+            Some(file @ InputFile::Zip { .. }) => file.read(host).is_none(),
+            Some(_) => false,
+            None => true,
+        };
+        if !is_missing {
+            return Ok(in_current_folder);
+        }
+        let in_archive = self
+            .imported
+            .borrow()
+            .iter()
+            .map(|archive| InputFile::Zip {
+                archive: archive.clone(),
+                entry: normalize_slashes(name),
+            })
+            .find(|file| file.read(host).is_some());
+        Ok(in_archive.or(in_current_folder))
     }
+}
+
+fn is_url(name: &str) -> bool {
+    name.starts_with("http://") || name.starts_with("https://")
 }
 
 /// A file the security profile refuses does not exist for the diagram.

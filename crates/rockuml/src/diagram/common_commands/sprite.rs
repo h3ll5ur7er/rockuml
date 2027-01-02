@@ -294,7 +294,7 @@ fn gray_level_sprite(
     if arg.get("DIM", 3).is_none() {
         return Ok(level.build_sprite(width, height, strings));
     }
-    let compressed: String = strings.iter().map(|text| crate::java::trim(text)).collect();
+    let compressed: String = strings.iter().map(|text| crate::text::trin(text)).collect();
     level
         .build_sprite_z(width, height, &compressed)
         .ok_or_else(|| CommandError::new("Cannot decode sprite."))

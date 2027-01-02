@@ -321,7 +321,7 @@ stop
 @enduml
 ```
 
-The older form with the colour in front, `#pink:Do something;`, still works, but PlantUML 1.2026.8 marks it as deprecated with a note in the diagram.
+The older form with the colour in front, `#pink:Do something;`, still parses, but the colour is ignored, and a note above the diagram shows how to write the line instead. The same goes for `if`, `elseif`, `switch`, `while` and `repeat`: their colour comes last too, as in `if (Ready?) then (yes) <<#LightGreen>>`.
 
 ## The legacy syntax
 

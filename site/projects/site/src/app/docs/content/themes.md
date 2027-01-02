@@ -10,7 +10,7 @@ note right of Oracle : try another theme\nin the first line
 @enduml
 ```
 
-A theme restyles a whole diagram with one line: colours, fonts, borders and shadows, for every kind of element. `!theme name` goes near the top of the diagram, and everything after it follows the theme. rockuml carries all 44 themes of PlantUML 1.2026.8; they work in the browser too, so edit the template above and try them.
+A theme restyles a whole diagram with one line: colours, fonts, borders and shadows, for every kind of element. `!theme name` goes near the top of the diagram, and everything after it follows the theme. rockuml carries all 44 themes of PlantUML 1.2026.10; they work in the browser too, so edit the template above and try them.
 
 ## Choosing a theme
 
@@ -19,11 +19,11 @@ The theme names are:
 | Family | Themes |
 |---|---|
 | Light | `plain`, `mono`, `lightgray`, `silver`, `sandstone`, `materia`, `materia-outline`, `minty`, `united`, `spacelab`, `spacelab-white`, `cerulean`, `cerulean-outline`, `cloudscape-design`, `aws-orange`, `vibrant`, `toy`, `mimeograph`, `sketchy`, `sketchy-outline` |
-| Dark | `cyborg`, `cyborg-outline`, `superhero`, `superhero-outline`, `black-knight`, `hacker`, `crt-green`, `crt-amber`, `metal`, `mars`, `amiga`, `sunlust`, `carbon-gray` |
+| Dark | `cyborg`, `cyborg-outline`, `superhero`, `superhero-outline`, `black-knight`, `hacker`, `crt-green`, `crt-amber`, `metal`, `mars`, `amiga`, `carbon-gray` |
 | Blue and grey | `bluegray`, `blueprint` |
 | reddress | `reddress-darkblue`, `reddress-darkgreen`, `reddress-darkorange`, `reddress-darkred`, `reddress-lightblue`, `reddress-lightgreen`, `reddress-lightorange`, `reddress-lightred` |
 
-`_none_` is the theme that changes nothing.
+`_none_` is the theme that changes nothing. PlantUML's `sunlust` is missing, because it is under the GPL.
 
 ## A few of them
 

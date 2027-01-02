@@ -150,7 +150,7 @@ fn end_partition() -> Box<dyn Command<ActivityDiagram>> {
 }
 
 /// `CommandLinkElement.UBREX_LINE_STYLE`: the styles of a link, like `#red,dashed`.
-const UBREX_LINE_STYLE: &str = "【 #〇+〴w ┇dotted┇dashed┇plain┇bold┇hidden┇norank┇single┇node┇thickness=〇+〴d】 〇*【 ,#〇+〴w ┇,dotted┇,dashed┇,plain┇,bold┇,hidden┇,norank┇,single┇,node┇,thickness=〇+〴d】";
+const UBREX_LINE_STYLE: &str = "【 #〇+〴w ┇dotted┇dashed┇plain┇bold┇hidden┇norank┇single┇node┇nonode┇thickness=〇+〴d】 〇*【 ,#〇+〴w ┇,dotted┇,dashed┇,plain┇,bold┇,hidden┇,norank┇,single┇,node┇,nonode┇,thickness=〇+〴d】";
 
 /// PlantUML's `UBrexCommandIf`: `if "test" then`, after an optional source and arrow, opens a branch.
 fn if_command() -> Box<dyn Command<ActivityDiagram>> {

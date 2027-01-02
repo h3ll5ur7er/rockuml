@@ -20,12 +20,19 @@ use crate::stereo::Stereotype;
 use crate::style::{PName, SName, Style, StyleSignature, ValueReading};
 use crate::svek::image::Opale;
 
-/// How a state player draws its states (`TimingStyle`).
+/// How a state player draws its states: `PlayerRobust`, `PlayerConcise` or `PlayerRectangle`.
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub(super) enum TimingStyle {
     Robust,
     Concise,
     Rectangle,
+}
+
+/// How a numeric player joins two values: `PlayerAnalog` with a line, `PlayerDigital` with a step.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(super) enum NumericStyle {
+    Analog,
+    Digital,
 }
 
 pub(super) struct Player {
@@ -43,7 +50,7 @@ pub(super) enum PlayerKind {
     State(AbstractStatePlayer),
     Clock(PlayerClock),
     Binary(PlayerBinary),
-    Analog(PlayerAnalog),
+    Numeric(AbstractNumericPlayer),
 }
 
 pub(super) struct AbstractStatePlayer {
@@ -70,8 +77,9 @@ pub(super) struct PlayerBinary {
     pub(super) initial_states: Option<Vec<String>>,
 }
 
-#[derive(Default)]
-pub(super) struct PlayerAnalog {
+/// A player whose states are numbers.
+pub(super) struct AbstractNumericPlayer {
+    pub(super) style: NumericStyle,
     pub(super) time_series: TimeSeries,
     pub(super) constraints: Vec<TimeConstraint>,
     pub(super) initial_state: Option<f64>,
@@ -94,7 +102,10 @@ impl Player {
             },
             PlayerKind::Clock(_) => (SName::Clock, 30),
             PlayerKind::Binary(_) => (SName::Binary, 30),
-            PlayerKind::Analog(_) => (SName::Analog, 100),
+            PlayerKind::Numeric(numeric) => match numeric.style {
+                NumericStyle::Analog => (SName::Analog, 100),
+                NumericStyle::Digital => (SName::Digital, 100),
+            },
         };
         Self {
             title: Display::with_newlines(title),
@@ -168,7 +179,7 @@ impl Player {
         match &mut self.kind {
             PlayerKind::State(player) => player.set_state(now, comment, colors, states),
             PlayerKind::Binary(player) => player.set_state(now, comment, colors, &states),
-            PlayerKind::Analog(player) => player.set_state(now, &states[0]),
+            PlayerKind::Numeric(player) => player.set_state(now, &states[0]),
             PlayerKind::Clock(_) => {}
         }
     }
@@ -189,14 +200,14 @@ impl Player {
                 },
             ),
             PlayerKind::Binary(player) => (&mut player.constraints, 2.5),
-            PlayerKind::Analog(player) => (&mut player.constraints, 1.0),
+            PlayerKind::Numeric(player) => (&mut player.constraints, 1.0),
             PlayerKind::Clock(_) => return,
         };
         constraints.push(TimeConstraint {
             margin_x,
             tick1,
             tick2,
-            label: Display::with_newlines(message.unwrap_or_default()),
+            label: message.map_or_else(Display::default, Display::with_newlines),
             color,
         });
     }
@@ -356,7 +367,17 @@ fn convert(value: &str) -> String {
     .to_owned()
 }
 
-impl PlayerAnalog {
+impl AbstractNumericPlayer {
+    pub(super) fn new(style: NumericStyle) -> Self {
+        Self {
+            style,
+            time_series: TimeSeries::default(),
+            constraints: Vec::new(),
+            initial_state: None,
+            ticks_every: None,
+        }
+    }
+
     fn set_state(&mut self, now: Option<TimeTick>, value: &str) {
         let value = value.parse().unwrap_or(0.0);
         match now {
@@ -566,7 +587,7 @@ impl TimingNote {
     }
 }
 
-/// The values of an analog player over time (`TimeSeries`).
+/// The values of a numeric player over time (`TimeSeries`).
 #[derive(Default)]
 pub(super) struct TimeSeries {
     pub(super) values: BTreeMap<TimeTick, f64>,
@@ -628,7 +649,7 @@ impl TimeSeries {
             }
             last = Some((key, v2));
         }
-        last.expect("an analog player with a value").1
+        last.expect("a numeric player with a value").1
     }
 }
 
@@ -662,7 +683,7 @@ mod tests {
     use super::decimal_format;
 
     #[test]
-    fn analog_values_print_like_decimal_format() {
+    fn numeric_values_print_like_decimal_format() {
         assert_eq!(decimal_format(-3.0, 1, 1), "-3.0");
         assert_eq!(decimal_format(6.0, 1, 1), "6.0");
         assert_eq!(decimal_format(0.125, 2, 2), "0.12");

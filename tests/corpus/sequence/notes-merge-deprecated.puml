@@ -1,0 +1,20 @@
+@startuml
+participant Alice
+participant Bob
+note over Alice : first
+/ note over Bob : merged
+note left of Alice : left
+/ note right of Bob
+merged too,
+with the same warning
+end note
+note over Alice, Bob : both
+/ note over Alice, Bob : no warning here
+group work
+  Alice -> Bob : hello
+end
+note top : not after a group
+ref over Alice, Bob : elsewhere
+note bottom : not on a reference
+note right : fine
+@enduml

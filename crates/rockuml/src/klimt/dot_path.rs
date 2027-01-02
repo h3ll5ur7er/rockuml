@@ -10,6 +10,10 @@ pub(crate) struct DotPath {
 }
 
 impl DotPath {
+    pub(crate) fn of(beziers: Vec<XCubicCurve2D>) -> Self {
+        Self { beziers }
+    }
+
     #[must_use]
     pub(crate) fn add_curve(&self, curve: XCubicCurve2D) -> Self {
         let mut beziers = self.beziers.clone();
@@ -34,6 +38,25 @@ impl DotPath {
 
     pub(crate) fn get_end_point(&self) -> XPoint2D {
         self.beziers[self.beziers.len() - 1].get_p2()
+    }
+
+    /// Points of the path, a few pixels apart.
+    pub(crate) fn sample(&self) -> Vec<XPoint2D> {
+        fn sample(curve: XCubicCurve2D, result: &mut Vec<XPoint2D>) {
+            let (p1, p2) = (curve.get_ctrl_p1(), curve.get_ctrl_p2());
+            if curve.get_flatness_sq() > 0.5 || p1.distance(p2) > 4.0 {
+                let (left, right) = curve.subdivide();
+                sample(left, result);
+                sample(right, result);
+            } else {
+                result.extend([p1, p2]);
+            }
+        }
+        let mut result = Vec::new();
+        for curve in &self.beziers {
+            sample(*curve, &mut result);
+        }
+        result
     }
 
     /// Moves the start and its control point; a move longer than the first curve drops that curve.

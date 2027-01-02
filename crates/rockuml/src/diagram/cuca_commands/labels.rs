@@ -45,8 +45,9 @@ impl Labels {
             LazyLock::new(|| plantuml_regex("^[%g]([^%g]+)[%g]([^%g]+)$"));
         static SECOND_LABEL_ONLY: LazyLock<Regex> =
             LazyLock::new(|| plantuml_regex("^([^%g]+)[%g]([^%g]+)[%g]$"));
-        let middle =
-            |text: &str| java::trim(without_quotes_or_brackets(java::trim(text))).to_owned();
+        let middle = |text: &str| {
+            crate::text::trin(without_quotes_or_brackets(crate::text::trin(text))).to_owned()
+        };
         if self.first_label.is_none() && self.second_label.is_none() {
             if let Some(m) = BOTH_LABELS.captures(label_link) {
                 self.first_label = Some(m[1].to_owned());
@@ -118,13 +119,13 @@ impl StringWithArrow {
             ">" => labelled(LinkArrow::DirectNormal, None),
             _ => {
                 if let Some(rest) = complete_label.strip_prefix("< ") {
-                    labelled(LinkArrow::Backward, Some(java::trim(rest)))
+                    labelled(LinkArrow::Backward, Some(crate::text::trin(rest)))
                 } else if let Some(rest) = complete_label.strip_prefix("> ") {
-                    labelled(LinkArrow::DirectNormal, Some(java::trim(rest)))
+                    labelled(LinkArrow::DirectNormal, Some(crate::text::trin(rest)))
                 } else if let Some(rest) = complete_label.strip_suffix(" >") {
-                    labelled(LinkArrow::DirectNormal, Some(java::trim(rest)))
+                    labelled(LinkArrow::DirectNormal, Some(crate::text::trin(rest)))
                 } else if let Some(rest) = complete_label.strip_suffix(" <") {
-                    labelled(LinkArrow::Backward, Some(java::trim(rest)))
+                    labelled(LinkArrow::Backward, Some(crate::text::trin(rest)))
                 } else {
                     labelled(LinkArrow::NoneOrSeveral, Some(complete_label))
                 }

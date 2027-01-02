@@ -178,7 +178,7 @@ impl TimingDiagram {
             .add_time(TimeTick::new(period, TimingFormat::Decimal));
     }
 
-    /// A binary or analog player, which `mode compact` alone makes compact.
+    /// A binary or numeric player, which `mode compact` alone makes compact.
     fn create_player_signal(
         &mut self,
         code: &str,
@@ -251,7 +251,7 @@ impl TimingDiagram {
             tick1,
             player2,
             tick2,
-            label: Display::with_newlines(label.unwrap_or_default()),
+            label: label.map_or_else(Display::default, Display::with_newlines),
             color,
         });
     }
@@ -269,6 +269,16 @@ impl TimingDiagram {
             caption,
             colors,
         });
+    }
+
+    fn add_break(&mut self, from: TimeTick, to: TimeTick) -> CommandResult {
+        if from >= to {
+            return Err(CommandError::new("A break must end after it starts"));
+        }
+        if !self.ruler.add_break(from, to) {
+            return Err(CommandError::new("Breaks cannot overlap"));
+        }
+        Ok(())
     }
 
     fn panels_of<'a>(&'a self, player: &'a Player) -> Box<dyn Panels + 'a> {
@@ -380,7 +390,14 @@ impl TimingDiagram {
             player.draw_frame_title(&ug_frame, self.skin());
             let panels = self.panels_of(player);
             panels.draw_left_panel(&ug_player, part1_max_width);
-            panels.draw_right_panel(&ug_player.translated(part1_max_width, 0.0));
+            let ug_right = ug_player.translated(part1_max_width, 0.0);
+            panels.draw_right_panel(&ug_right);
+            self.ruler.draw_breaks(
+                &ug_right,
+                panels.get_full_height(string_bounder),
+                &self.get_break_back_color(player),
+                self.skin(),
+            );
         }
         self.ruler.draw_time_axis(
             &ug_part2.translated(0.0, height_inner),
@@ -393,6 +410,19 @@ impl TimingDiagram {
         }
         for highlight in &self.highlights {
             self.draw_highlight_lines(&ug_part2, highlight, height_inner);
+        }
+    }
+
+    /// What covers the signal inside a break: the player's background, else the diagram's.
+    fn get_break_back_color(&self, player: &Player) -> HColor {
+        if let Some(background) = &player.general_background_color {
+            return background.clone();
+        }
+        let back = self.skin().get_background_color();
+        if back.is_transparent() {
+            HColor::WHITE
+        } else {
+            back
         }
     }
 

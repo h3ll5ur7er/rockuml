@@ -1,6 +1,6 @@
 //! The lines one command consumes: a single line, or a whole block for multi-line commands.
 
-use crate::text::StringLocated;
+use crate::text::{LineLocation, StringLocated};
 
 #[derive(Clone, Debug, Default, PartialEq)]
 pub(crate) struct BlocLines {
@@ -35,6 +35,11 @@ impl BlocLines {
 
     pub(crate) fn first(&self) -> Option<&StringLocated> {
         self.lines.first()
+    }
+
+    /// Where the first line was written; nowhere for no lines (`getLocation`).
+    pub(crate) fn location(&self) -> Option<&LineLocation> {
+        self.first().map(StringLocated::location)
     }
 
     pub(crate) fn last(&self) -> Option<&StringLocated> {

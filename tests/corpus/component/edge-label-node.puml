@@ -1,0 +1,16 @@
+@startuml
+skinparam componentDiagramEdgeLabelStyle node
+component Gone $gone
+[A] --> [B] : uses
+[A] "1" o-[#blue,dashed]-> "many" [C] : owns >
+[B] -[nonode]-> [C] : plain
+[B] -[hidden]-> [D] : invisible
+[C] -up-> [D] : back\nagain
+[A] --> Gone : orphan
+(Use) -[node,bold]-> [A] <<strong>>
+package P {
+  [E] ..> [F] : inside
+}
+P --> [D]
+remove $gone
+@enduml

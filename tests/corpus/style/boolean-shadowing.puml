@@ -1,0 +1,13 @@
+@startuml
+<style>
+root { Shadowing true }
+class { Shadowing no }
+usecase { Shadowing 5 }
+rectangle { Shadowing false }
+</style>
+allowmixing
+class None
+usecase Five
+rectangle Zero
+node Three
+@enduml

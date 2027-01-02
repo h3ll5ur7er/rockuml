@@ -246,7 +246,13 @@ impl<'a> Tile<'a> for CommunicationTile<'a> {
             }
             (area, ug)
         };
+        let diagram = self.arguments.diagram;
+        ug.start_group(&common.group_type_message(
+            &diagram.participant(self.message.participant1).uid,
+            &diagram.participant(self.message.participant2).uid,
+        ));
         component.draw_u(&ug, &area, context);
+        ug.close_group();
     }
 }
 

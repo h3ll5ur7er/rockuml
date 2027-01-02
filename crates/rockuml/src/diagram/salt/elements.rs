@@ -9,7 +9,6 @@ use regex::Regex;
 use super::data_source::Terminator;
 use crate::color::HColor;
 use crate::creole::{CreoleParser, Display, SheetBlock1};
-use crate::java::{self, JavaHashSet};
 use crate::klimt::font::{FontConfiguration, StringBounder, UFont};
 use crate::klimt::geom::{ClockwiseTopRightBottomLeft, XDimension2D};
 use crate::klimt::shape::{UEllipse, URectangle, USegment, UShape};
@@ -23,6 +22,12 @@ pub(super) trait Element {
     fn preferred_dimension(&self, string_bounder: &dyn StringBounder) -> XDimension2D;
 
     fn draw_u(&self, ug: &UGraphic, z_index: i32, dimension: XDimension2D);
+
+    /// Whether something in it, like an open drop-list, reaches out of the preferred dimension on purpose,
+    /// over what follows it.
+    fn may_draw_beyond_preferred_dimension(&self) -> bool {
+        false
+    }
 
     /// Plain text cells can mean something to the grid around them, like `*` merging cells.
     fn plain_text(&self) -> Option<&str> {
@@ -110,7 +115,7 @@ impl WidgetText {
             .count();
         let font = FontConfiguration::black_blue_true(font);
         Self {
-            block: text_block(&[java::trim(text).to_owned()], &font),
+            block: text_block(&[crate::text::trin(text).to_owned()], &font),
             char_length,
         }
     }
@@ -356,6 +361,10 @@ impl Droplist {
 }
 
 impl Element for Droplist {
+    fn may_draw_beyond_preferred_dimension(&self) -> bool {
+        self.open.is_some()
+    }
+
     fn preferred_dimension(&self, string_bounder: &dyn StringBounder) -> XDimension2D {
         self.text
             .dimension(string_bounder)
@@ -389,7 +398,9 @@ impl Element for Droplist {
                 .translated(x_line + 3.0, 6.0)
                 .draw(&UShape::polygon(arrow));
         }
-        if let Some(open) = &self.open {
+        if let Some(open) = &self.open
+            && z_index == 1
+        {
             let options = open.calculate_dimension(string_bounder);
             let width = options.width.max(dimension.width - 1.0);
             let ug = ug.translated(0.0, dimension.height - 1.0);
@@ -651,6 +662,12 @@ fn ensure_span(starts: &mut [f64], first: usize, last: usize, size: f64) {
 }
 
 impl Element for Pyramid {
+    fn may_draw_beyond_preferred_dimension(&self) -> bool {
+        self.cells
+            .iter()
+            .any(|(element, _)| element.may_draw_beyond_preferred_dimension())
+    }
+
     fn preferred_dimension(&self, string_bounder: &dyn StringBounder) -> XDimension2D {
         let Starts { rows, cols } = self.starts(string_bounder);
         XDimension2D::new(
@@ -774,6 +791,10 @@ fn triangle(corners: [(f64, f64); 3]) -> UShape {
 }
 
 impl Element for PyramidScrolled {
+    fn may_draw_beyond_preferred_dimension(&self) -> bool {
+        self.pyramid.may_draw_beyond_preferred_dimension()
+    }
+
     fn preferred_dimension(&self, string_bounder: &dyn StringBounder) -> XDimension2D {
         let pyramid = self.pyramid.preferred_dimension(string_bounder);
         match self.scroll_strategy {
@@ -805,14 +826,13 @@ impl Element for PyramidScrolled {
     }
 }
 
-/// The lines of a grid, one segment per cell side. PlantUML keeps them in hash sets, whose order is the
-/// drawing order.
+/// The lines of a grid, one segment per cell side, drawn in the order they came.
 struct Grid<'a> {
     rows_start: &'a [f64],
     cols_start: &'a [f64],
     strategy: TableStrategy,
-    horizontals: JavaHashSet<(usize, usize)>,
-    verticals: JavaHashSet<(usize, usize)>,
+    horizontals: Vec<(usize, usize)>,
+    verticals: Vec<(usize, usize)>,
 }
 
 impl<'a> Grid<'a> {
@@ -821,8 +841,8 @@ impl<'a> Grid<'a> {
             rows_start,
             cols_start,
             strategy,
-            horizontals: JavaHashSet::default(),
-            verticals: JavaHashSet::default(),
+            horizontals: Vec::new(),
+            verticals: Vec::new(),
         };
         if matches!(
             strategy,
@@ -842,11 +862,11 @@ impl<'a> Grid<'a> {
     }
 
     fn horizontal(&mut self, row: usize, col: usize) {
-        self.horizontals.insert((row, col), segment_hash(row, col));
+        add_once(&mut self.horizontals, (row, col));
     }
 
     fn vertical(&mut self, row: usize, col: usize) {
-        self.verticals.insert((row, col), segment_hash(row, col));
+        add_once(&mut self.verticals, (row, col));
     }
 
     fn add_cell(&mut self, cell: &Cell) {
@@ -868,12 +888,12 @@ impl<'a> Grid<'a> {
     }
 
     fn draw_u(&self, ug: &UGraphic, title: Option<&SheetBlock1>) {
-        for &(row, col) in self.horizontals.iter() {
+        for &(row, col) in &self.horizontals {
             let width = self.cols_start[col + 1] - self.cols_start[col];
             ug.translated(self.cols_start[col], self.rows_start[row])
                 .draw(&UShape::Line { dx: width, dy: 0.0 });
         }
-        for &(row, col) in self.verticals.iter() {
+        for &(row, col) in &self.verticals {
             let height = self.rows_start[row + 1] - self.rows_start[row];
             ug.translated(self.cols_start[col], self.rows_start[row])
                 .draw(&UShape::Line {
@@ -897,9 +917,10 @@ impl<'a> Grid<'a> {
     }
 }
 
-/// `Segment.hashCode`.
-fn segment_hash(row: usize, col: usize) -> i32 {
-    (row * 47 + col) as i32
+fn add_once(segments: &mut Vec<(usize, usize)>, segment: (usize, usize)) {
+    if !segments.contains(&segment) {
+        segments.push(segment);
+    }
 }
 
 #[cfg(test)]

@@ -13,10 +13,10 @@ use reader::{ReadFilterMergeLines, ReadLine, ReadLineReader, UncommentReadLine};
 use std::path::{Path, PathBuf};
 
 use crate::host::Host;
-use crate::java;
 use crate::pattern::plantuml_regex;
 use crate::text::{LineLocation, StringLocated};
-use crate::tim::{self, Definitions, Folder};
+use crate::tim::{self, Definitions, Folder, PathSystem};
+use crate::warning::Warnings;
 
 pub use crate::tim::{PreprocessorEnvironment, java_date_string};
 
@@ -35,7 +35,9 @@ pub struct PreprocessedBlock {
     lines: Vec<StringLocated>,
     /// The block as written, before preprocessing.
     raw_lines: Vec<String>,
-    failed: bool,
+    /// The lines executed until an error stopped the preprocessor.
+    trace: Option<Vec<StringLocated>>,
+    warnings: Warnings,
     /// The source's directory, which relative image paths resolve against.
     directory: PathBuf,
 }
@@ -49,8 +51,18 @@ impl PreprocessedBlock {
         &self.raw_lines
     }
 
+    /// What the preprocessor warns about, shown above the diagram.
+    pub(crate) fn warnings(&self) -> &Warnings {
+        &self.warnings
+    }
+
     pub(crate) fn directory(&self) -> &Path {
         &self.directory
+    }
+
+    /// The lines executed until an error stopped the preprocessor, the last one with the message.
+    pub(crate) fn trace(&self) -> Option<&[StringLocated]> {
+        self.trace.as_deref()
     }
 
     pub fn lines(&self) -> impl Iterator<Item = &str> {
@@ -59,7 +71,7 @@ impl PreprocessedBlock {
 
     /// Whether preprocessing stopped at an error, reported on the last line.
     pub fn failed(&self) -> bool {
-        self.failed
+        self.trace.is_some()
     }
 
     /// The output name given after `@startuml`, e.g. `@startuml diagram.png` names the output `diagram`.
@@ -70,7 +82,7 @@ impl PreprocessedBlock {
         static EXTENSION: LazyLock<Regex> =
             LazyLock::new(|| Regex::new(r"\.[a-zA-Z0-9_]{3}$").unwrap());
 
-        let first_line = java::trim(self.lines.first()?.text());
+        let first_line = crate::text::trin(self.lines.first()?.text());
         let captures = FILENAME.captures(first_line)?;
         let mut name = &captures[1];
         if let Some(comma) = name.find(',') {
@@ -88,14 +100,14 @@ impl PreprocessedBlock {
 /// continuation lines merged and comment prefixes removed), otherwise every line as written.
 ///
 /// `selector` picks the block: a number counts blocks from zero, anything else matches `id=...` on the
-/// start line. Without one, the first block is taken; if no block matches, nothing is.
+/// start line. Without one, the first block is taken. `None` when no block matches.
 pub(crate) fn read_lines_of_diagram(
     text: &str,
     extracted_description: &str,
     plain_description: &str,
     parent: Option<LineLocation>,
     selector: Option<&str>,
-) -> Vec<StringLocated> {
+) -> Option<Vec<StringLocated>> {
     let detected = read_all(UncommentReadLine::new(Box::new(ReadFilterMergeLines::new(
         Box::new(ReadLineReader::new(text, extracted_description, None)),
     ))));
@@ -103,7 +115,7 @@ pub(crate) fn read_lines_of_diagram(
         .iter()
         .any(|line| start_utils::is_start_directive(line.text()))
     {
-        return read_plain_lines(text, plain_description, parent);
+        return Some(read_plain_lines(text, plain_description, parent));
     }
     let mut starts = detected
         .iter()
@@ -120,15 +132,13 @@ pub(crate) fn read_lines_of_diagram(
             .ok()
             .and_then(|block: usize| starts.nth(block)),
         None => starts.next(),
-    };
-    let Some(start) = start else {
-        return Vec::new();
-    };
-    detected
+    }?;
+    let inside = detected
         .into_iter()
         .skip(start + 1)
         .take_while(|line| !start_utils::is_end_directive(line.text()))
-        .collect()
+        .collect();
+    Some(inside)
 }
 
 /// PlantUML tests the id against the line's debug form, `(SL) <text>`.
@@ -184,6 +194,7 @@ fn read_all(mut reader: impl ReadLine) -> Vec<StringLocated> {
 /// Splits the source into diagram blocks and preprocesses each in turn.
 pub fn preprocess(source: &Source, host: &dyn Host) -> Vec<PreprocessedBlock> {
     let mut blocks: Vec<PreprocessedBlock> = Vec::new();
+    let paths = PathSystem::new(Folder::Regular(source.directory.clone()));
     for lines in block::extract_blocks(
         source.text,
         source.description,
@@ -194,12 +205,13 @@ pub fn preprocess(source: &Source, host: &dyn Host) -> Vec<PreprocessedBlock> {
             host,
             &source.environment,
             &EarlierDefinitions(&blocks),
-            Folder::Regular(source.directory.clone()),
+            paths.clone(),
         );
         blocks.push(PreprocessedBlock {
             lines: preprocessed.lines,
             raw_lines: lines.iter().map(|line| line.text().to_owned()).collect(),
-            failed: preprocessed.failed,
+            trace: preprocessed.trace,
+            warnings: preprocessed.warnings,
             directory: source.directory.clone(),
         });
     }
@@ -220,11 +232,10 @@ impl Definitions for EarlierDefinitions<'_> {
                     .first()
                     .is_some_and(|first| first.text().eq_ignore_ascii_case(&signature))
             })
-            .map(|block| {
+            .map_or_default(|block| {
                 let inner = &block.lines[1..block.lines.len().saturating_sub(1).max(1)];
                 inner.iter().map(|line| line.text().to_owned()).collect()
             })
-            .unwrap_or_default()
     }
 }
 

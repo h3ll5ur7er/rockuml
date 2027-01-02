@@ -7,7 +7,6 @@ pub(crate) mod factory;
 mod multiline;
 mod single_line;
 mod ubrex_single_line;
-pub(crate) mod unported;
 
 pub(crate) use bloc_lines::BlocLines;
 pub(crate) use char_inspector::{CharInspector, PastTheEnd};
@@ -17,6 +16,7 @@ pub(crate) use single_line::{PatternCommand, SingleLine, SingleLineCommand};
 pub(crate) use ubrex_single_line::{UBrexSingleLine, ubrex_single_line};
 
 use crate::color::NoSuchColor;
+use crate::text::{LineLocation, StringLocated};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum CommandControl {
@@ -51,6 +51,8 @@ pub(crate) struct CommandError {
     pub message: String,
     /// Weighs the error against the errors of the other diagram types the lines were tried as.
     pub score: i32,
+    /// The line it belongs to, when that is one line of the several a command read.
+    pub location: Option<LineLocation>,
 }
 
 impl CommandError {
@@ -62,6 +64,15 @@ impl CommandError {
         Self {
             message: message.into(),
             score,
+            location: None,
+        }
+    }
+
+    /// `CommandExecutionResult.errorAt`.
+    pub(crate) fn at(message: impl Into<String>, line: &StringLocated) -> Self {
+        Self {
+            location: Some(line.location().clone()),
+            ..Self::new(message)
         }
     }
 

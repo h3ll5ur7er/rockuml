@@ -1,0 +1,31 @@
+@startuml
+analog "Analog" between -4.5 and 6.5 as A
+digital "Digital" between -4.5 and 6.5 as D
+digital "Free scale" as F
+compact digital "Compact" as C
+D ticks num on multiple 3
+D is 150 pixels height
+F is 60 pixels height
+
+D is 2
+@0
+A is 1.5
+F is 3
+C is 0
+
+@100
+A is -3
+D is -3
+F is 12.25
+
+@200
+A is 4
+D is 4
+C is 5
+
+@300
+A is 0
+D is 0
+F is 1
+D@100 <-> @200 : {hold}
+@enduml

@@ -3,6 +3,7 @@
 
 use super::{PName, Style, Value, ValueReading};
 use crate::color::{ColorType, Colors, HColor};
+use crate::java;
 use crate::klimt::HorizontalAlignment;
 use crate::klimt::fashion::Fashion;
 use crate::klimt::font::{FontConfiguration, UFont, UFontFace};
@@ -130,10 +131,16 @@ impl Style {
         max_width(&self.value(PName::MaximumWidth).as_string())
     }
 
-    /// `getShadowing`: the shadow's offset, none when the style sets none. PlantUML's fallback for unreadable
-    /// values never applies (it compares with `NaN`), so those read as NaN, which draws no shadow.
+    /// `getShadowing`: the shadow's offset. `true` and `false` mean what they do for `skinparam shadowing`.
     pub(crate) fn shadowing(&self) -> f64 {
-        self.value(PName::Shadowing).as_double()
+        let value = self.value(PName::Shadowing);
+        match java::trim(&value.as_string()).to_lowercase().as_str() {
+            "true" | "yes" => 3.0,
+            "false" | "no" => 0.0,
+            _ => Some(value.as_double())
+                .filter(|offset| !offset.is_nan())
+                .unwrap_or(0.0),
+        }
     }
 
     /// `getSymbolContext`: the element's own colours win over the style's.
@@ -155,18 +162,20 @@ impl Style {
             )
     }
 
-    /// The style with a colour set by the diagram element, which keeps the property's priority.
+    /// The style with a colour set by the diagram element, which keeps the property's specificity.
     #[must_use]
     pub(crate) fn eventually_override(&self, name: PName, color: Option<&HColor>) -> Style {
         let Some(color) = color else {
             return self.clone();
         };
-        let priority = self.value(name).map_or(0, Value::priority);
+        let specificity = self
+            .value(name)
+            .map_or_else(Default::default, Value::specificity);
         self.with_value(
             name,
             Value::Color {
                 color: color.clone(),
-                priority,
+                specificity,
             },
         )
     }

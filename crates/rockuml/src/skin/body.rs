@@ -73,7 +73,7 @@ fn title(
         .skip(2)
         .take(line.chars().count() - 4)
         .collect();
-    let display = Display::with_newlines(crate::java::trim(&inner));
+    let display = Display::with_newlines(crate::text::trin(&inner));
     Some(creole_text(
         display.lines(),
         font.clone(),

@@ -88,8 +88,7 @@ impl<'a> UMatcher<'a> {
         self.values
             .iter()
             .find(|(key, _)| key.starts_with(prefix))
-            .map(|(key, _)| self.find_values_by_key(key))
-            .unwrap_or_default()
+            .map_or_default(|(key, _)| self.find_values_by_key(key))
     }
 
     /// The values captured inside `prefix`, keyed as if it had been matched alone (`extractByPrefix`).

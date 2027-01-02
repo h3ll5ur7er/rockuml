@@ -142,8 +142,31 @@ fn the_server_reports_errors_and_what_it_cannot_do() {
     assert!(head.contains("Content-Type: application/json"), "{head}");
     assert_eq!(
         String::from_utf8(body).unwrap(),
-        r#"{"version":"1.2026.8","PicoWebServer":true,"formats":["png","svg"]}"#
+        r#"{"version":"1.2026.10","PicoWebServer":true,"formats":["png","svg"]}"#
     );
+}
+
+#[test]
+fn posted_options_cannot_reach_the_servers_files_or_programs() {
+    let server = Server::start();
+    for option in ["--config", "-I", "--dot-path", "-o", "--font"] {
+        let body = format!(r#"{{"source": "a -> b", "options": ["{option}", "/etc/passwd"]}}"#);
+        let (head, body) = server.post("/render", &body);
+        assert!(head.starts_with("HTTP/1.1 400"), "{head}");
+        let message = String::from_utf8(body).unwrap();
+        assert!(message.starts_with("Option not allowed here"), "{message}");
+    }
+}
+
+#[test]
+fn a_diagram_cannot_write_response_headers() {
+    let server = Server::start();
+    let (head, _) = server.post(
+        "/render",
+        r#"{"source": "!include x%chr(13)%chr(10)Injected: yes"}"#,
+    );
+    assert!(head.contains("X-PlantUML-Diagram-Error: "), "{head}");
+    assert!(!head.contains("\r\nInjected"), "{head}");
 }
 
 #[test]
