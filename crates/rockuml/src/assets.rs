@@ -91,6 +91,16 @@ mod tests {
     }
 
     #[test]
+    fn no_theme_is_under_the_gpl() {
+        for name in theme_names() {
+            let theme = get(&format!("themes/puml-theme-{name}.puml")).unwrap();
+            let theme = String::from_utf8_lossy(theme);
+            let license = theme.lines().find(|line| line.starts_with("license:"));
+            assert!(!license.unwrap_or_default().contains("GPL"), "{name}");
+        }
+    }
+
+    #[test]
     fn deflated_files_read_as_they_were() {
         assert_eq!(
             get("themes/puml-theme-cerulean.puml"),

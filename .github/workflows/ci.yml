@@ -199,11 +199,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          version=$(grep -m 1 '^version' Cargo.toml | cut -d '"' -f 2)
+          # What the generated list of pull requests cannot say, such as why something was removed.
+          notes="$(cat "release-notes/v$version.md" 2> /dev/null || true)"
           if [[ "$GITHUB_REF" == refs/tags/* ]]; then
-            gh release create "$GITHUB_REF_NAME" artifacts/* --generate-notes
+            gh release create "$GITHUB_REF_NAME" artifacts/* --notes "$notes" --generate-notes
           else
-            version=$(grep -m 1 '^version' Cargo.toml | cut -d '"' -f 2)
             gh release create "v$version-build.$GITHUB_RUN_NUMBER" artifacts/* \
-              --target "$GITHUB_SHA" --prerelease --generate-notes \
+              --target "$GITHUB_SHA" --prerelease --notes "$notes" --generate-notes \
               --title "rockuml $version build $GITHUB_RUN_NUMBER"
           fi

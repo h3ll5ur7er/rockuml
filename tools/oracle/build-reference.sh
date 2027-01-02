@@ -11,6 +11,9 @@
 # Graphviz's bundled Windows dot.exe is deliberately left out of the jar so that
 # PlantUML falls back to Smetana, the layout engine rockuml ports.
 #
+# The theme and the library rockuml leaves out for their license (THIRD-PARTY.md) are left out here too, so that
+# the lists of themes and libraries stay comparable.
+#
 # tools/oracle/smetana-trace/hooks.patch adds calls to a layout tracer (SmetanaTrace) to copies of a few
 # Smetana sources; reference/ itself stays untouched. The tracer is inert unless ROCKUML_SMETANA_TRACE is set.
 # tools/oracle/fixes.patch fixes the regressions of 1.2026.10 that rockuml does not copy, the same way.
@@ -55,6 +58,8 @@ echo "Copying resources..."
 (cd "$reference_sources" \
 	&& find . -type f ! -name '*.java' ! -path './META-INF/*' ! -name 'graphviz.dat' \
 	| tar cf - -T - ) | (cd "$build/classes" && tar xf -)
+rm -r "$build/classes/themes/puml-theme-sunlust.puml" "$build/classes/stdlib/adaml"
+cp "$repo_root/crates/rockuml/assets/stdlib/home.spm" "$build/classes/stdlib/home.spm"
 
 printf 'Main-Class: rockuml.oracle.OracleMain\n' > "$build/manifest.txt"
 "$jdk_bin/jar" cfm "$reference_jar" "$build/manifest.txt" -C "$build/classes" .

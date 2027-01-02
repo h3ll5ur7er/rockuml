@@ -1,5 +1,5 @@
 DPI: 96
-dimension: [ 424.1131 ; 752.0000 ]
+dimension: [ 424.1131 ; 736.0000 ]
 scaleFactor: 1.0000
 seed: -1322016630476533457
 svgLinkTarget: _top
@@ -725,7 +725,7 @@ ELLIPSE:
   backcolor: ff000000
 
 TEXT:
-  text: sunlust
+  text: superhero
   position: [ 12.0000 ; 668.4444 ]
   orientation: 0
   font: Serif.plain/16 []
@@ -743,7 +743,7 @@ ELLIPSE:
   backcolor: ff000000
 
 TEXT:
-  text: superhero
+  text: superhero-outline
   position: [ 12.0000 ; 684.4444 ]
   orientation: 0
   font: Serif.plain/16 []
@@ -761,7 +761,7 @@ ELLIPSE:
   backcolor: ff000000
 
 TEXT:
-  text: superhero-outline
+  text: toy
   position: [ 12.0000 ; 700.4444 ]
   orientation: 0
   font: Serif.plain/16 []
@@ -779,7 +779,7 @@ ELLIPSE:
   backcolor: ff000000
 
 TEXT:
-  text: toy
+  text: united
   position: [ 12.0000 ; 716.4444 ]
   orientation: 0
   font: Serif.plain/16 []
@@ -797,26 +797,8 @@ ELLIPSE:
   backcolor: ff000000
 
 TEXT:
-  text: united
-  position: [ 12.0000 ; 732.4444 ]
-  orientation: 0
-  font: Serif.plain/16 []
-  color: ff000000
-  extendedColor: NULL_COLOR
-
-ELLIPSE:
-  pt1: [ 3.0000 ; 742.0000 ]
-  pt2: [ 8.0000 ; 747.0000 ]
-  start: 0.0
-  extend: 0.0
-  stroke: 0.0-0.0-0.0
-  shadow: 0
-  color: ff000000
-  backcolor: ff000000
-
-TEXT:
   text: vibrant
-  position: [ 12.0000 ; 748.4444 ]
+  position: [ 12.0000 ; 732.4444 ]
   orientation: 0
   font: Serif.plain/16 []
   color: ff000000

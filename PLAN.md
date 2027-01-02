@@ -836,6 +836,8 @@ The welcome screen, `colors`, `license`, `version`, `skinparameters`, `listfonts
     server's machine and keeps line breaks out of its headers.
   - Not ported: `--svg-vega`, `--pdf-vega` and `--decimal`, which are for PlantUML's own tests; the JavaScript and C
     builds. The easter eggs are gone from PlantUML.
+  - Left out for their license, in rockuml and in the golden model: the GPL theme `sunlust` and the GPL library
+    `adaml`. Check the licenses of new themes and libraries when copying the assets of a release.
 
 ---
 
